@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planes y Precios | Smart Student · Cotizar Libro Digital Colegio Chile</title>
+    <meta name="description" content="Precios transparentes por alumno matriculado. Cotiza tu libro de clases digital con IA. Planes Start, Growth y Enterprise para colegios en Chile. Mejor software escolar 2026.">
+    <meta name="keywords" content="cotizar libro digital colegio, precios software escolar Chile, mejor software escolar 2026, planes gestión escolar, costo ERP escolar, prueba gratis software educativo, subvención escolar Chile">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://smartstudent.cl/plans">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Planes y Precios | Cotizar Libro Digital Colegio · Smart Student">
+    <meta property="og:description" content="Cotiza tu software de gestión escolar con IA. Precios transparentes por alumno matriculado para colegios en Chile.">
+    <meta property="og:url" content="https://smartstudent.cl/plans">
+    <meta name="theme-color" content="#2563eb">
+    
+    <link rel="icon" type="image/x-icon" href="/img/logo3.1.ico?v=3">
+    <link rel="shortcut icon" href="/img/logo3.1.ico?v=3">
+    <link rel="apple-touch-icon" href="/img/logo3.1.ico?v=3">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js" defer></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                    colors: { brand: { 50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6', 600: '#2563eb', 900: '#0f172a', neon: '#00dc82' } },
+                    boxShadow: {
+                        'card-hover': '0 20px 40px -5px rgba(0, 0, 0, 0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255, 255, 255, 0.5); }
+        .dark .glass { background: rgba(15, 23, 42, 0.8); border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+        
+        /* Navigation active indicator */
+        #nav-container .nav-link {
+            position: relative;
+        }
+        #nav-container .nav-link.active::after,
+        #nav-container a.nav-link[aria-current="page"]::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%) scaleX(1) !important;
+            width: 24px;
+            height: 3px;
+            background: #2563eb;
+            border-radius: 999px;
+        }
+
+        /* Role/Pricing Card Hover Effects */
+        .role-card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .role-card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px -5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+    <script>
+      // Apply dark mode early to avoid flash
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.addEventListener('DOMContentLoaded', () => {
+          const icon = document.getElementById('theme-icon');
+          if (icon) { icon.classList.replace('fa-moon','fa-sun'); icon.style.color = '#fcd34d'; }
+        });
+      }
+    </script>
+</head>
+<body class="font-sans text-slate-600 bg-slate-50 antialiased dark:bg-slate-900 dark:text-slate-300 transition-colors duration-300" data-page="plans">
+    <!-- Skip to content link for accessibility -->
+    <a href="#main-content" class="skip-link sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-white p-4 z-50">Saltar al contenido principal</a>
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass py-3 nav-animate">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="flex items-center gap-2 group">
+                    <div class="w-10 h-10 bg-brand-600 text-white rounded-xl flex items-center justify-center text-lg shadow-lg shadow-brand-600/30 group-hover:scale-105 transition duration-300"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <span class="font-bold text-xl tracking-tight text-slate-900 dark:text-white">Smart<span class="text-brand-600">Student</span></span>
+                </a>
+                <div class="hidden md:flex items-center">
+                    <!-- Nav Items Container with Indicator -->
+                    <div class="relative flex items-center space-x-8 mr-8" id="nav-container">
+                        <a href="index.html" class="nav-link text-sm font-medium text-slate-600 hover:text-brand-600 transition pt-2 pb-3 dark:text-slate-300 dark:hover:text-white" data-i18n="nav.home">Inicio</a>
+                        <a href="/features" class="nav-link text-sm font-medium text-slate-600 hover:text-brand-600 transition pt-2 pb-3 dark:text-slate-300 dark:hover:text-white" data-i18n="nav.features">Características</a>
+                        <a href="/roles" class="nav-link text-sm font-medium text-slate-600 hover:text-brand-600 transition pt-2 pb-3 dark:text-slate-300 dark:hover:text-white" data-i18n="nav.roles">Roles</a>
+                        <a href="/plans" class="nav-link active text-sm font-medium text-slate-600 hover:text-brand-600 transition pt-2 pb-3 dark:text-slate-300 dark:hover:text-white" data-i18n="nav.pricing" aria-current="page">Planes</a>
+                    </div>
+                    <div class="h-6 w-px bg-slate-200 dark:bg-slate-700 mr-8"></div>
+                    <a href="index.html#demo" class="px-6 py-2.5 bg-brand-600 rounded-full text-white text-sm font-semibold hover:bg-brand-500 hover:shadow-lg transition" data-i18n="nav.demo">Agendar Demo</a>
+
+                    <!-- Theme & Language Controls -->
+                    <div class="flex items-center gap-3 ml-4">
+                        <button id="theme-toggle" class="inline-flex items-center p-2 rounded-full bg-white/80 hover:bg-slate-100 border border-slate-200 dark:bg-slate-800 dark:border-slate-700 dark:hover:bg-slate-700 transition" aria-label="Toggle theme" data-i18n-title="tooltip.theme">
+                            <i id="theme-icon" class="fa-solid fa-moon text-sm text-slate-700 dark:text-yellow-300"></i>
+                        </button>
+                        <button id="lang-toggle" class="inline-flex items-center px-3 py-1 rounded-full bg-white border border-slate-200 text-sm font-semibold hover:bg-slate-100 dark:bg-slate-800 dark:border-slate-700 dark:text-white transition" aria-label="Toggle language" data-i18n-title="tooltip.lang">ES</button>
+                    </div>
+                </div>
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-slate-700 hover:text-brand-600 p-2 dark:text-white">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Pricing Header -->
+    <!-- Uniform background: bg-white for light, bg-slate-900 for dark -->
+    <header id="main-content" class="pt-32 pb-12 bg-white dark:bg-slate-900 text-center px-4 transition-colors duration-300">
+        <h1 class="text-4xl font-bold text-slate-900 dark:text-white mb-4" data-i18n="pricing.title">Un plan para cada etapa de tu institución</h1>
+        <p class="text-lg text-slate-500 dark:text-slate-400" data-i18n="pricing.subtitle">Desde el cumplimiento normativo hasta la retención inteligente. Escala a tu ritmo.</p>
+    </header>
+
+    <!-- Dark mode separator -->
+    <div class="section-separator h-px w-full"></div>
+
+    <!-- Pricing Tables -->
+    <!-- Uniform background: bg-white for light, bg-slate-900 for dark -->
+    <section class="pb-24 bg-white dark:bg-slate-900 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <!-- Plan Básico (Smart Compliance) -->
+                <div class="role-card-hover pricing-card bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-3xl p-8 relative flex flex-col" data-plan="start" role="button" tabindex="0" aria-pressed="false">
+                    <p class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase mb-2" data-i18n="pricing.plan.start.focus">Enfoque: Cumplir la Norma (Circular 30)</p>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-1" data-i18n="pricing.plan.start.title">Plan Básico</h3>
+                    <p class="text-xs font-semibold text-brand-600 italic mb-1" data-i18n="pricing.plan.start.tagline">(Smart Compliance)</p>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 italic mb-4" data-i18n="pricing.plan.start.subtitle">Cumple con la Circular 30 y digitaliza tus notas y asistencia. Tus apoderados podrán consultar el rendimiento de sus hijos en tiempo real.</p>
+                    <ul class="space-y-4 mb-8 text-sm flex-grow text-slate-700 dark:text-slate-300">
+                        <li class="flex gap-3" data-i18n="pricing.plan.start.b1"><i class="fa-solid fa-check text-brand-600"></i> Libro de Clases Digital (MINEDUC)</li>
+                        <li class="flex gap-3" data-i18n="pricing.plan.start.b2"><i class="fa-solid fa-check text-brand-600"></i> Módulo Calificaciones</li>
+                        <li class="flex gap-3" data-i18n="pricing.plan.start.b3"><i class="fa-solid fa-check text-brand-600"></i> Módulo Asistencia</li>
+                        <li class="flex gap-3" data-i18n="pricing.plan.start.b4"><i class="fa-solid fa-eye text-slate-400"></i> Acceso Alumnos (Visor de Notas)</li>
+                        <li class="flex gap-3" data-i18n="pricing.plan.start.b5"><i class="fa-solid fa-eye text-slate-400"></i> Acceso Apoderados (Solo Lectura)</li>
+                        <li class="flex gap-3" data-i18n="pricing.plan.start.b6"><i class="fa-solid fa-check text-brand-600"></i> Evaluaciones (Creación Manual)</li>
+                        <li class="flex gap-3" data-i18n="pricing.plan.start.b7"><i class="fa-solid fa-check text-brand-600"></i> Soporte por Ticket / Email</li>
+                    </ul>
+                    <a href="index.html#demo" class="w-full py-3 rounded-xl bg-brand-600 text-white font-bold hover:bg-brand-700 transition shadow-lg shadow-brand-600/30 mt-auto block text-center" data-i18n="pricing.plan.start.button">Elegir Básico</a>
+                </div>
+
+                <!-- Plan Profesional (Academic AI) -->
+                <div class="role-card-hover pricing-card border-2 border-brand-600 rounded-3xl p-8 shadow-2xl relative bg-white dark:bg-slate-800 flex flex-col" data-plan="growth" role="button" tabindex="0" aria-pressed="false">
+                    <div class="absolute top-0 right-0 bg-brand-600 text-white text-xs font-bold px-3 py-1 rounded-bl-xl rounded-tr-xl" data-i18n="pricing.plan.growth.badge">MÁS POPULAR</div>
+                    <p class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase mb-2" data-i18n="pricing.plan.growth.focus">Enfoque: Potenciar al Docente (IA)</p>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-1" data-i18n="pricing.plan.growth.title">Plan Profesional</h3>
+                    <p class="text-xs font-semibold text-brand-600 italic mb-1" data-i18n="pricing.plan.growth.tagline">(Academic AI)</p>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 italic mb-4" data-i18n="pricing.plan.growth.subtitle">Desbloquea el poder de la IA para tus profesores. Crea evaluaciones en segundos y activa la comunicación bidireccional con el hogar.</p>
+                    <ul class="space-y-4 mb-8 text-sm flex-grow text-slate-700 dark:text-slate-300">
+                        <li class="flex gap-3" data-i18n="pricing.plan.growth.b1"><i class="fa-solid fa-check text-brand-600"></i> Todo lo del Plan Básico</li>
+                        <li class="flex gap-3" data-i18n="pricing.plan.growth.b2"><i class="fa-solid fa-users text-brand-600"></i> Acceso Alumnos (Tareas y Recursos)</li>
+                        <li class="flex gap-3" data-i18n="pricing.plan.growth.b3"><i class="fa-solid fa-bell text-brand-600"></i> <strong>Apoderados Interactivos (Mensajería y Alertas Push)</strong></li>
+                        <li class="flex gap-3" data-i18n="pricing.plan.growth.b4"><i class="fa-solid fa-robot text-brand-600"></i> <strong>Generador de Evaluaciones con IA</strong></li>
+                        <li class="flex gap-3" data-i18n="pricing.plan.growth.b5"><i class="fa-solid fa-comments text-brand-600"></i> Soporte Prioritario</li>
+                    </ul>
+                    <a href="index.html#demo" class="w-full py-3 rounded-xl bg-brand-600 text-white font-bold hover:bg-brand-700 transition shadow-lg shadow-brand-600/30 mt-auto block text-center" data-i18n="pricing.plan.growth.button">Agendar Demo</a>
+                </div>
+
+                <!-- Plan Institucional (Strategic Retention) -->
+                <div class="role-card-hover pricing-card bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-3xl p-8 flex flex-col" data-plan="enterprise" role="button" tabindex="0" aria-pressed="false">
+                    <p class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase mb-2" data-i18n="pricing.plan.enterprise.focus">Enfoque: Proteger la Matrícula (Sostenedor)</p>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-1" data-i18n="pricing.plan.enterprise.title">Plan Institucional</h3>
+                    <p class="text-xs font-semibold text-brand-600 italic mb-1" data-i18n="pricing.plan.enterprise.tagline">(Strategic Retention)</p>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 italic mb-4" data-i18n="pricing.plan.enterprise.subtitle">La única plataforma que te avisa quién va a desertar antes de que suceda. Panel financiero y académico unificado para decisiones estratégicas.</p>
+                    <ul class="space-y-4 mb-8 text-sm flex-grow text-slate-700 dark:text-slate-300">
+                        <li class="flex gap-3" data-i18n="pricing.plan.enterprise.b1"><i class="fa-solid fa-check text-brand-600"></i> Todo lo del Plan Profesional</li>
+                        <li class="flex gap-3" data-i18n="pricing.plan.enterprise.b2"><i class="fa-solid fa-user-check text-brand-600"></i> Acceso Alumnos (Perfil Completo)</li>
+                        <li class="flex gap-3" data-i18n="pricing.plan.enterprise.b3"><i class="fa-solid fa-shield-halved text-brand-600"></i> <strong>Predicción de Deserción con IA</strong></li>
+                        <li class="flex gap-3" data-i18n="pricing.plan.enterprise.b4"><i class="fa-solid fa-coins text-brand-600"></i> <strong>Gestión Financiera (Pagos/Copagos)</strong></li>
+                        <li class="flex gap-3" data-i18n="pricing.plan.enterprise.b5"><i class="fa-solid fa-building text-brand-600"></i> Multi-sede</li>
+                        <li class="flex gap-3" data-i18n="pricing.plan.enterprise.b6"><i class="fa-brands fa-whatsapp text-brand-600"></i> Gerente de Cuenta (WhatsApp)</li>
+                    </ul>
+                    <a href="index.html#demo" class="w-full py-3 rounded-xl bg-brand-600 text-white font-bold hover:bg-brand-700 transition shadow-lg shadow-brand-600/30 mt-auto block text-center" data-i18n="pricing.plan.enterprise.button">Contactar Ventas</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Dark mode separator -->
+    <div class="section-separator h-px w-full"></div>
+
+    <!-- ===== INFOGRAFÍA: El Iceberg del Ausentismo ===== -->
+    <section class="bg-white dark:bg-slate-900 py-20 transition-colors duration-300 overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Header -->
+            <div class="text-center mb-14">
+                <span class="inline-block text-xs font-bold tracking-[0.15em] uppercase text-cyan-600 dark:text-cyan-400 mb-3 px-4 py-1.5 bg-cyan-50 dark:bg-cyan-900/30 rounded-full" data-i18n="infographic.badge">Del Ausentismo a la Deserción</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-4 leading-tight" data-i18n="infographic.title">
+                    El Enemigo Silencioso de la Matrícula
+                </h2>
+                <p class="text-lg text-slate-500 dark:text-slate-400 max-w-2xl mx-auto" data-i18n="infographic.subtitle">
+                    ¿Sabe cuánta subvención pierde su colegio por el <strong class="text-slate-700 dark:text-slate-200">Ausentismo Crónico</strong>?
+                </p>
+            </div>
+
+            <!-- 3-Step Infographic -->
+            <div class="grid md:grid-cols-[1fr_auto_1fr_auto_1fr] items-stretch gap-6 md:gap-0">
+
+                <!-- Paso 1: El Problema Oculto -->
+                <div class="relative bg-gradient-to-br from-orange-50 to-amber-50 dark:from-slate-800 dark:to-slate-800 border border-orange-200 dark:border-orange-800/50 rounded-3xl p-8 group hover:-translate-y-2 transition-all duration-300 hover:shadow-xl overflow-hidden">
+                    <!-- Top accent bar -->
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-400 to-amber-500 rounded-t-3xl"></div>
+                    <!-- Badge -->
+                    <div class="flex items-center gap-2 mb-5">
+                        <span class="text-[10px] font-extrabold tracking-widest uppercase bg-orange-500 text-white px-3 py-1 rounded-full" data-i18n="infographic.step1.badge">Paso 1</span>
+                        <span class="text-xs font-semibold text-orange-500 dark:text-orange-400" data-i18n="infographic.step1.tag">La Previa</span>
+                    </div>
+                    <!-- Icon + Title -->
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-14 h-14 bg-orange-100 dark:bg-orange-900/40 rounded-2xl flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-eye-slash text-2xl text-orange-500 dark:text-orange-400"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white leading-tight" data-i18n="infographic.step1.title">El Ausentismo Crónico</h3>
+                    </div>
+                    <!-- Text -->
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="infographic.step1.text">
+                        Casi <strong class="text-orange-600 dark:text-orange-400">1 millón de estudiantes</strong> en Chile faltan reiteradamente.
+                        No es solo "faltar a clases", es el <em>primer indicador invisible</em> de futura deserción que la mayoría ignora.
+                    </p>
+                    <!-- Decorative bg icon -->
+                    <div class="absolute -bottom-6 -right-4 opacity-[0.04] dark:opacity-[0.06]">
+                        <i class="fa-solid fa-eye text-[120px] text-orange-500"></i>
+                    </div>
+                </div>
+
+                <!-- Flecha 1 -->
+                <div class="hidden md:flex items-center justify-center px-2">
+                    <div class="flex items-center text-slate-300 dark:text-slate-600">
+                        <div class="w-8 h-0.5 bg-current"></div>
+                        <i class="fa-solid fa-chevron-right text-lg -ml-1"></i>
+                    </div>
+                </div>
+                <div class="flex md:hidden justify-center py-1">
+                    <i class="fa-solid fa-chevron-down text-xl text-slate-300 dark:text-slate-600"></i>
+                </div>
+
+                <!-- Paso 2: El Impacto Financiero -->
+                <div class="relative bg-gradient-to-br from-red-50 to-rose-50 dark:from-slate-800 dark:to-slate-800 border border-red-200 dark:border-red-800/50 rounded-3xl p-8 group hover:-translate-y-2 transition-all duration-300 hover:shadow-xl overflow-hidden">
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-red-400 to-rose-500 rounded-t-3xl"></div>
+                    <div class="flex items-center gap-2 mb-5">
+                        <span class="text-[10px] font-extrabold tracking-widest uppercase bg-red-500 text-white px-3 py-1 rounded-full" data-i18n="infographic.step2.badge">Paso 2</span>
+                        <span class="text-xs font-semibold text-red-500 dark:text-red-400" data-i18n="infographic.step2.tag">El Costo</span>
+                    </div>
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-14 h-14 bg-red-100 dark:bg-red-900/40 rounded-2xl flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-droplet text-2xl text-red-500 dark:text-red-400"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white leading-tight" data-i18n="infographic.step2.title">La Fuga de Subvención</h3>
+                    </div>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="infographic.step2.text">
+                        Cada día de inasistencia es <strong class="text-red-600 dark:text-red-400">dinero que su establecimiento deja de percibir</strong>.
+                        La deserción final es la pérdida total de esa subvención anual (USE/SEP).
+                    </p>
+                    <div class="absolute -bottom-6 -right-4 opacity-[0.04] dark:opacity-[0.06]">
+                        <i class="fa-solid fa-money-bill-wave text-[120px] text-red-500"></i>
+                    </div>
+                </div>
+
+                <!-- Flecha 2 -->
+                <div class="hidden md:flex items-center justify-center px-2">
+                    <div class="flex items-center text-slate-300 dark:text-slate-600">
+                        <div class="w-8 h-0.5 bg-current"></div>
+                        <i class="fa-solid fa-chevron-right text-lg -ml-1"></i>
+                    </div>
+                </div>
+                <div class="flex md:hidden justify-center py-1">
+                    <i class="fa-solid fa-chevron-down text-xl text-slate-300 dark:text-slate-600"></i>
+                </div>
+
+                <!-- Paso 3: La Solución -->
+                <div class="relative bg-gradient-to-br from-emerald-50 to-green-50 dark:from-slate-800 dark:to-slate-800 border border-emerald-200 dark:border-emerald-800/50 rounded-3xl p-8 group hover:-translate-y-2 transition-all duration-300 hover:shadow-xl overflow-hidden">
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-400 to-green-500 rounded-t-3xl"></div>
+                    <div class="flex items-center gap-2 mb-5">
+                        <span class="text-[10px] font-extrabold tracking-widest uppercase bg-emerald-500 text-white px-3 py-1 rounded-full" data-i18n="infographic.step3.badge">Paso 3</span>
+                        <span class="text-xs font-semibold text-emerald-500 dark:text-emerald-400">Smart Student</span>
+                    </div>
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-14 h-14 bg-emerald-100 dark:bg-emerald-900/40 rounded-2xl flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-brain text-2xl text-emerald-500 dark:text-emerald-400"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white leading-tight" data-i18n="infographic.step3.title">La Solución Predictiva</h3>
+                    </div>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="infographic.step3.text">
+                        Nuestro algoritmo detecta patrones de ausentismo <strong class="text-emerald-600 dark:text-emerald-400">3 meses antes</strong> de la deserción.
+                        Intervenga a tiempo y proteja su matrícula.
+                    </p>
+                    <div class="absolute -bottom-6 -right-4 opacity-[0.04] dark:opacity-[0.06]">
+                        <i class="fa-solid fa-brain text-[120px] text-emerald-500"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA: Probar la calculadora -->
+            <div class="text-center mt-12">
+                <a href="lab/" class="inline-flex items-center gap-3 bg-gradient-to-r from-cyan-500 to-emerald-500 text-white px-10 py-4 rounded-full font-bold text-lg hover:from-cyan-600 hover:to-emerald-600 hover:-translate-y-1 transition-all duration-300 shadow-xl shadow-cyan-500/25">
+                    <i class="fa-solid fa-calculator"></i>
+                    <span data-i18n="infographic.cta">Calcular mi Pérdida Ahora</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <p class="text-xs text-slate-400 dark:text-slate-500 mt-4" data-i18n="infographic.ctaSub">Simulación gratuita e instantánea. Sin registro.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dark mode separator -->
+    <div class="section-separator h-px w-full"></div>
+
+    <!-- CTA Section -->
+    <!-- Uniform background: bg-white for light, bg-slate-900 for dark -->
+    <section class="bg-white dark:bg-slate-900 py-20 transition-colors duration-300">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-brand-600 rounded-full mb-6">
+                <i class="fa-solid fa-headset text-3xl text-white"></i>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 text-slate-900 dark:text-white" data-i18n="cta.title">El plan correcto para su institución.</h2>
+            <p class="text-slate-500 dark:text-slate-400 text-lg mb-8 max-w-2xl mx-auto" data-i18n="cta.subtitle">Cotización y piloto guiado para su institución.</p>
+            <a href="index.html#demo" class="inline-flex items-center gap-2 bg-brand-600 text-white px-8 py-4 rounded-full font-bold hover:bg-brand-700 hover:-translate-y-1 transition-all shadow-xl shadow-brand-600/30">
+                <span data-i18n="nav.demo">Agendar Demo</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <!-- Separator line below button -->
+            <div class="mt-12 mx-auto w-48 h-px bg-gradient-to-r from-transparent via-brand-600/50 to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- Dark mode separator -->
+    <div class="section-separator h-px w-full"></div>
+
+    <!-- Footer -->
+    <footer class="bg-white pt-16 pb-8 border-t border-slate-100 dark:bg-slate-900 dark:border-transparent transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="inline-grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-12 mb-12 mx-auto justify-items-center">
+                <div class="col-span-2 md:col-span-2 lg:col-span-1">
+                    <a href="index.html" class="flex items-center gap-2 mb-4 justify-center">
+                        <div class="w-10 h-10 bg-brand-600 rounded-xl flex items-center justify-center text-white text-lg shadow-lg">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <span class="font-bold text-xl text-slate-900 dark:text-white">SmartStudent</span>
+                    </a>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed mb-6 max-w-xs mx-auto footer-desc" data-i18n="footer.desc">Transformamos la educación digital, impulsando su prosperidad con automatización inteligente.</p>
+                    <div class="flex gap-4 justify-center">
+                        <a href="#" class="text-slate-400 hover:text-brand-600 transition"><i class="fa-brands fa-twitter text-xl"></i></a>
+                        <a href="#" class="text-slate-400 hover:text-brand-600 transition"><i class="fa-brands fa-linkedin text-xl"></i></a>
+                        <a href="#" class="text-slate-400 hover:text-brand-600 transition"><i class="fa-brands fa-instagram text-xl"></i></a>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <h4 class="font-bold text-slate-900 mb-4 dark:text-white" data-i18n="nav.features">Características</h4>
+                    <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+                        <li><a href="/features" class="hover:text-brand-600" data-i18n="features.module.academic.title">Académico</a></li>
+                        <li><a href="/features" class="hover:text-brand-600" data-i18n="features.module.finance.title">Finanzas</a></li>
+                        <li><a href="/features" class="hover:text-brand-600" data-i18n="features.module.stats.title">Estadísticas</a></li>
+                        <li><a href="/features" class="hover:text-brand-600" data-i18n="features.module.community.title">Comunidad</a></li>
+                    </ul>
+                </div>
+                
+                <div class="text-center">
+                    <h4 class="font-bold text-slate-900 mb-4 dark:text-white" data-i18n="nav.roles">Roles</h4>
+                    <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+                        <li><a href="/roles" class="hover:text-brand-600" data-i18n="roles.tab0.title">Administración</a></li>
+                        <li><a href="/roles" class="hover:text-brand-600" data-i18n="roles.tab1.title">Profesores</a></li>
+                        <li><a href="/roles" class="hover:text-brand-600" data-i18n="roles.tab2.title">Estudiantes</a></li>
+                        <li><a href="/roles" class="hover:text-brand-600" data-i18n="roles.tab3.title">Padres</a></li>
+                    </ul>
+                </div>
+                
+                <div class="text-center">
+                    <h4 class="font-bold text-slate-900 mb-4 dark:text-white" data-i18n="nav.pricing">Planes</h4>
+                    <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+                        <li><a href="/plans" class="hover:text-brand-600" data-i18n="pricing.plan.start.title">Básico</a></li>
+                        <li><a href="/plans" class="hover:text-brand-600" data-i18n="pricing.plan.growth.title">Growth</a></li>
+                        <li><a href="/plans" class="hover:text-brand-600" data-i18n="pricing.plan.enterprise.title">Networks</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-100 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-slate-400 dark:border-transparent">
+                <p>&copy; 2026 Smart Student Inc.</p>
+                <span data-i18n="footer.copy">Hecho con <i class="fa-solid fa-heart text-red-400"></i> para la educación</span>
+            </div>
+
+            <!-- QCORE SPA Badge -->
+            <div class="border-t border-slate-100 dark:border-slate-800 mt-6 pt-6 flex justify-center items-center">
+                <a href="https://www.qcorespa.com/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 group transition-opacity hover:opacity-80">
+                    <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="36" height="36" rx="8" fill="#3B2F80"/>
+                        <text x="18" y="24" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="20" fill="white">Q</text>
+                    </svg>
+                    <span class="text-xs text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300 transition-colors">Producto de <strong class="text-slate-500 dark:text-slate-300">QCORE SPA</strong></span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- Active Link Logic ---
+        const container = document.getElementById('nav-container');
+        const page = document.body.dataset.page;
+        if (container && page) {
+            container.querySelectorAll('a.nav-link').forEach(a => {
+                a.classList.remove('active');
+                a.removeAttribute('aria-current');
+            });
+            const link = container.querySelector('a.nav-link[href="' + page + '.html"]');
+            if (link) {
+                link.classList.add('active');
+                link.setAttribute('aria-current', 'page');
+            }
+        }
+    });
+    </script>
+    <script src="js/main.js"></script>
+</body>
+</html>

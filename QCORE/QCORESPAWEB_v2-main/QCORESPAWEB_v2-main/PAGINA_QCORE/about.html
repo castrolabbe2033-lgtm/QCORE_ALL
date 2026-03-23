@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | QCORE SPA</title>
+    <meta name="description" content="QCORE SPA — About the holding, vision, mission, and governance.">
+    <meta name="keywords" content="QCORE SPA, technology holding, vision, mission, governance">
+    <meta name="author" content="QCORE SPA">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="About | QCORE SPA">
+    <meta property="og:description" content="QCORE SPA — About the holding, vision, mission, and governance.">
+    <meta property="og:url" content="https://qcore.cl/about">
+    <meta property="og:site_name" content="QCORE SPA">
+
+    <meta name="theme-color" content="#0f172a">
+
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js" defer></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        qcore: {
+                            50:  '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            300: '#a5b4fc',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81',
+                            950: '#1e1b4b',
+                        },
+                        neon: '#00dc82',
+                        surface: {
+                            dark: '#0a0e1a',
+                            card: '#111827',
+                            border: '#1e293b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="css/qcore.css">
+</head>
+
+<body class="bg-surface-dark text-slate-300 font-sans antialiased selection:bg-qcore-600 selection:text-white">
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="fixed w-full z-50 transition-all duration-500"
+         x-data="{ scrolled: false, mobileMenu: false }"
+         :class="scrolled ? 'nav-glass py-3' : 'bg-transparent py-5'"
+         @scroll.window="scrolled = (window.pageYOffset > 50)">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center relative">
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-qcore-500 to-qcore-700 flex items-center justify-center shadow-lg shadow-qcore-600/25 group-hover:shadow-qcore-600/40 transition-all duration-300 group-hover:scale-105">
+                        <span class="text-white font-bold text-lg">Q</span>
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-white">QCORE<span class="text-qcore-400 font-light ml-0.5">SPA</span></span>
+                </a>
+
+                <!-- Desktop Nav Links (centered) -->
+                <div class="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
+                    <a href="index.html" class="nav-link text-sm font-medium text-slate-400 hover:text-white transition" data-nav="home" data-i18n="nav.home">Home</a>
+                    <a href="about.html" class="nav-link text-sm font-medium text-slate-400 hover:text-white transition" data-nav="about" data-i18n="nav.about">About</a>
+                    <a href="services.html" class="nav-link text-sm font-medium text-slate-400 hover:text-white transition" data-nav="services" data-i18n="nav.services">Services</a>
+                    <a href="products.html" class="nav-link text-sm font-medium text-slate-400 hover:text-white transition" data-nav="products" data-i18n="nav.products">Products</a>
+                    <a href="roadmap.html" class="nav-link text-sm font-medium text-slate-400 hover:text-white transition" data-nav="roadmap" data-i18n="nav.roadmap">Roadmap</a>
+                    <a href="contact.html" class="nav-link text-sm font-medium text-slate-400 hover:text-white transition" data-nav="contact" data-i18n="nav.contact">Contact</a>
+                </div>
+
+                <!-- Actions (right) -->
+                <div class="hidden md:flex items-center gap-4">
+                    <button type="button" class="lang-btn" data-lang-toggle>EN</button>
+                    <a href="contact.html" class="px-6 py-2.5 bg-qcore-600 rounded-full text-white text-sm font-semibold hover:bg-qcore-500 hover:shadow-lg hover:shadow-qcore-600/25 transition-all duration-300" data-i18n="nav.talk">Let’s Talk</a>
+                </div>
+
+                <button @click="mobileMenu = !mobileMenu" class="md:hidden text-white p-2">
+                    <i class="fa-solid text-xl" :class="mobileMenu ? 'fa-xmark' : 'fa-bars'"></i>
+                </button>
+            </div>
+        </div>
+
+        <div x-show="mobileMenu"
+             x-transition:enter="transition ease-out duration-200"
+             x-transition:enter-start="opacity-0 -translate-y-4"
+             x-transition:enter-end="opacity-100 translate-y-0"
+             x-transition:leave="transition ease-in duration-150"
+             x-transition:leave-start="opacity-100"
+             x-transition:leave-end="opacity-0 -translate-y-4"
+             class="absolute top-full left-0 w-full nav-glass border-b border-white/5 shadow-2xl md:hidden">
+            <div class="flex flex-col p-6 space-y-4 text-center">
+                <a href="index.html" @click="mobileMenu = false" class="text-white font-medium py-2 hover:text-qcore-400 transition" data-nav="home" data-i18n="nav.home">Home</a>
+                <a href="about.html" @click="mobileMenu = false" class="text-white font-medium py-2 hover:text-qcore-400 transition" data-nav="about" data-i18n="nav.about">About</a>
+                <a href="services.html" @click="mobileMenu = false" class="text-white font-medium py-2 hover:text-qcore-400 transition" data-nav="services" data-i18n="nav.services">Services</a>
+                <a href="products.html" @click="mobileMenu = false" class="text-white font-medium py-2 hover:text-qcore-400 transition" data-nav="products" data-i18n="nav.products">Products</a>
+                <a href="roadmap.html" @click="mobileMenu = false" class="text-white font-medium py-2 hover:text-qcore-400 transition" data-nav="roadmap" data-i18n="nav.roadmap">Roadmap</a>
+                <a href="contact.html" @click="mobileMenu = false" class="text-white font-medium py-2 hover:text-qcore-400 transition" data-nav="contact" data-i18n="nav.contact">Contact</a>
+                <button type="button" class="lang-btn" data-lang-toggle>EN</button>
+                <a href="contact.html" @click="mobileMenu = false" class="bg-qcore-600 text-white py-3 rounded-xl font-bold shadow-lg" data-i18n="nav.talk">Let’s Talk</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== PAGE HEADER ========== -->
+    <header class="relative pt-36 pb-16 overflow-hidden">
+        <div class="hero-grid absolute inset-0"></div>
+        <div class="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-qcore-600/15 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-[320px] h-[320px] bg-indigo-500/10 rounded-full blur-[90px]"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <span class="text-qcore-400 font-mono text-sm tracking-widest uppercase" data-i18n="about.kicker">// Who We Are</span>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white mt-4 mb-4" data-i18n="page.about.title">About QCORE</h1>
+            <p class="text-lg text-slate-400 max-w-2xl" data-i18n="page.about.desc">A technology holding built to develop, invest in, and scale digital solutions with real impact.</p>
+        </div>
+    </header>
+
+    <!-- ========== ABOUT ========== -->
+    <section id="about" class="py-20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-surface-dark via-qcore-950/15 to-surface-dark"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-8 items-stretch">
+                <div class="reveal">
+                    <div class="h-full rounded-[2rem] border border-qcore-500/20 bg-gradient-to-br from-qcore-950/70 via-surface-dark to-indigo-950/40 p-8 lg:p-10 relative overflow-hidden flex flex-col justify-between">
+                        <div class="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-qcore-500/10 blur-[90px]"></div>
+                        <div class="absolute -bottom-20 -left-10 w-44 h-44 rounded-full bg-indigo-500/10 blur-[80px]"></div>
+                        <div class="relative z-10 space-y-4">
+                                <div class="about-card rounded-3xl border border-white/5 bg-white/[0.03] p-6">
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-12 h-12 rounded-2xl bg-qcore-600/10 flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-eye text-qcore-400"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-xl font-bold text-white mb-2" data-i18n="about.vision.title">Vision</h3>
+                                            <p class="text-slate-400 leading-relaxed" data-i18n="about.vision.desc">Become a reference technology holding, recognized for excellence, innovation, and the ability to transform key industries.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="about-card rounded-3xl border border-qcore-500/20 bg-gradient-to-r from-qcore-600/10 to-transparent p-6">
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-12 h-12 rounded-2xl bg-qcore-600/10 flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-building text-qcore-400"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-xl font-bold text-white mb-2" data-i18n="about.mission.title">Mission</h3>
+                                            <p class="text-slate-400 leading-relaxed" data-i18n="about.mission.desc">Design and operate robust digital solutions that raise competitiveness, with a focus on outcomes and institutional trust.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="about-card rounded-3xl border border-white/5 bg-white/[0.03] p-6">
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-12 h-12 rounded-2xl bg-qcore-600/10 flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-shield-halved text-qcore-400"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-xl font-bold text-white mb-2" data-i18n="about.governance.title">Governance</h3>
+                                            <p class="text-slate-400 leading-relaxed" data-i18n="about.governance.desc">SpA structure with clear governance, compliance focus, and long-term relationships.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                        </div>
+
+                        <div class="relative z-10 mt-8 flex flex-wrap gap-3">
+                                <a href="contact.html" class="inline-flex items-center gap-2 rounded-xl bg-qcore-600 px-6 py-3 text-white font-semibold hover:bg-qcore-500 transition-all duration-300 shadow-lg shadow-qcore-600/25" data-i18n="nav.talk">Let’s Talk</a>
+                                <a href="services.html" class="inline-flex items-center gap-2 rounded-xl border border-white/10 px-6 py-3 text-white font-semibold hover:border-white/25 hover:bg-white/5 transition-all duration-300" data-i18n="nav.services">Services</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal">
+                    <div class="media-card relative h-full min-h-[520px] rounded-[2rem] border border-white/5 bg-white/[0.02] overflow-hidden">
+                        <img src="assets/about-hero.svg" alt="About QCORE" class="h-full w-full object-contain object-center p-6 lg:p-8">
+                        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-surface-dark/70 via-transparent to-transparent"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="py-16 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-12 mb-12">
+                <div>
+                    <a href="index.html" class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-qcore-500 to-qcore-700 flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">Q</span>
+                        </div>
+                        <span class="font-bold text-xl text-white">QCORE<span class="text-qcore-400 font-light ml-0.5">SPA</span></span>
+                    </a>
+                    <p class="text-slate-500 max-w-sm leading-relaxed" data-i18n="footer.desc">Technology holding. Software, AI, and digital transformation.</p>
+                </div>
+
+                <div class="flex flex-col items-center md:justify-self-center">
+                    <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4 text-center" data-i18n="footer.company">Company</h4>
+                    <ul class="flex flex-nowrap justify-center gap-x-6 text-sm text-slate-500 w-full">
+                        <li><a href="about.html" class="hover:text-white transition" data-i18n="nav.about">About</a></li>
+                        <li><a href="services.html" class="hover:text-white transition" data-i18n="nav.services">Services</a></li>
+                        <li><a href="roadmap.html" class="hover:text-white transition" data-i18n="nav.roadmap">Roadmap</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition" data-i18n="nav.contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:justify-self-end">
+                    <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4 text-center" data-i18n="footer.products">Products</h4>
+                    <div class="flex items-center justify-center gap-5">
+                        <a href="products.html" class="opacity-60 hover:opacity-100 transition-opacity" title="Smart Student">
+                            <img src="assets/smartstudent-logo.png" alt="Smart Student" class="h-8 w-8 rounded-lg">
+                        </a>
+                        <a href="products.html" class="opacity-60 hover:opacity-100 transition-opacity" title="UNITCORE">
+                            <img src="assets/unitcore-logo.svg" alt="UNITCORE" class="h-8 w-8">
+                        </a>
+                        <a href="products.html" class="opacity-60 hover:opacity-100 transition-opacity" title="ROADIX">
+                            <img src="assets/roadix-logo.svg" alt="ROADIX" class="h-8 w-8">
+                        </a>
+                        <a href="products.html" class="opacity-60 hover:opacity-100 transition-opacity" title="LUXIUM">
+                            <img src="assets/luxium-logo.svg" alt="LUXIUM" class="h-8 w-8">
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-white/5 flex flex-col items-center justify-center gap-4 text-center">
+                <p class="text-sm text-slate-600 text-center">
+                    <span data-i18n="footer.copy">© 2026 QCORE SPA · All rights reserved.</span>
+                </p>
+
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/qcore.js"></script>
+</body>
+</html>

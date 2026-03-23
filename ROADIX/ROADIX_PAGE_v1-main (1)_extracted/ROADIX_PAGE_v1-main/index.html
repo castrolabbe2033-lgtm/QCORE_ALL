@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ROADIX | Home</title>
+    <meta
+      name="description"
+      content="ROADIX es la plataforma SaaS de QCore Spa para talleres automotrices. Controla operación, clientes, vehículos, inventario, caja y reportes en un solo sistema profesional."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-theme="dark" data-page="home">
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="./index.html" aria-label="Ir al inicio de ROADIX">
+          <svg class="brand-logo" viewBox="0 0 280 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1" y="2" width="40" height="40" rx="11" fill="rgba(43,190,249,0.08)" stroke="#2bbef9" stroke-width="1.5"/><path d="M11 30 A12 12 0 1 1 31 30" fill="none" stroke="#2bbef9" stroke-width="2.2" stroke-linecap="round"/><line x1="21" y1="27" x2="28" y2="16" stroke="#ffb648" stroke-width="2.2" stroke-linecap="round"/><circle cx="21" cy="27" r="2.2" fill="#ffb648"/><line x1="11" y1="33" x2="31" y2="33" stroke="#2bbef9" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/><text x="50" y="23" font-family="'Rajdhani',sans-serif" font-weight="700" font-size="24" fill="currentColor" letter-spacing="1.5">ROADIX</text><text x="50" y="38" font-family="'Manrope',sans-serif" font-weight="600" font-size="7.5" fill="#ffb648" letter-spacing="1.2" data-i18n="brand.subtitle">GESTIÓN DE TALLERES EN LA NUBE</text></svg>
+        </a>
+
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav id="main-nav" class="main-nav">
+          <a href="./index.html" data-nav="home" data-i18n="nav.home">Home</a>
+          <a href="./identity.html" data-nav="identity" data-i18n="nav.identity">Nosotros</a>
+          <a href="./modules.html" data-nav="modules" data-i18n="nav.modules">Módulos</a>
+          <a href="./benefits.html" data-nav="benefits" data-i18n="nav.benefits">Planes</a>
+          <a href="./demo.html" data-nav="demo" data-i18n="nav.demo">Demo</a>
+          <a class="nav-dashboard" href="./login.html" data-i18n="nav.dashboard">Dashboard</a>
+        </nav>
+
+        <div class="topbar-actions">
+          <button class="lang-toggle" type="button" data-lang-toggle aria-label="Toggle language">ES</button>
+          <button class="theme-toggle" type="button" aria-label="Cambiar tema">
+            <span class="theme-toggle-icon">◐</span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero hero-home" id="inicio">
+          <div class="hero-copy reveal">
+            <p class="eyebrow" data-i18n="home.heroEyebrow">Software profesional para talleres automotrices</p>
+            <h1 data-i18n="home.heroTitle">Lo más importante de ROADIX, al centro del negocio del taller.</h1>
+            <p class="hero-text" data-i18n="home.heroText">ROADIX es una plataforma SaaS especializada para talleres mecánicos y servicios automotrices. Centraliza la operación técnica, la gestión comercial y la experiencia cliente en una sola solución profesional desarrollada por QCore Spa.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="./demo.html" data-i18n="home.primaryCta">Solicitar presentación</a>
+              <a class="button button-secondary" href="./modules.html" data-i18n="home.secondaryCta">Explorar módulos</a>
+            </div>
+            <ul class="hero-points">
+              <li data-i18n="home.point1">Órdenes de trabajo, clientes, vehículos e inventario en un solo flujo</li>
+              <li data-i18n="home.point2">Portal cliente, reportes gerenciales y operación con trazabilidad</li>
+              <li data-i18n="home.point3">Arquitectura preparada para crecimiento SaaS multi-taller</li>
+            </ul>
+          </div>
+
+          <div class="hero-visual reveal reveal-delay-1">
+            <div class="hero-media-frame">
+              <img src="./assets/hero-dashboard.svg" alt="Vista conceptual del dashboard de ROADIX" data-i18n-attr="alt:home.visualAlt" />
+            </div>
+            <div class="hero-floating hero-floating-left">
+              <span class="floating-label" data-i18n="home.floatLabel1">Operación conectada</span>
+              <strong data-i18n="home.floatValue1">OT + Inventario + Caja</strong>
+            </div>
+            <div class="hero-floating hero-floating-right">
+              <span class="floating-label" data-i18n="home.floatLabel2">Experiencia cliente</span>
+              <strong data-i18n="home.floatValue2">Portal, alertas y seguimiento</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="insight-band reveal">
+          <div>
+            <span class="stat">22</span>
+            <p data-i18n="home.stat1">Módulos backend para una operación integral</p>
+          </div>
+          <div>
+            <span class="stat">B2B SaaS</span>
+            <p data-i18n="home.stat2">Enfoque en talleres automotrices y gestión multi-sede</p>
+          </div>
+          <div>
+            <span class="stat">360°</span>
+            <p data-i18n="home.stat3">Desde recepción técnica hasta postventa y analítica</p>
+          </div>
+        </section>
+
+        <section class="section intro-split">
+          <div class="section-heading reveal compact-heading">
+            <p class="eyebrow" data-i18n="home.introEyebrow">Resumen ejecutivo</p>
+            <h2 data-i18n="home.introTitle">ROADIX no es una landing genérica: es un producto vertical para el rubro automotor.</h2>
+            <p data-i18n="home.introText">En el home dejé solo lo esencial para vender la propuesta: qué hace, para quién fue creado, y por qué genera valor. La información más detallada ahora vive en páginas separadas.</p>
+          </div>
+          <div class="summary-grid reveal reveal-delay-1">
+            <article class="summary-card">
+              <h3 data-i18n="home.summary1Title">Qué resuelve</h3>
+              <p data-i18n="home.summary1Text">Desorden operativo, poca trazabilidad, baja visibilidad gerencial y atención al cliente poco profesional.</p>
+            </article>
+            <article class="summary-card">
+              <h3 data-i18n="home.summary2Title">Para quién</h3>
+              <p data-i18n="home.summary2Text">Talleres mecánicos, centros de mantención, servicios multimarca y operaciones automotrices en crecimiento.</p>
+            </article>
+            <article class="summary-card">
+              <h3 data-i18n="home.summary3Title">Valor inmediato</h3>
+              <p data-i18n="home.summary3Text">Más control, más orden, mejor imagen comercial y una base tecnológica lista para escalar.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section page-links-section">
+          <div class="section-heading reveal compact-heading">
+            <p class="eyebrow" data-i18n="home.linksEyebrow">Páginas del sitio</p>
+            <h2 data-i18n="home.linksTitle">Explora el resto del contenido en páginas separadas.</h2>
+          </div>
+          <div class="page-links-grid">
+            <a class="page-link-card reveal" href="./identity.html">
+              <span class="module-index">01</span>
+              <h3 data-i18n="home.link1Title">Identidad</h3>
+              <p data-i18n="home.link1Text">Misión, visión, valores y propuesta de valor de ROADIX.</p>
+            </a>
+            <a class="page-link-card reveal reveal-delay-1" href="./modules.html">
+              <span class="module-index">02</span>
+              <h3 data-i18n="home.link2Title">Módulos</h3>
+              <p data-i18n="home.link2Text">Capacidades reales del sistema y cobertura funcional del producto.</p>
+            </a>
+            <a class="page-link-card reveal reveal-delay-2" href="./benefits.html">
+              <span class="module-index">03</span>
+              <h3 data-i18n="home.link3Title">Planes y suscripción</h3>
+              <p data-i18n="home.link3Text">Conoce los planes Free, Starter, Pro y Enterprise con sus límites, funcionalidades y modelo de suscripción.</p>
+            </a>
+            <a class="page-link-card reveal" href="./modules.html#visual-showcase">
+              <span class="module-index">04</span>
+              <h3 data-i18n="home.link4Title">Visuales del producto</h3>
+              <p data-i18n="home.link4Text">La galería ahora se integra dentro de la página de módulos para simplificar la navegación.</p>
+            </a>
+          </div>
+        </section>
+
+        <section class="section depth-section">
+          <div class="section-heading reveal compact-heading">
+            <p class="eyebrow" data-i18n="home.depthEyebrow">Criterios de diseño</p>
+            <h2 data-i18n="home.depthTitle">Una propuesta más extensa, más clara y más preparada para presentación comercial.</h2>
+            <p data-i18n="home.depthText">Cada página ahora baja más en contenido, combina información con bloques visuales y mantiene un tono corporativo para que ROADIX se perciba como una solución madura.</p>
+          </div>
+          <div class="summary-grid reveal reveal-delay-1">
+            <article class="summary-card accent-card">
+              <h3 data-i18n="home.depthCard1Title">Mensaje más limpio</h3>
+              <p data-i18n="home.depthCard1Text">Menos pestañas en la barra, menos ruido visual y una estructura más fácil de recorrer en una reunión o demo.</p>
+            </article>
+            <article class="summary-card accent-card">
+              <h3 data-i18n="home.depthCard2Title">Más profundidad</h3>
+              <p data-i18n="home.depthCard2Text">Nuevas secciones, tarjetas de apoyo y bloques narrativos para que cada página tenga más peso y presencia vertical.</p>
+            </article>
+            <article class="summary-card accent-card">
+              <h3 data-i18n="home.depthCard3Title">Mejor percepción</h3>
+              <p data-i18n="home.depthCard3Text">Efectos de color, iluminación suave y paneles más sólidos para una imagen más premium y profesional.</p>
+            </article>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="site-footer">
+        <hr />
+        <div class="footer-bottom">
+          <span class="footer-qcore-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="18" height="18"><rect width="32" height="32" rx="7" fill="#5b50d5"></rect><text x="16" y="23" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="800" fill="#fff">Q</text></svg></span>
+          <a href="https://www.qcorespa.com/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;"><span>Producto de <strong>QCORE SPA</strong> © 2026</span></a>
+        </div>
+      </footer>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

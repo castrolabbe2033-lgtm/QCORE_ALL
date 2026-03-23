@@ -1,0 +1,31 @@
+<svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Gradiente de fondo del escudo (Profundo y confiable) -->
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#1E3A8A" />
+    </linearGradient>
+    
+    <!-- Gradiente de la cruz médica (Luminosa y tecnológica) -->
+    <linearGradient id="crossGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#93C5FD" />
+      <stop offset="100%" stop-color="#60A5FA" />
+    </linearGradient>
+    
+    <!-- Sombra suave para dar volumen al logotipo y despegarlo en fondos claros -->
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.2" />
+    </filter>
+  </defs>
+  
+  <g filter="url(#softShadow)">
+    <!-- Escudo moderno / Hexágono estilizado (Representa UNIT y Seguridad Financiera) -->
+    <path d="M256 48 L432 120 L432 300 C432 396 358 452 256 480 C154 452 80 396 80 300 L80 120 L256 48 Z" fill="url(#shieldGrad)" />
+    
+    <!-- Símbolo interno (Representa CORE y Clínico) -> Una cruz con esquinas interconectadas -->
+    <path d="M224 160 C224 142 238 128 256 128 C274 128 288 142 288 160 L288 224 L352 224 C370 224 384 238 384 256 C384 274 370 288 352 288 L288 288 L288 352 C288 370 274 384 256 384 C238 384 224 370 224 352 L224 288 L160 288 C142 288 128 274 128 256 C128 238 142 224 160 224 L224 224 L224 160 Z" fill="url(#crossGrad)" />
+
+    <!-- Núcleo central iluminado -->
+    <circle cx="256" cy="256" r="28" fill="#FFFFFF" />
+  </g>
+</svg>

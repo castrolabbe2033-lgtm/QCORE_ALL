@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whitepaper Gratis: Cómo Reducir el Ausentismo Escolar con IA | Smart Student</title>
+    <meta name="description" content="Descarga gratis nuestro whitepaper con estrategias basadas en datos e inteligencia artificial para reducir el ausentismo crónico en tu colegio. Casos reales de Chile.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://smartstudent.cl/whitepaper">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Whitepaper: Reducir el Ausentismo Escolar con IA">
+    <meta property="og:description" content="Guía gratuita con estrategias respaldadas por datos para combatir el ausentismo crónico. Descárgala ahora.">
+    <meta property="og:image" content="https://smartstudent.cl/img/whitepaper-og.jpg">
+    <meta property="og:url" content="https://smartstudent.cl/whitepaper">
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#2563eb">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/img/logo3.1.ico?v=3">
+    <link rel="shortcut icon" href="/img/logo3.1.ico?v=3">
+
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#0f172a',
+                            neon: '#00dc82',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; }
+
+        /* --- DARK MODE (default) --- */
+        .dark .wp-page-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0f172a 100%);
+            color: #ffffff;
+        }
+        .dark .wp-blob { opacity: 0.3; }
+        .dark .wp-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .dark .wp-input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+        .dark .wp-input::placeholder { color: rgba(255, 255, 255, 0.3); }
+        .dark .wp-input:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3); }
+        .dark .wp-label { color: rgba(255, 255, 255, 0.7); }
+        .dark .wp-subtitle { color: rgba(255, 255, 255, 0.5); }
+        .dark .wp-text { color: rgba(255, 255, 255, 0.7); }
+        .dark .wp-text-muted { color: rgba(255, 255, 255, 0.3); }
+        .dark .wp-benefit-text { color: rgba(255, 255, 255, 0.8); }
+        .dark .wp-social-text { color: rgba(255, 255, 255, 0.5); }
+        .dark .wp-header-link { color: rgba(255, 255, 255, 0.5); }
+        .dark .wp-header-link:hover { color: rgba(255, 255, 255, 0.8); }
+        .dark .wp-header-brand { color: rgba(255, 255, 255, 0.9); }
+        .dark .wp-header-brand:hover .wp-header-brand-text { color: #ffffff; }
+        .dark .wp-footer { border-top: 1px solid rgba(255, 255, 255, 0.05); color: rgba(255, 255, 255, 0.3); }
+        .dark .wp-footer a { color: rgba(255, 255, 255, 0.3); }
+        .dark .wp-footer a:hover { color: rgba(255, 255, 255, 0.6); }
+        .dark .wp-error-box { background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2); color: #fca5a5; }
+        .dark .wp-success-subtitle { color: rgba(255, 255, 255, 0.6); }
+        .dark .wp-success-hint { color: rgba(255, 255, 255, 0.4); }
+        .dark .wp-ctrl-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+        .dark .wp-ctrl-btn:hover { background: rgba(255, 255, 255, 0.15); }
+        .dark .wp-social-avatar { border-color: #0f172a; }
+        .dark select.wp-input option { background: #1e293b; color: #ffffff; }
+
+        /* --- LIGHT MODE --- */
+        .wp-page-bg {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e0eafc 50%, #f0f4ff 100%);
+            color: #0f172a;
+        }
+        .wp-blob { opacity: 0.12; }
+        .wp-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(37, 99, 235, 0.1);
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+        }
+        .wp-input {
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            color: #0f172a;
+        }
+        .wp-input::placeholder { color: #94a3b8; }
+        .wp-input:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+        .wp-label { color: #475569; }
+        .wp-subtitle { color: #64748b; }
+        .wp-text { color: #475569; }
+        .wp-text-muted { color: #94a3b8; }
+        .wp-benefit-text { color: #334155; }
+        .wp-social-text { color: #94a3b8; }
+        .wp-header-link { color: #64748b; }
+        .wp-header-link:hover { color: #334155; }
+        .wp-header-brand { color: #1e293b; }
+        .wp-header-brand:hover .wp-header-brand-text { color: #0f172a; }
+        .wp-footer { border-top: 1px solid #e2e8f0; color: #94a3b8; }
+        .wp-footer a { color: #94a3b8; }
+        .wp-footer a:hover { color: #475569; }
+        .wp-error-box { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; }
+        .wp-success-subtitle { color: #64748b; }
+        .wp-success-hint { color: #94a3b8; }
+        .wp-ctrl-btn {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid #e2e8f0;
+            color: #334155;
+        }
+        .wp-ctrl-btn:hover { background: #f1f5f9; }
+        .wp-social-avatar { border-color: #f0f4ff; }
+        select.wp-input option { background: #ffffff; color: #0f172a; }
+
+        /* --- Shared --- */
+        .wp-blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+        }
+
+        .wp-btn {
+            background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+            transition: all 0.3s ease;
+            color: #ffffff;
+        }
+        .wp-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(37, 99, 235, 0.4); }
+        .wp-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
+
+        .check-icon {
+            width: 20px; height: 20px;
+            background: linear-gradient(135deg, #2563eb, #00dc82);
+            border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up { animation: fadeInUp 0.6s ease-out forwards; }
+        .delay-1 { animation-delay: 0.1s; opacity: 0; }
+        .delay-2 { animation-delay: 0.2s; opacity: 0; }
+        .delay-3 { animation-delay: 0.3s; opacity: 0; }
+        .delay-4 { animation-delay: 0.4s; opacity: 0; }
+    </style>
+</head>
+<body class="wp-page-bg min-h-screen font-sans relative overflow-x-hidden">
+
+    <!-- Background blobs -->
+    <div class="wp-blob w-[500px] h-[500px] bg-blue-600 top-[-100px] left-[-150px]"></div>
+    <div class="wp-blob w-[400px] h-[400px] bg-emerald-500 bottom-[-100px] right-[-100px]"></div>
+    <div class="wp-blob w-[300px] h-[300px] bg-indigo-600 top-[40%] right-[10%]"></div>
+
+    <!-- Minimal header -->
+    <header class="relative z-10 py-6 px-6">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <a href="/" class="flex items-center gap-2 group wp-header-brand">
+                <img src="/img/logo3.1.ico" alt="Smart Student" class="w-8 h-8">
+                <span class="text-lg font-bold wp-header-brand-text transition-colors" data-i18n="header.brand">Smart Student</span>
+            </a>
+            <div class="flex items-center gap-3">
+                <!-- Theme toggle -->
+                <button id="theme-toggle" class="wp-ctrl-btn inline-flex items-center p-2 rounded-full transition" aria-label="Toggle theme">
+                    <i id="theme-icon" class="fa-solid fa-sun text-sm" style="color:#fcd34d;"></i>
+                </button>
+                <!-- Language toggle -->
+                <button id="lang-toggle" class="wp-ctrl-btn inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold transition" aria-label="Toggle language">ES</button>
+                <!-- Back link -->
+                <a href="/" class="wp-header-link text-sm transition-colors ml-2 hidden sm:inline-flex items-center gap-1">
+                    <i class="fas fa-arrow-left mr-1"></i> <span data-i18n="header.back">Volver al sitio</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="relative z-10 px-6 pb-20">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center min-h-[80vh]">
+
+                <!-- Left: Content -->
+                <div class="animate-fade-in-up">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-600/10 border border-blue-500/20 text-sm text-blue-400 mb-6">
+                        <i class="fas fa-file-pdf"></i>
+                        <span data-i18n="badge">Whitepaper gratuito · 2026</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
+                        <span data-i18n="h1.line1">Cómo reducir el</span>
+                        <br>
+                        <span class="bg-gradient-to-r from-blue-400 via-blue-300 to-emerald-400 bg-clip-text text-transparent" data-i18n="h1.highlight">ausentismo escolar</span>
+                        <br>
+                        <span data-i18n="h1.line2">con Inteligencia Artificial</span>
+                    </h1>
+
+                    <p class="text-lg wp-text mb-8 max-w-lg leading-relaxed" data-i18n="description">
+                        Guía práctica con datos reales, estrategias de intervención temprana y 
+                        casos de éxito en colegios de Chile. Descárgala gratis.
+                    </p>
+
+                    <!-- Benefits list -->
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start gap-3 animate-fade-in-up delay-1">
+                            <span class="check-icon mt-0.5"><i class="fas fa-check text-white text-[10px]"></i></span>
+                            <span class="wp-benefit-text" data-i18n="benefit1">Estadísticas actualizadas de ausentismo crónico en Chile</span>
+                        </li>
+                        <li class="flex items-start gap-3 animate-fade-in-up delay-2">
+                            <span class="check-icon mt-0.5"><i class="fas fa-check text-white text-[10px]"></i></span>
+                            <span class="wp-benefit-text" data-i18n="benefit2">Modelo predictivo: cómo la IA detecta alumnos en riesgo 3 meses antes</span>
+                        </li>
+                        <li class="flex items-start gap-3 animate-fade-in-up delay-3">
+                            <span class="check-icon mt-0.5"><i class="fas fa-check text-white text-[10px]"></i></span>
+                            <span class="wp-benefit-text" data-i18n="benefit3">Protocolos de intervención paso a paso para equipos directivos</span>
+                        </li>
+                        <li class="flex items-start gap-3 animate-fade-in-up delay-4">
+                            <span class="check-icon mt-0.5"><i class="fas fa-check text-white text-[10px]"></i></span>
+                            <span class="wp-benefit-text" data-i18n="benefit4">Caso de estudio: colegio que redujo la deserción un 23% en un semestre</span>
+                        </li>
+                    </ul>
+
+                    <!-- Social proof -->
+                    <div class="flex items-center gap-4 text-sm wp-social-text">
+                        <div class="flex -space-x-2">
+                            <div class="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-xs font-bold border-2 wp-social-avatar text-white">JC</div>
+                            <div class="w-8 h-8 rounded-full bg-emerald-600 flex items-center justify-center text-xs font-bold border-2 wp-social-avatar text-white">MA</div>
+                            <div class="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center text-xs font-bold border-2 wp-social-avatar text-white">RL</div>
+                        </div>
+                        <span data-i18n="social_proof">+500 directivos ya lo descargaron</span>
+                    </div>
+                </div>
+
+                <!-- Right: Form Card -->
+                <div class="animate-fade-in-up delay-2">
+                    <div class="wp-card rounded-2xl p-8 sm:p-10 max-w-md mx-auto lg:mx-0 lg:ml-auto">
+                        <div class="text-center mb-8">
+                            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-400 flex items-center justify-center">
+                                <i class="fas fa-file-arrow-down text-2xl text-white"></i>
+                            </div>
+                            <h2 class="text-2xl font-bold mb-2" data-i18n="form.title">Descarga tu copia gratis</h2>
+                            <p class="wp-subtitle text-sm" data-i18n="form.subtitle">Completa el formulario y recibirás el PDF en tu correo</p>
+                        </div>
+
+                        <!-- Form -->
+                        <form id="whitepaper-form" class="space-y-4" novalidate>
+                            <div>
+                                <label for="wp-name" class="block text-sm font-medium wp-label mb-1.5" data-i18n="form.label_name">Nombre completo</label>
+                                <input type="text" id="wp-name" name="name"
+                                    data-i18n-placeholder="form.ph_name"
+                                    placeholder="Ej: María González"
+                                    class="wp-input w-full px-4 py-3 rounded-xl focus:outline-none transition-all">
+                                <p id="err-name" class="hidden text-xs text-red-400 mt-1" data-i18n="form.err_name">Este campo es obligatorio.</p>
+                            </div>
+                            <div>
+                                <label for="wp-email" class="block text-sm font-medium wp-label mb-1.5" data-i18n="form.label_email">Correo electrónico</label>
+                                <input type="email" id="wp-email" name="email"
+                                    data-i18n-placeholder="form.ph_email"
+                                    placeholder="maria@colegio.cl"
+                                    class="wp-input w-full px-4 py-3 rounded-xl focus:outline-none transition-all">
+                                <p id="err-email" class="hidden text-xs text-red-400 mt-1" data-i18n="form.err_email">Ingresa un correo válido (ej: nombre@dominio.cl).</p>
+                            </div>
+                            <div>
+                                <label for="wp-institution" class="block text-sm font-medium wp-label mb-1.5" data-i18n="form.label_institution">Colegio / Institución</label>
+                                <input type="text" id="wp-institution" name="institution"
+                                    data-i18n-placeholder="form.ph_institution"
+                                    placeholder="Nombre del colegio"
+                                    class="wp-input w-full px-4 py-3 rounded-xl focus:outline-none transition-all">
+                                <p id="err-institution" class="hidden text-xs text-red-400 mt-1" data-i18n="form.err_institution">Este campo es obligatorio.</p>
+                            </div>
+                            <div>
+                                <label for="wp-role" class="block text-sm font-medium wp-label mb-1.5" data-i18n="form.label_role">Cargo</label>
+                                <select id="wp-role" name="role"
+                                    class="wp-input w-full px-4 py-3 rounded-xl focus:outline-none transition-all appearance-none">
+                                    <option value="" disabled selected data-i18n="form.opt_select">Selecciona tu cargo</option>
+                                    <option value="director" data-i18n="form.opt_director">Director/a</option>
+                                    <option value="jefe_utp" data-i18n="form.opt_utp">Jefe/a UTP</option>
+                                    <option value="coordinador" data-i18n="form.opt_coordinator">Coordinador/a Académico</option>
+                                    <option value="sostenedor" data-i18n="form.opt_owner">Sostenedor/a</option>
+                                    <option value="docente" data-i18n="form.opt_teacher">Docente</option>
+                                    <option value="otro" data-i18n="form.opt_other">Otro</option>
+                                </select>
+                                <p id="err-role" class="hidden text-xs text-red-400 mt-1" data-i18n="form.err_role">Selecciona un cargo.</p>
+                            </div>
+
+                            <button type="submit" id="wp-submit-btn"
+                                class="wp-btn w-full py-4 rounded-xl font-bold text-lg mt-2 flex items-center justify-center gap-2">
+                                <i class="fas fa-download"></i>
+                                <span data-i18n="form.submit">Descargar Whitepaper</span>
+                            </button>
+
+                            <p class="text-center text-xs wp-text-muted mt-3">
+                                <i class="fas fa-lock mr-1"></i>
+                                <span data-i18n="form.privacy">Tus datos están seguros. No compartimos tu información con terceros.</span>
+                            </p>
+                        </form>
+
+                        <!-- Success state -->
+                        <div id="wp-success" class="hidden text-center py-6">
+                            <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-400 flex items-center justify-center">
+                                <i class="fas fa-check text-3xl text-white"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2" data-i18n="success.title">¡Whitepaper enviado!</h3>
+                            <p class="wp-success-subtitle mb-4" data-i18n="success.text">Revisa tu bandeja de entrada. El PDF llegará en los próximos minutos.</p>
+                            <p class="text-sm wp-success-hint" data-i18n="success.spam">¿No lo ves? Revisa tu carpeta de spam.</p>
+                            <a href="/" class="inline-block mt-6 text-blue-400 hover:text-blue-300 text-sm font-medium transition-colors">
+                                <i class="fas fa-arrow-left mr-1"></i> <span data-i18n="success.back">Volver al sitio</span>
+                            </a>
+                        </div>
+
+                        <!-- Error state -->
+                        <div id="wp-error" class="hidden mt-4 p-4 rounded-xl wp-error-box text-sm text-center">
+                            <i class="fas fa-exclamation-triangle mr-1"></i>
+                            <span id="wp-error-msg">Hubo un error al enviar. Inténtalo de nuevo.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Minimal footer -->
+    <footer class="relative z-10 py-8 px-6 wp-footer">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+            <span>&copy; 2026 Smart Student Inc. <span data-i18n="footer.rights">Todos los derechos reservados.</span></span>
+            <div class="flex items-center gap-4">
+                <a href="/" class="transition-colors" data-i18n="footer.home">Inicio</a>
+                <span style="opacity:0.3;">|</span>
+                <a href="mailto:contacto@smartstudent.cl" class="transition-colors" data-i18n="footer.contact">Contacto</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- i18n + Theme + Form logic -->
+    <script>
+    (function() {
+        'use strict';
+
+        /* ==================
+           TRANSLATIONS
+           ================== */
+        const T = {
+            es: {
+                'header.brand': 'Smart Student',
+                'header.back': 'Volver al sitio',
+                'badge': 'Whitepaper gratuito · 2026',
+                'h1.line1': 'Cómo reducir el',
+                'h1.highlight': 'ausentismo escolar',
+                'h1.line2': 'con Inteligencia Artificial',
+                'description': 'Guía práctica con datos reales, estrategias de intervención temprana y casos de éxito en colegios de Chile. Descárgala gratis.',
+                'benefit1': 'Estadísticas actualizadas de ausentismo crónico en Chile',
+                'benefit2': 'Modelo predictivo: cómo la IA detecta alumnos en riesgo 3 meses antes',
+                'benefit3': 'Protocolos de intervención paso a paso para equipos directivos',
+                'benefit4': 'Caso de estudio: colegio que redujo la deserción un 23% en un semestre',
+                'social_proof': '+500 directivos ya lo descargaron',
+                'form.title': 'Descarga tu copia gratis',
+                'form.subtitle': 'Completa el formulario y recibirás el PDF en tu correo',
+                'form.label_name': 'Nombre completo',
+                'form.ph_name': 'Ej: María González',
+                'form.label_email': 'Correo electrónico',
+                'form.ph_email': 'maria@colegio.cl',
+                'form.label_institution': 'Colegio / Institución',
+                'form.ph_institution': 'Nombre del colegio',
+                'form.label_role': 'Cargo',
+                'form.opt_select': 'Selecciona tu cargo',
+                'form.opt_director': 'Director/a',
+                'form.opt_utp': 'Jefe/a UTP',
+                'form.opt_coordinator': 'Coordinador/a Académico',
+                'form.opt_owner': 'Sostenedor/a',
+                'form.opt_teacher': 'Docente',
+                'form.opt_other': 'Otro',
+                'form.submit': 'Descargar Whitepaper',
+                'form.privacy': 'Tus datos están seguros. No compartimos tu información con terceros.',
+                'success.title': '¡Whitepaper enviado!',
+                'success.text': 'Revisa tu bandeja de entrada. El PDF llegará en los próximos minutos.',
+                'success.spam': '¿No lo ves? Revisa tu carpeta de spam.',
+                'success.back': 'Volver al sitio',
+                'footer.rights': 'Todos los derechos reservados.',
+                'footer.home': 'Inicio',
+                'footer.contact': 'Contacto',
+                'form.sending': 'Enviando...',
+                'form.error_fields': 'Por favor completa todos los campos.',
+                'form.error_email': 'Ingresa un correo electrónico válido.',
+                'form.error_connection': 'Error de conexión. Verifica tu internet e inténtalo de nuevo.',
+                'form.err_name': 'Este campo es obligatorio.',
+                'form.err_email': 'Ingresa un correo válido (ej: nombre@dominio.cl).',
+                'form.err_institution': 'Este campo es obligatorio.',
+                'form.err_role': 'Selecciona un cargo.',
+            },
+            en: {
+                'header.brand': 'Smart Student',
+                'header.back': 'Back to site',
+                'badge': 'Free Whitepaper · 2026',
+                'h1.line1': 'How to reduce',
+                'h1.highlight': 'school absenteeism',
+                'h1.line2': 'with Artificial Intelligence',
+                'description': 'A practical guide with real data, early intervention strategies, and success stories from schools in Chile. Download it for free.',
+                'benefit1': 'Updated chronic absenteeism statistics in Chile',
+                'benefit2': 'Predictive model: how AI detects at-risk students 3 months in advance',
+                'benefit3': 'Step-by-step intervention protocols for school leaders',
+                'benefit4': 'Case study: a school that reduced dropout by 23% in one semester',
+                'social_proof': '+500 school leaders have downloaded it',
+                'form.title': 'Download your free copy',
+                'form.subtitle': 'Fill out the form and receive the PDF in your inbox',
+                'form.label_name': 'Full name',
+                'form.ph_name': 'E.g. John Smith',
+                'form.label_email': 'Email address',
+                'form.ph_email': 'john@school.com',
+                'form.label_institution': 'School / Institution',
+                'form.ph_institution': 'School name',
+                'form.label_role': 'Position',
+                'form.opt_select': 'Select your position',
+                'form.opt_director': 'Principal',
+                'form.opt_utp': 'Head of Teaching',
+                'form.opt_coordinator': 'Academic Coordinator',
+                'form.opt_owner': 'School Owner/Board',
+                'form.opt_teacher': 'Teacher',
+                'form.opt_other': 'Other',
+                'form.submit': 'Download Whitepaper',
+                'form.privacy': 'Your data is safe. We do not share your information with third parties.',
+                'success.title': 'Whitepaper sent!',
+                'success.text': 'Check your inbox. The PDF will arrive within the next few minutes.',
+                'success.spam': "Don't see it? Check your spam folder.",
+                'success.back': 'Back to site',
+                'footer.rights': 'All rights reserved.',
+                'footer.home': 'Home',
+                'footer.contact': 'Contact',
+                'form.sending': 'Sending...',
+                'form.error_fields': 'Please fill in all fields.',
+                'form.error_email': 'Enter a valid email address.',
+                'form.error_connection': 'Connection error. Check your internet and try again.',
+                'form.err_name': 'This field is required.',
+                'form.err_email': 'Enter a valid email (e.g. name@domain.com).',
+                'form.err_institution': 'This field is required.',
+                'form.err_role': 'Please select a position.',
+            }
+        };
+
+        let currentLang = localStorage.getItem('wp-lang') || 'es';
+
+        function applyTranslations(lang) {
+            currentLang = lang;
+            const dict = T[lang] || T['es'];
+            document.querySelectorAll('[data-i18n]').forEach(function(el) {
+                var key = el.getAttribute('data-i18n');
+                if (dict[key] !== undefined) el.textContent = dict[key];
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el) {
+                var key = el.getAttribute('data-i18n-placeholder');
+                if (dict[key] !== undefined) el.placeholder = dict[key];
+            });
+            document.documentElement.lang = lang;
+            localStorage.setItem('wp-lang', lang);
+
+            // Update lang toggle button text (show the CURRENT language)
+            var langBtn = document.getElementById('lang-toggle');
+            if (langBtn) langBtn.textContent = lang === 'es' ? 'ES' : 'EN';
+        }
+
+        /* ==================
+           THEME
+           ================== */
+        let currentTheme = localStorage.getItem('theme') || 'dark';
+
+        function applyTheme(theme) {
+            currentTheme = theme;
+            var icon = document.getElementById('theme-icon');
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark');
+                if (icon) {
+                    icon.classList.remove('fa-moon');
+                    icon.classList.add('fa-sun');
+                    icon.style.color = '#fcd34d';
+                }
+            } else {
+                document.documentElement.classList.remove('dark');
+                if (icon) {
+                    icon.classList.remove('fa-sun');
+                    icon.classList.add('fa-moon');
+                    icon.style.color = '';
+                }
+            }
+            localStorage.setItem('theme', theme);
+        }
+
+        /* ==================
+           INIT
+           ================== */
+        // Apply immediately (before DOMContentLoaded to prevent flash)
+        applyTheme(currentTheme);
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Apply saved language
+            applyTranslations(currentLang);
+
+            // Theme toggle
+            document.getElementById('theme-toggle').addEventListener('click', function() {
+                applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+            });
+
+            // Language toggle
+            document.getElementById('lang-toggle').addEventListener('click', function() {
+                applyTranslations(currentLang === 'es' ? 'en' : 'es');
+            });
+
+            /* ==================
+               FORM
+               ================== */
+            var form = document.getElementById('whitepaper-form');
+            var submitBtn = document.getElementById('wp-submit-btn');
+            var successDiv = document.getElementById('wp-success');
+            var errorDiv = document.getElementById('wp-error');
+            var errorMsg = document.getElementById('wp-error-msg');
+
+            // Inline validation helpers
+            var fieldIds = ['wp-name', 'wp-email', 'wp-institution', 'wp-role'];
+            var errIds = ['err-name', 'err-email', 'err-institution', 'err-role'];
+            var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+            function clearFieldErrors() {
+                errIds.forEach(function(id) {
+                    document.getElementById(id).classList.add('hidden');
+                });
+                fieldIds.forEach(function(id) {
+                    var el = document.getElementById(id);
+                    el.classList.remove('ring-2', 'ring-red-500/50');
+                });
+            }
+
+            function showFieldError(fieldId, errId) {
+                var field = document.getElementById(fieldId);
+                var err = document.getElementById(errId);
+                field.classList.add('ring-2', 'ring-red-500/50');
+                err.classList.remove('hidden');
+            }
+
+            // Clear error on input
+            fieldIds.forEach(function(id, i) {
+                var el = document.getElementById(id);
+                el.addEventListener('input', function() {
+                    el.classList.remove('ring-2', 'ring-red-500/50');
+                    document.getElementById(errIds[i]).classList.add('hidden');
+                });
+                el.addEventListener('change', function() {
+                    el.classList.remove('ring-2', 'ring-red-500/50');
+                    document.getElementById(errIds[i]).classList.add('hidden');
+                });
+            });
+
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                errorDiv.classList.add('hidden');
+                clearFieldErrors();
+                var dict = T[currentLang] || T['es'];
+
+                var data = {
+                    name: document.getElementById('wp-name').value.trim(),
+                    email: document.getElementById('wp-email').value.trim(),
+                    institution: document.getElementById('wp-institution').value.trim(),
+                    role: document.getElementById('wp-role').value,
+                    lang: currentLang
+                };
+
+                // Field-by-field validation
+                var hasError = false;
+                if (!data.name) { showFieldError('wp-name', 'err-name'); hasError = true; }
+                if (!data.email || !emailRegex.test(data.email)) { showFieldError('wp-email', 'err-email'); hasError = true; }
+                if (!data.institution) { showFieldError('wp-institution', 'err-institution'); hasError = true; }
+                if (!data.role) { showFieldError('wp-role', 'err-role'); hasError = true; }
+
+                if (hasError) return;
+
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> <span>' + dict['form.sending'] + '</span>';
+
+                // Save lead to consolidated Google Sheet (non-blocking)
+                fetch('/api/save-lead', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        source: 'whitepaper',
+                        name: data.name,
+                        email: data.email,
+                        institution: data.institution,
+                        role: data.role,
+                        lang: currentLang,
+                        referrer: document.referrer || window.location.href,
+                        userAgent: navigator.userAgent,
+                    })
+                }).catch(function() { /* non-blocking */ });
+
+                try {
+                    var response = await fetch('/api/send-whitepaper', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                    var result = await response.json();
+
+                    if (response.ok && result.ok) {
+                        form.classList.add('hidden');
+                        successDiv.classList.remove('hidden');
+                    } else {
+                        showError(result.error || dict['form.error_connection']);
+                        resetBtn();
+                    }
+                } catch (err) {
+                    showError(dict['form.error_connection']);
+                    resetBtn();
+                }
+            });
+
+            function showError(msg) {
+                errorMsg.textContent = msg;
+                errorDiv.classList.remove('hidden');
+            }
+
+            function resetBtn() {
+                submitBtn.disabled = false;
+                var dict = T[currentLang] || T['es'];
+                submitBtn.innerHTML = '<i class="fas fa-download"></i> <span>' + dict['form.submit'] + '</span>';
+            }
+        });
+    })();
+    </script>
+</body>
+</html>

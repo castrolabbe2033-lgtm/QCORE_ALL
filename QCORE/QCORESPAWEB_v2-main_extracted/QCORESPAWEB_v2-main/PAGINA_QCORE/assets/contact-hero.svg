@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B0F1A"/>
+      <stop offset="1" stop-color="#151030"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#A5B4FC"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="glow2"><feGaussianBlur stdDeviation="20" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="shadow"><feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#6366F1" flood-opacity=".25"/></filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg)"/>
+  <!-- Dot pattern -->
+  <pattern id="dots" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+    <circle cx="20" cy="20" r="1" fill="#818CF8" opacity=".08"/>
+  </pattern>
+  <rect width="960" height="540" fill="url(#dots)"/>
+  <!-- Ambient glow -->
+  <circle cx="480" cy="260" r="200" fill="#6366F1" opacity=".05" filter="url(#glow2)"/>
+
+  <!-- Large envelope in center -->
+  <g transform="translate(280, 80)" filter="url(#shadow)">
+    <!-- Envelope body -->
+    <rect width="400" height="280" rx="20" fill="#1E1B4B" stroke="#6366F1" stroke-width="2.5"/>
+    <!-- Envelope bottom fold -->
+    <path d="M0 100 L200 230 L400 100" fill="#1E1B4B"/>
+    <path d="M0 100 L200 230 L400 100" fill="none" stroke="#6366F1" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Envelope top flap -->
+    <path d="M0 0 L200 140 L400 0" fill="#252057" stroke="#6366F1" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Inner glow on flap -->
+    <path d="M20 10 L200 130 L380 10" fill="#312E81" opacity=".5"/>
+    <!-- Letter poking out -->
+    <rect x="60" y="-40" width="280" height="120" rx="12" fill="#1F2937" stroke="#334155" stroke-width="1.5"/>
+    <rect x="90" y="-20" width="180" height="8" rx="4" fill="#6366F1" opacity=".4"/>
+    <rect x="90" y="0" width="140" height="6" rx="3" fill="#334155"/>
+    <rect x="90" y="14" width="160" height="6" rx="3" fill="#334155" opacity=".6"/>
+    <rect x="90" y="28" width="120" height="6" rx="3" fill="#334155" opacity=".4"/>
+    <rect x="90" y="42" width="100" height="6" rx="3" fill="#334155" opacity=".3"/>
+    <!-- Stamp on letter -->
+    <rect x="280" y="-25" width="40" height="45" rx="6" fill="#1E1B4B" stroke="#6366F1" stroke-width="1"/>
+    <circle cx="300" cy="-5" r="10" fill="none" stroke="#818CF8" stroke-width="1.5"/>
+    <circle cx="300" cy="-5" r="4" fill="#6366F1"/>
+  </g>
+
+  <!-- Left chat bubble -->
+  <g filter="url(#glow)" opacity=".85">
+    <rect x="60" y="180" width="170" height="70" rx="18" fill="#1E1B4B" stroke="#818CF8" stroke-width="2"/>
+    <polygon points="140,250 125,250 155,280" fill="#1E1B4B" stroke="#818CF8" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Dots animation (typing) -->
+    <circle cx="115" cy="215" r="6" fill="#818CF8" opacity=".8"/>
+    <circle cx="140" cy="215" r="6" fill="#818CF8" opacity=".5"/>
+    <circle cx="165" cy="215" r="6" fill="#818CF8" opacity=".3"/>
+  </g>
+
+  <!-- Right chat bubble -->
+  <g filter="url(#glow)" opacity=".75">
+    <rect x="730" y="160" width="160" height="60" rx="16" fill="#312E81" stroke="#6366F1" stroke-width="2"/>
+    <polygon points="790,220 805,220 775,245" fill="#312E81" stroke="#6366F1" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="755" y="182" width="110" height="7" rx="3.5" fill="#818CF8" opacity=".5"/>
+    <rect x="755" y="196" width="80" height="6" rx="3" fill="#818CF8" opacity=".3"/>
+  </g>
+
+  <!-- Phone icon (bottom left) -->
+  <g transform="translate(100, 380)" opacity=".6">
+    <rect width="56" height="56" rx="14" fill="#1E1B4B" stroke="#6366F1" stroke-width="1.5"/>
+    <!-- Phone handset -->
+    <g transform="translate(14, 14)" fill="none" stroke="#818CF8" stroke-width="2.5" stroke-linecap="round">
+      <path d="M0 8 Q0 0 8 0 L12 0 L12 10 L8 12 Q16 20 20 16 L22 12 L28 12 Q28 20 20 28 L8 28 Q0 28 0 20Z"/>
+    </g>
+  </g>
+
+  <!-- Email @ icon (bottom right) -->
+  <g transform="translate(800, 370)" opacity=".6">
+    <rect width="56" height="56" rx="14" fill="#1E1B4B" stroke="#818CF8" stroke-width="1.5"/>
+    <g transform="translate(28, 28)">
+      <circle r="14" fill="none" stroke="#818CF8" stroke-width="2.5"/>
+      <circle r="6" fill="none" stroke="#A5B4FC" stroke-width="2"/>
+      <path d="M6 0 L6 8 Q10 14 14 8" fill="none" stroke="#818CF8" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Location pin (bottom center) -->
+  <g transform="translate(460, 410)" opacity=".5">
+    <rect width="48" height="48" rx="12" fill="#1E1B4B" stroke="#A5B4FC" stroke-width="1.5"/>
+    <g transform="translate(24, 20)">
+      <path d="M0 -10 A10 10 0 1 1 0 10 Q0 20 0 20 Q0 20 0 10 A10 10 0 1 1 0 -10Z" fill="none" stroke="#A5B4FC" stroke-width="2"/>
+      <circle r="4" fill="#A5B4FC" opacity=".6"/>
+    </g>
+  </g>
+
+  <!-- Connection arcs -->
+  <g stroke="#6366F1" stroke-width="1" stroke-dasharray="8 6" opacity=".15">
+    <path d="M230 215 Q350 300 420 250" fill="none"/>
+    <path d="M730 190 Q650 280 540 260" fill="none"/>
+    <path d="M128 420 Q300 460 460 434" fill="none"/>
+    <path d="M508 434 Q650 460 800 398" fill="none"/>
+  </g>
+
+  <!-- Floating particles -->
+  <circle cx="50" cy="80" r="3" fill="#6366F1" opacity=".3"/>
+  <circle cx="910" cy="100" r="2.5" fill="#818CF8" opacity=".25"/>
+  <circle cx="480" cy="500" r="2" fill="#A5B4FC" opacity=".2"/>
+  <circle cx="180" cy="480" r="2" fill="#6366F1" opacity=".2"/>
+  <circle cx="850" cy="480" r="3" fill="#818CF8" opacity=".15"/>
+
+  <!-- Signal waves (top right) -->
+  <g transform="translate(870, 50)" opacity=".2" fill="none" stroke="#A5B4FC" stroke-width="2">
+    <path d="M0 20 Q10 0 20 20"/>
+    <path d="M-8 20 Q10 -10 28 20"/>
+    <path d="M-16 20 Q10 -20 36 20"/>
+  </g>
+</svg>

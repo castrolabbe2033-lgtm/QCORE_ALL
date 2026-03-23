@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ROADIX | Identidad</title>
+    <meta name="description" content="Misión, visión, valores y propuesta de valor de ROADIX, la solución de QCore Spa para talleres automotrices." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-theme="dark" data-page="identity">
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="./index.html" aria-label="Ir al inicio de ROADIX">
+          <svg class="brand-logo" viewBox="0 0 280 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1" y="2" width="40" height="40" rx="11" fill="rgba(43,190,249,0.08)" stroke="#2bbef9" stroke-width="1.5"/><path d="M11 30 A12 12 0 1 1 31 30" fill="none" stroke="#2bbef9" stroke-width="2.2" stroke-linecap="round"/><line x1="21" y1="27" x2="28" y2="16" stroke="#ffb648" stroke-width="2.2" stroke-linecap="round"/><circle cx="21" cy="27" r="2.2" fill="#ffb648"/><line x1="11" y1="33" x2="31" y2="33" stroke="#2bbef9" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/><text x="50" y="23" font-family="'Rajdhani',sans-serif" font-weight="700" font-size="24" fill="currentColor" letter-spacing="1.5">ROADIX</text><text x="50" y="38" font-family="'Manrope',sans-serif" font-weight="600" font-size="7.5" fill="#ffb648" letter-spacing="1.2" data-i18n="brand.subtitle">GESTIÓN DE TALLERES EN LA NUBE</text></svg>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
+        <nav id="main-nav" class="main-nav">
+          <a href="./index.html" data-nav="home" data-i18n="nav.home">Home</a>
+          <a href="./identity.html" data-nav="identity" data-i18n="nav.identity">Nosotros</a>
+          <a href="./modules.html" data-nav="modules" data-i18n="nav.modules">Módulos</a>
+          <a href="./benefits.html" data-nav="benefits" data-i18n="nav.benefits">Planes</a>
+          <a href="./demo.html" data-nav="demo" data-i18n="nav.demo">Demo</a>
+          <a class="nav-dashboard" href="./login.html" data-i18n="nav.dashboard">Dashboard</a>
+        </nav>
+        <div class="topbar-actions">
+          <button class="lang-toggle" type="button" data-lang-toggle aria-label="Toggle language">ES</button>
+          <button class="theme-toggle" type="button" aria-label="Cambiar tema"><span class="theme-toggle-icon">◐</span></button>
+        </div>
+      </header>
+      <main>
+        <section class="page-hero reveal">
+          <p class="eyebrow" data-i18n="identityPage.eyebrow">Identidad del producto</p>
+          <h1 data-i18n="identityPage.title">Misión, visión y fundamentos estratégicos de ROADIX.</h1>
+          <p class="hero-text page-intro" data-i18n="identityPage.intro">Esta página concentra la narrativa institucional del producto para presentaciones formales, propuestas comerciales y material corporativo de QCore Spa.</p>
+        </section>
+        <section class="section identity-page-layout">
+          <div class="tabs-card reveal">
+            <div class="tabs-list" role="tablist" aria-label="Identidad ROADIX">
+              <button class="tab-btn is-active" id="tab-mission" role="tab" aria-selected="true" aria-controls="panel-mission" data-tab-target="mission" type="button" data-i18n="identity.tabMission">Misión</button>
+              <button class="tab-btn" id="tab-vision" role="tab" aria-selected="false" aria-controls="panel-vision" data-tab-target="vision" type="button" data-i18n="identity.tabVision">Visión</button>
+              <button class="tab-btn" id="tab-values" role="tab" aria-selected="false" aria-controls="panel-values" data-tab-target="values" type="button" data-i18n="identity.tabValues">Valores</button>
+              <button class="tab-btn" id="tab-promise" role="tab" aria-selected="false" aria-controls="panel-promise" data-tab-target="promise" type="button" data-i18n="identity.tabPromise">Propuesta</button>
+            </div>
+            <div class="tab-panels">
+              <section class="tab-panel is-active" id="panel-mission" role="tabpanel" aria-labelledby="tab-mission" data-tab-panel="mission">
+                <h3 data-i18n="identity.missionTitle">Misión</h3>
+                <p data-i18n="identity.missionText">Impulsar la transformación digital de talleres automotrices con una plataforma práctica, robusta y especializada que conecte operación, servicio al cliente y control financiero.</p>
+              </section>
+              <section class="tab-panel" id="panel-vision" role="tabpanel" aria-labelledby="tab-vision" data-tab-panel="vision" hidden>
+                <h3 data-i18n="identity.visionTitle">Visión</h3>
+                <p data-i18n="identity.visionText">Convertirse en la referencia tecnológica para la gestión integral del taller en Latinoamérica, elevando la profesionalización y escalabilidad del rubro automotor.</p>
+              </section>
+              <section class="tab-panel" id="panel-values" role="tabpanel" aria-labelledby="tab-values" data-tab-panel="values" hidden>
+                <h3 data-i18n="identity.valuesTitle">Valores</h3>
+                <ul class="pill-list">
+                  <li data-i18n="identity.value1">Especialización en el rubro</li>
+                  <li data-i18n="identity.value2">Claridad operativa</li>
+                  <li data-i18n="identity.value3">Trazabilidad y control</li>
+                  <li data-i18n="identity.value4">Escalabilidad SaaS</li>
+                  <li data-i18n="identity.value5">Experiencia de servicio profesional</li>
+                </ul>
+              </section>
+              <section class="tab-panel" id="panel-promise" role="tabpanel" aria-labelledby="tab-promise" data-tab-panel="promise" hidden>
+                <h3 data-i18n="identity.promiseTitle">Propuesta de valor</h3>
+                <p data-i18n="identity.promiseText">ROADIX reúne en un solo entorno la operación técnica, la administración comercial y la relación con el cliente, reduciendo fricción interna y elevando la rentabilidad del taller.</p>
+              </section>
+            </div>
+          </div>
+          <aside class="identity-side-card reveal reveal-delay-1">
+            <p class="panel-label" data-i18n="identity.sideLabel">Enfoque de QCore Spa</p>
+            <h3 data-i18n="identity.sideTitle">Producto vertical, diseño corporativo y visión comercial.</h3>
+            <p data-i18n="identity.sideText">La identidad visual y narrativa de esta página está pensada para presentar ROADIX como un activo de producto serio, diferenciador y listo para conversación con clientes o partners.</p>
+          </aside>
+        </section>
+
+        <section class="section narrative-section">
+          <div class="section-heading reveal compact-heading">
+            <p class="eyebrow" data-i18n="identityPage.extraEyebrow">Marco estratégico</p>
+            <h2 data-i18n="identityPage.extraTitle">La identidad del producto también guía cómo se vende y cómo se implementa.</h2>
+          </div>
+          <div class="summary-grid reveal reveal-delay-1">
+            <article class="summary-card accent-card">
+              <h3 data-i18n="identity.extra1Title">Especialización real</h3>
+              <p data-i18n="identity.extra1Text">ROADIX no intenta ser un ERP genérico. Su lenguaje, flujos y prioridades nacen desde la operación del taller.</p>
+            </article>
+            <article class="summary-card accent-card">
+              <h3 data-i18n="identity.extra2Title">Claridad comercial</h3>
+              <p data-i18n="identity.extra2Text">La propuesta de valor es simple de explicar: más control operativo, mejor atención y decisiones más informadas.</p>
+            </article>
+            <article class="summary-card accent-card">
+              <h3 data-i18n="identity.extra3Title">Base de crecimiento</h3>
+              <p data-i18n="identity.extra3Text">La identidad del producto prepara el terreno para branding, demos, alianzas y evolución comercial de largo plazo.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <hr />
+        <div class="footer-bottom">
+          <span class="footer-qcore-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="18" height="18"><rect width="32" height="32" rx="7" fill="#5b50d5"></rect><text x="16" y="23" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="800" fill="#fff">Q</text></svg></span>
+          <a href="https://www.qcorespa.com/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;"><span>Producto de <strong>QCORE SPA</strong> © 2026</span></a>
+        </div>
+      </footer>
+    </div>
+    <script src="./script.js"></script>
+  </body>
+</html>

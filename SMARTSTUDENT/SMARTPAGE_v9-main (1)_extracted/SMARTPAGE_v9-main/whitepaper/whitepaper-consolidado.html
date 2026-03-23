@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>White Paper 2026 — Smart Student | Analítica Predictiva y IA Generativa contra el Absentismo Crónico</title>
+
+    <!-- Fuentes corporativas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Chart.js para gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <style>
+        /* ============================================
+           SMART STUDENT — CORPORATE DESIGN SYSTEM
+           ============================================ */
+        :root {
+            --blue-600: #2563eb;
+            --blue-700: #1E40AF;
+            --blue-500: #3B82F6;
+            --blue-400: #60a5fa;
+            --blue-100: #dbeafe;
+            --blue-50:  #eff6ff;
+            --neon:     #4ADE80;
+            --neon-dark:#22c55e;
+            --dark:     #0f172a;
+            --dark-800: #1e293b;
+            --dark-700: #334155;
+            --gray-600: #475569;
+            --gray-500: #64748b;
+            --gray-400: #94a3b8;
+            --gray-200: #e2e8f0;
+            --gray-100: #f1f5f9;
+            --gray-50:  #f8fafc;
+            --white:    #ffffff;
+            --gradient: linear-gradient(135deg, #2563eb 0%, #3B82F6 50%, #4ADE80 100%);
+            --gradient-blue: linear-gradient(135deg, #1E40AF 0%, #2563eb 100%);
+            --font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font);
+            color: var(--dark);
+            background: var(--white);
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.7;
+        }
+
+        /* ============ COVER PAGE ============ */
+        .cover {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 40%, #0f172a 100%);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 4rem 2rem;
+        }
+
+        .cover::before {
+            content: '';
+            position: absolute;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(37,99,235,0.25) 0%, transparent 70%);
+            top: -100px; right: -100px;
+            border-radius: 50%;
+        }
+
+        .cover::after {
+            content: '';
+            position: absolute;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(74,222,128,0.15) 0%, transparent 70%);
+            bottom: -50px; left: -50px;
+            border-radius: 50%;
+        }
+
+        .cover-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cover-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 3rem;
+        }
+
+        .cover-logo img {
+            width: 48px; height: 48px;
+        }
+
+        .cover-logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .cover-badge {
+            display: inline-block;
+            padding: 0.5rem 1.25rem;
+            border-radius: 100px;
+            background: rgba(37,99,235,0.2);
+            border: 1px solid rgba(59,130,246,0.3);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--blue-400);
+            margin-bottom: 2rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .cover h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.03em;
+        }
+
+        .cover h1 .highlight {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cover-subtitle {
+            font-size: 1.15rem;
+            color: rgba(255,255,255,0.6);
+            max-width: 700px;
+            line-height: 1.8;
+            margin-bottom: 3rem;
+        }
+
+        .cover-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.4);
+        }
+
+        .cover-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cover-meta .dot {
+            width: 6px; height: 6px;
+            background: var(--neon);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .cover-url {
+            margin-top: 4rem;
+            font-size: 1rem;
+            color: rgba(255,255,255,0.3);
+            font-weight: 500;
+            letter-spacing: 0.05em;
+        }
+
+        /* ============ TABLE OF CONTENTS ============ */
+        .toc-page {
+            padding: 5rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .toc-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--blue-600);
+            margin-bottom: 2.5rem;
+        }
+
+        .toc-list {
+            list-style: none;
+        }
+
+        .toc-list li {
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .toc-list a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.1rem 0;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: color 0.2s;
+        }
+
+        .toc-list a:hover {
+            color: var(--blue-600);
+        }
+
+        .toc-num {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--blue-600);
+            min-width: 2.5rem;
+        }
+
+        .toc-dots {
+            flex: 1;
+            border-bottom: 2px dotted var(--gray-200);
+            margin: 0 1rem;
+            height: 1px;
+        }
+
+        /* ============ SECTION LAYOUT ============ */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .section-divider {
+            height: 4px;
+            background: var(--gradient);
+            border: none;
+            border-radius: 2px;
+            margin: 0;
+        }
+
+        .section-number {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--blue-600);
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+            color: var(--dark);
+        }
+
+        .section h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .section h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            color: var(--blue-700);
+        }
+
+        .section p {
+            margin-bottom: 1.25rem;
+            color: var(--gray-600);
+        }
+
+        .section ul, .section ol {
+            margin-bottom: 1.25rem;
+            padding-left: 1.5rem;
+        }
+
+        .section li {
+            margin-bottom: 0.5rem;
+            color: var(--gray-600);
+        }
+
+        /* ============ HIGHLIGHT BOXES ============ */
+        .callout {
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .callout-blue {
+            background: var(--blue-50);
+            border-left: 4px solid var(--blue-600);
+        }
+
+        .callout-green {
+            background: #f0fdf4;
+            border-left: 4px solid var(--neon-dark);
+        }
+
+        .callout-dark {
+            background: var(--dark);
+            color: var(--white);
+            border-left: 4px solid var(--blue-500);
+            border-radius: 16px;
+        }
+
+        .callout-dark p {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .callout-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .callout-blue .callout-title { color: var(--blue-700); }
+        .callout-green .callout-title { color: var(--neon-dark); }
+        .callout-dark .callout-title { color: var(--white); }
+
+        /* ============ STAT CARDS ============ */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 16px;
+            padding: 1.75rem;
+            text-align: center;
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+
+        .stat-card:hover {
+            box-shadow: 0 10px 40px rgba(37,99,235,0.12);
+            transform: translateY(-2px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+            font-weight: 500;
+        }
+
+        /* ============ PHASE TIMELINE ============ */
+        .timeline {
+            position: relative;
+            margin: 2.5rem 0;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 1.5rem 0 1.5rem 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.55rem;
+            top: 2rem;
+            width: 14px;
+            height: 14px;
+            background: var(--blue-600);
+            border-radius: 50%;
+            border: 3px solid var(--white);
+            box-shadow: 0 0 0 3px var(--blue-600);
+        }
+
+        .timeline-item:nth-child(2)::before { background: var(--blue-500); box-shadow: 0 0 0 3px var(--blue-500); }
+        .timeline-item:nth-child(3)::before { background: var(--neon-dark); box-shadow: 0 0 0 3px var(--neon-dark); }
+
+        .timeline-phase {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--blue-600);
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-desc {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+        }
+
+        /* ============ CHART CONTAINERS ============ */
+        .chart-container {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .chart-container canvas {
+            max-height: 350px;
+        }
+
+        .chart-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .chart-caption {
+            font-size: 0.8rem;
+            color: var(--gray-400);
+            margin-top: 1rem;
+            font-style: italic;
+        }
+
+        /* ============ DATA TABLE ============ */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--gray-200);
+        }
+
+        .data-table thead {
+            background: var(--dark);
+            color: var(--white);
+        }
+
+        .data-table th {
+            padding: 1rem 1.25rem;
+            text-align: left;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .data-table td {
+            padding: 1rem 1.25rem;
+            font-size: 0.95rem;
+            border-bottom: 1px solid var(--gray-100);
+            color: var(--gray-600);
+        }
+
+        .data-table tbody tr:nth-child(even) {
+            background: var(--gray-50);
+        }
+
+        .data-table tbody tr:hover {
+            background: var(--blue-50);
+        }
+
+        /* ============ ARCHITECTURE DIAGRAM ============ */
+        .architecture-diagram {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin: 2rem 0;
+            color: var(--white);
+        }
+
+        .arch-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .arch-layer {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .arch-layer-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--blue-400);
+            margin-bottom: 0.75rem;
+        }
+
+        .arch-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .arch-item {
+            background: rgba(37,99,235,0.15);
+            border: 1px solid rgba(59,130,246,0.3);
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--blue-100);
+        }
+
+        .arch-item.green {
+            background: rgba(74,222,128,0.15);
+            border-color: rgba(74,222,128,0.3);
+            color: #bbf7d0;
+        }
+
+        .arch-arrow {
+            text-align: center;
+            font-size: 1.5rem;
+            color: rgba(255,255,255,0.2);
+            padding: 0.25rem 0;
+        }
+
+        /* ============ QUOTE ============ */
+        blockquote {
+            border-left: 4px solid var(--blue-600);
+            padding: 1.5rem 2rem;
+            margin: 2rem 0;
+            background: var(--gray-50);
+            border-radius: 0 12px 12px 0;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--dark);
+            font-style: italic;
+        }
+
+        /* ============ KPI PILLS ============ */
+        .kpi-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin: 1.5rem 0;
+        }
+
+        .kpi-pill {
+            background: var(--blue-50);
+            border: 1px solid var(--blue-100);
+            border-radius: 100px;
+            padding: 0.5rem 1.25rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--blue-700);
+        }
+
+        /* ============ FOOTER ============ */
+        .wp-footer-section {
+            background: var(--dark);
+            color: rgba(255,255,255,0.5);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .wp-footer-section .footer-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .wp-footer-section .footer-logo img {
+            width: 36px; height: 36px;
+        }
+
+        .wp-footer-section .footer-logo span {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--white);
+        }
+
+        .wp-footer-section p {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .wp-footer-section a {
+            color: var(--blue-400);
+            text-decoration: none;
+        }
+
+        .wp-footer-section a:hover {
+            text-decoration: underline;
+        }
+
+        /* ============ CTA BANNER ============ */
+        .cta-banner {
+            background: var(--gradient);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            margin: 3rem 0;
+            color: var(--white);
+        }
+
+        .cta-banner h3 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        .cta-banner p {
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--white);
+            color: var(--blue-600);
+            font-weight: 700;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* ============ PRINT ============ */
+        @media print {
+            .cover { min-height: auto; page-break-after: always; }
+            .toc-page { page-break-after: always; }
+            .section { page-break-inside: avoid; }
+            .chart-container { page-break-inside: avoid; }
+            .cta-banner { display: none; }
+            body { font-size: 11pt; }
+        }
+
+        @media (max-width: 640px) {
+            .cover h1 { font-size: 2rem; }
+            .section { padding: 3rem 1.5rem; }
+            .stat-grid { grid-template-columns: 1fr; }
+            .architecture-diagram { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══════════════════════════════════════════
+         PORTADA
+         ═══════════════════════════════════════════ -->
+    <section class="cover">
+        <div class="cover-inner">
+            <div class="cover-logo">
+                <img src="/img/logo3.1.ico" alt="Smart Student">
+                <span class="cover-logo-text">Smart Student</span>
+            </div>
+
+            <div class="cover-badge">White Paper · Estrategia EdTech 2026</div>
+
+            <h1>
+                Analítica Predictiva y<br>
+                <span class="highlight">Modelos GenAI</span><br>
+                contra el Absentismo Crónico
+            </h1>
+
+            <p class="cover-subtitle">
+                La transición de la gestión reactiva a la prevención estratégica del absentismo crónico en Chile. 
+                Cómo la inteligencia artificial transforma datos dispersos en decisiones que protegen trayectorias educativas.
+            </p>
+
+            <div class="cover-meta">
+                <span><span class="dot"></span> Febrero 2026</span>
+                <span><span class="dot"></span> Versión consolidada</span>
+                <span><span class="dot"></span> Smart Student Inc.</span>
+            </div>
+
+            <div class="cover-url">smartstudent.cl</div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         TABLA DE CONTENIDOS
+         ═══════════════════════════════════════════ -->
+    <section class="toc-page">
+        <div class="toc-title">Contenidos</div>
+        <ul class="toc-list">
+            <li><a href="#sec1"><span class="toc-num">01</span> Resumen Ejecutivo <span class="toc-dots"></span></a></li>
+            <li><a href="#sec2"><span class="toc-num">02</span> El Cambio de Paradigma <span class="toc-dots"></span></a></li>
+            <li><a href="#sec3"><span class="toc-num">03</span> Arquitectura del Ecosistema <span class="toc-dots"></span></a></li>
+            <li><a href="#sec4"><span class="toc-num">04</span> Metodología de Implementación <span class="toc-dots"></span></a></li>
+            <li><a href="#sec5"><span class="toc-num">05</span> Caso de Negocio (ROI) <span class="toc-dots"></span></a></li>
+            <li><a href="#sec6"><span class="toc-num">06</span> Conclusiones y Hoja de Ruta <span class="toc-dots"></span></a></li>
+        </ul>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- ═══════════════════════════════════════════
+         SECCIÓN 1: RESUMEN EJECUTIVO
+         ═══════════════════════════════════════════ -->
+    <section class="section" id="sec1">
+        <span class="section-number">Sección 01</span>
+        <h2>Resumen Ejecutivo</h2>
+
+        <blockquote>
+            La paradoja del éxito aparente: ¿Por qué la matrícula no asegura la trayectoria?
+        </blockquote>
+
+        <p>
+            Al cierre del ciclo escolar 2024, el sistema educativo chileno celebró una victoria estadística: 
+            la tasa de desvinculación escolar alcanzó un mínimo histórico cercano al <strong>1,3%</strong>, 
+            revirtiendo las tendencias negativas post-pandemia. Sin embargo, bajo esta superficie de estabilidad 
+            se esconde una crisis operativa latente.
+        </p>
+
+        <div class="stat-grid">
+            <div class="stat-card">
+                <div class="stat-number">931.735</div>
+                <div class="stat-label">Estudiantes con inasistencia grave en 2024</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">15%+</div>
+                <div class="stat-label">De días lectivos perdidos por alumno afectado</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">~1M</div>
+                <div class="stat-label">Alumnos matriculados pero pedagógicamente desconectados</div>
+            </div>
+        </div>
+
+        <p>
+            Los informes de asistencia de 2024 revelan que <strong>931.735 estudiantes</strong> presentaron 
+            inasistencia grave, perdiendo más del 15% de sus días lectivos. En términos prácticos, esto significa 
+            que casi un millón de estudiantes siguen matriculados formalmente, pero están pedagógicamente desconectados.
+        </p>
+
+        <div class="callout callout-dark">
+            <div class="callout-title">Propuesta Smart Student</div>
+            <p>
+                Cambio de paradigma hacia <strong>Gobernanza de Datos Predictiva</strong>. Mediante la implementación 
+                de modelos de Inteligencia Artificial Generativa (GenAI) y redes neuronales de clasificación, 
+                Smart Student actúa como un sistema de alerta temprana capaz de:
+            </p>
+            <ul style="margin-top: 1rem; padding-left: 1.5rem;">
+                <li style="color: rgba(255,255,255,0.7); margin-bottom: 0.5rem;">
+                    <strong style="color: #60a5fa;">Detectar</strong> patrones de "deserción silenciosa" (absentismo crónico) meses antes de que el estudiante abandone el sistema.
+                </li>
+                <li style="color: rgba(255,255,255,0.7); margin-bottom: 0.5rem;">
+                    <strong style="color: #60a5fa;">Predecir</strong> riesgos financieros y académicos cruzando variables de comportamiento, pagos y rendimiento.
+                </li>
+                <li style="color: rgba(255,255,255,0.7);">
+                    <strong style="color: #60a5fa;">Prescribir</strong> intervenciones personalizadas para equipos directivos, optimizando la retención y la sostenibilidad de la institución.
+                </li>
+            </ul>
+        </div>
+
+        <p>
+            Este documento técnico sostiene que el modelo de gestión escolar tradicional —basado en el registro 
+            administrativo y la reacción ante la "nota roja" o la deserción consumada— ha quedado obsoleto 
+            para los desafíos del 2026. La tecnología deja de ser un soporte administrativo para convertirse 
+            en el motor de equidad y eficiencia educativa.
+        </p>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- ═══════════════════════════════════════════
+         SECCIÓN 2: EL CAMBIO DE PARADIGMA
+         ═══════════════════════════════════════════ -->
+    <section class="section" id="sec2">
+        <span class="section-number">Sección 02</span>
+        <h2>El Cambio de Paradigma: De la Reacción a la Predicción</h2>
+
+        <h3>2.1 La Insuficiencia del "Dato Histórico"</h3>
+        <p>
+            Durante décadas, los sostenedores y equipos directivos han gestionado sus instituciones mirando 
+            por el espejo retrovisor. Los Sistemas de Información Estudiantil (SIS) tradicionales entregan 
+            "autopsias" de la gestión: reportes de asistencia del mes pasado o balances financieros del año anterior.
+        </p>
+
+        <div class="callout callout-blue">
+            <div class="callout-title">El desafío clave</div>
+            <p style="margin-bottom:0;">
+                En 2026, <strong>gestionar con datos de hace 30 días es gestionar a ciegas</strong>. 
+                La evidencia del Centro de Estudios del Mineduc (2024-2025) y Acción Educar demuestra que 
+                el alumno promedio en Chile pierde aproximadamente <strong>24,5 días de clases al año</strong>. 
+                Si un colegio espera a fin de semestre para consolidar estas cifras, el daño en la trayectoria 
+                educativa es a menudo irreversible.
+            </p>
+        </div>
+
+        <h3>2.2 Absentismo Crónico: El Enemigo Invisible</h3>
+        <p>
+            El concepto de "asistencia promedio" (ej. "nuestro colegio tiene un 88% de asistencia") es una 
+            <strong>métrica vanidosa</strong> que oculta focos de riesgo. El verdadero indicador de salud 
+            institucional en 2026 es el <strong>Absentismo Crónico</strong>.
+        </p>
+
+        <!-- GRÁFICO: Inasistencia grave por nivel -->
+        <div class="chart-container">
+            <div class="chart-title">Figura 1 — Inasistencia grave por nivel educativo (Chile, 2024)</div>
+            <canvas id="chart-inasistencia"></canvas>
+            <div class="chart-caption">Fuente: Centro de Estudios Mineduc, 2024. Porcentaje de estudiantes con más del 15% de días lectivos perdidos.</div>
+        </div>
+
+        <div class="callout callout-green">
+            <div class="callout-title">La implicancia</div>
+            <p style="margin-bottom:0;">
+                Un estudiante no decide abandonar el colegio de un día para otro. La deserción es un 
+                <strong>proceso erosivo</strong> que comienza con faltas intermitentes (lunes y viernes), 
+                sigue con desconexión emocional y culmina con la desvinculación. La detección temprana 
+                puede cambiar radicalmente el resultado.
+            </p>
+        </div>
+
+        <!-- GRÁFICO: Deserción silenciosa -->
+        <div class="chart-container">
+            <div class="chart-title">Figura 2 — Deserción silenciosa: detección temprana vs. tardía</div>
+            <canvas id="chart-desercion"></canvas>
+            <div class="chart-caption">Modelo ilustrativo basado en datos de intervención de Smart Student. La detección temprana (≤3 meses) permite revertir el 78% de los casos.</div>
+        </div>
+
+        <h3>2.3 La Tecnología como Agente de Cambio</h3>
+        <p>
+            El desafío actual no es la falta de datos, sino la <strong>incapacidad humana de procesar 
+            su volumen y complejidad en tiempo real</strong>. Un inspector o profesor jefe no puede 
+            correlacionar mentalmente la asistencia de 400 alumnos con sus historiales de pago, sus 
+            anotaciones de convivencia y sus notas parciales para predecir quién faltará el próximo mes.
+        </p>
+        <p>
+            Aquí es donde Smart Student redefine la gestión. Al integrar un "Lago de Datos" (Data Lake) 
+            unificado, transformamos el caos de planillas aisladas en <strong>inteligencia estratégica</strong>. 
+            No le decimos al directivo qué pasó ayer; le mostramos qué es probable que ocurra mañana si 
+            no interviene hoy.
+        </p>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- ═══════════════════════════════════════════
+         SECCIÓN 3: ARQUITECTURA DEL ECOSISTEMA
+         ═══════════════════════════════════════════ -->
+    <section class="section" id="sec3">
+        <span class="section-number">Sección 03</span>
+        <h2>Arquitectura del Ecosistema: Más Allá del Dato Histórico</h2>
+
+        <p>
+            Mientras los sistemas tradicionales (SIS) almacenan datos de forma pasiva, Smart Student opera 
+            como un <strong>organismo activo</strong>. Nuestra arquitectura no solo custodia la información; 
+            la procesa, la interpreta y genera estrategias de acción mediante un enfoque de 
+            <strong>Inteligencia Artificial Híbrida (Predictiva + Generativa)</strong>.
+        </p>
+
+        <!-- DIAGRAMA DE ARQUITECTURA -->
+        <div class="architecture-diagram">
+            <div style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.75rem;">Arquitectura Tecnológica Smart Student</div>
+            <div style="font-size: 0.85rem; color: rgba(255,255,255,0.5); margin-bottom: 1.5rem;">Data Lake unificado + Motor IA Híbrida → Acción preventiva</div>
+
+            <div class="arch-grid">
+                <div class="arch-layer">
+                    <div class="arch-layer-title">Capa 1 — Ingesta Multivariable (Data Lake)</div>
+                    <div class="arch-items">
+                        <span class="arch-item">Notas parciales</span>
+                        <span class="arch-item">Asistencia diaria</span>
+                        <span class="arch-item">Patrones de atrasos</span>
+                        <span class="arch-item">Libro de clases digital</span>
+                        <span class="arch-item">Convivencia escolar</span>
+                        <span class="arch-item">Historial de pagos</span>
+                        <span class="arch-item">Morosidad</span>
+                    </div>
+                </div>
+
+                <div class="arch-arrow">▼</div>
+
+                <div class="arch-layer">
+                    <div class="arch-layer-title">Capa 2 — Motor de Inferencia (Genkit + Gemini)</div>
+                    <div class="arch-items">
+                        <span class="arch-item">Nivel 1: Analítica Predictiva (Radar)</span>
+                        <span class="arch-item green">Nivel 2: IA Generativa (Copiloto)</span>
+                    </div>
+                </div>
+
+                <div class="arch-arrow">▼</div>
+
+                <div class="arch-layer">
+                    <div class="arch-layer-title">Capa 3 — Salidas accionables</div>
+                    <div class="arch-items">
+                        <span class="arch-item green">Alertas tempranas</span>
+                        <span class="arch-item green">Planes de intervención</span>
+                        <span class="arch-item green">Comunicaciones auto-generadas</span>
+                        <span class="arch-item green">Minutas para consejo de profesores</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h3>3.1 El Núcleo Tecnológico: Ingesta Multivariable</h3>
+        <p>
+            El primer diferenciador de nuestra arquitectura es la capacidad de <strong>romper los "silos de datos"</strong>. 
+            En lugar de tener la asistencia en un módulo y las finanzas en otro, Smart Student unifica estas dimensiones 
+            en un Data Lake estructurado. El modelo se alimenta de tres flujos de datos críticos para construir 
+            el <strong>"Perfil de Riesgo"</strong> del estudiante:
+        </p>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Flujo de Datos</th>
+                    <th>Variables Clave</th>
+                    <th>Relevancia Predictiva</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Académicos y Asistencia</strong></td>
+                    <td>Notas parciales, inasistencias esporádicas, patrones de atrasos</td>
+                    <td>Indicadores primarios de desconexión</td>
+                </tr>
+                <tr>
+                    <td><strong>Comportamentales</strong></td>
+                    <td>Anotaciones en libro de clases digital, reportes de convivencia</td>
+                    <td>Señales de deterioro emocional o social</td>
+                </tr>
+                <tr>
+                    <td><strong>Financieros y Administrativos</strong></td>
+                    <td>Historial de pagos, morosidad</td>
+                    <td>Predictor correlacionado con deserción (colegios part. subv. y pagados)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>3.2 El Motor de Inferencia: Genkit + Gemini</h3>
+        <p>
+            A diferencia de las plataformas que usan algoritmos estadísticos básicos (regresiones lineales), 
+            Smart Student implementa <strong>Google Gemini</strong> orquestado a través de <strong>Firebase Genkit</strong>. 
+            Esta combinación permite dos niveles de inteligencia:
+        </p>
+
+        <div class="callout callout-blue">
+            <div class="callout-title">Nivel 1: Analítica Predictiva — El Radar</div>
+            <p style="margin-bottom:0;">
+                El modelo analiza patrones históricos complejos. Por ejemplo, es capaz de detectar que 
+                <em>"los estudiantes que llegan tarde los lunes y tienen un retraso en el pago de marzo, 
+                tienen un 85% de probabilidad de deserción en julio"</em>.
+            </p>
+        </div>
+
+        <div class="callout callout-green">
+            <div class="callout-title">Nivel 2: IA Generativa — El Copiloto</div>
+            <p style="margin-bottom:0;">
+                Una vez detectado el riesgo, el sistema no entrega un simple gráfico. Utiliza <strong>IA Generativa</strong> 
+                para redactar planes de intervención sugeridos, correos personalizados a los apoderados y minutas 
+                para el consejo de profesores, ahorrando horas de trabajo administrativo.
+            </p>
+        </div>
+
+        <h3>3.3 Gobernanza de Datos y Ética (Privacy-First)</h3>
+        <p>
+            En un entorno donde trabajamos con menores de edad, la seguridad no es negociable. Toda la arquitectura 
+            se adhiere a los principios de <strong>Privacidad por Diseño</strong>. Los datos sensibles son anonimizados 
+            antes del procesamiento algorítmico, asegurando que las predicciones se basen en patrones objetivos y no 
+            en sesgos demográficos, cumpliendo con la normativa vigente de protección de datos personales en 
+            entornos educativos.
+        </p>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- ═══════════════════════════════════════════
+         SECCIÓN 4: METODOLOGÍA DE IMPLEMENTACIÓN
+         ═══════════════════════════════════════════ -->
+    <section class="section" id="sec4">
+        <span class="section-number">Sección 04</span>
+        <h2>Metodología de Implementación: Del "Insight" a la Acción</h2>
+
+        <p>
+            La tecnología por sí sola no revierte el absentismo; <strong>la gestión sí</strong>. Por ello, 
+            Smart Student incluye un marco metodológico para equipos directivos basado en tres fases:
+        </p>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-phase">Fase 1 — Mes 1</div>
+                <div class="timeline-title">Auditoría y Limpieza de Datos</div>
+                <div class="timeline-desc">
+                    Diagnóstico del estado actual de la base de datos del establecimiento. Centralización 
+                    de la información histórica para "entrenar" al modelo con la realidad específica del colegio. 
+                    Definición de variables mínimas por estudiante y reglas de consistencia.
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-phase">Fase 2 — Mes 2</div>
+                <div class="timeline-title">Configuración de Umbrales</div>
+                <div class="timeline-desc">
+                    Definición de qué constituye una "Alerta Amarilla" o "Roja" según el Proyecto Educativo 
+                    Institucional (PEI). Diseño de tableros de control y asignación de responsables por acción. 
+                    No todos los colegios miden el riesgo igual; el sistema se adapta a la cultura local.
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-phase">Fase 3 — Mes 3 en adelante</div>
+                <div class="timeline-title">Protocolos de Intervención Automatizada</div>
+                <div class="timeline-desc">
+                    Despliegue de flujos de trabajo automáticos. Cuando salta una alerta, el sistema gatilla 
+                    acciones pre-aprobadas (notificaciones a inspectoría, derivación a dupla psicosocial), 
+                    asegurando que ningún alumno en riesgo quede sin atención por falta de tiempo. 
+                    Pilotos por ciclo y seguimiento semanal de casos.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- ═══════════════════════════════════════════
+         SECCIÓN 5: CASO DE NEGOCIO (ROI)
+         ═══════════════════════════════════════════ -->
+    <section class="section" id="sec5">
+        <span class="section-number">Sección 05</span>
+        <h2>Caso de Negocio: El ROI de la Retención</h2>
+
+        <p>
+            Para un sostenedor o equipo directivo, la implementación de tecnología debe justificarse no solo 
+            pedagógicamente, sino también <strong>financieramente</strong>. A continuación, presentamos una 
+            proyección de impacto basada en un establecimiento promedio de 1.000 estudiantes (modelo mixto 
+            con financiamiento estatal y copago/matrícula).
+        </p>
+
+        <h3>5.1 Impacto en la Subvención y Financiamiento</h3>
+        <p>
+            El sistema de subvención escolar en Chile paga por asistencia media mensual. Un aumento marginal 
+            en la asistencia tiene un <strong>impacto exponencial</strong> en los ingresos.
+        </p>
+
+        <!-- GRÁFICO: Impacto en asistencia -->
+        <div class="chart-container">
+            <div class="chart-title">Figura 3 — Impacto en asistencia promedio: Escenario Base vs. Smart Student (+12 meses)</div>
+            <canvas id="chart-asistencia"></canvas>
+            <div class="chart-caption">Escenario Base: 85% asistencia promedio. Escenario Smart Student: 89% con intervención temprana de IA. Ese 4% puede producir millones de pesos anuales en subvención recuperada.</div>
+        </div>
+
+        <div class="stat-grid">
+            <div class="stat-card">
+                <div class="stat-number">85%</div>
+                <div class="stat-label">Asistencia promedio — Escenario Base</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">89%</div>
+                <div class="stat-label">Asistencia promedio — Con Smart Student</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">+4pp</div>
+                <div class="stat-label">Diferencia que autofinancia la plataforma</div>
+            </div>
+        </div>
+
+        <h3>5.2 Reducción de la Carga Administrativa</h3>
+        <p>
+            Más allá del dinero, el recurso más escaso en un colegio es el <strong>tiempo docente</strong>.
+        </p>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Métrica</th>
+                    <th>Gestión Tradicional</th>
+                    <th>Con Smart Student</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Tiempo por gestión de ausencia</td>
+                    <td>~20 minutos por alumno (analizar + llamar + registrar)</td>
+                    <td>Segundos (IA redacta y notifica automáticamente)</td>
+                </tr>
+                <tr>
+                    <td>Horas semanales liberadas para inspectoría</td>
+                    <td>0</td>
+                    <td><strong>+20 horas/semana</strong></td>
+                </tr>
+                <tr>
+                    <td>Enfoque del equipo</td>
+                    <td>Registro administrativo reactivo</td>
+                    <td>Atención presencial y casos de alta complejidad</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- GRÁFICO: Redistribución de tiempo -->
+        <div class="chart-container">
+            <div class="chart-title">Figura 4 — Redistribución del tiempo administrativo</div>
+            <canvas id="chart-tiempo"></canvas>
+            <div class="chart-caption">La automatización libera más de 20 horas semanales del equipo de inspectoría y orientación para tareas de mayor impacto pedagógico.</div>
+        </div>
+
+        <!-- GRÁFICO: Áreas de ROI -->
+        <div class="chart-container">
+            <div class="chart-title">Figura 5 — Áreas de retorno de inversión estimado</div>
+            <canvas id="chart-roi"></canvas>
+            <div class="chart-caption">El ROI no es solo financiero: es pedagógico, social y reputacional.</div>
+        </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- ═══════════════════════════════════════════
+         SECCIÓN 6: CONCLUSIONES Y HOJA DE RUTA
+         ═══════════════════════════════════════════ -->
+    <section class="section" id="sec6">
+        <span class="section-number">Sección 06</span>
+        <h2>Conclusiones y Hoja de Ruta 2026</h2>
+
+        <blockquote>
+            La inteligencia artificial no viene a reemplazar la pedagogía: viene a devolverle tiempo, 
+            foco y humanidad.
+        </blockquote>
+
+        <p>
+            En el contexto chileno, donde el absentismo crónico se instaló como una crisis silenciosa, 
+            la diferencia entre una trayectoria protegida y una desvinculación suele ocurrir semanas o 
+            meses antes de que el caso se haga evidente en un informe de fin de semestre.
+        </p>
+
+        <p>
+            El cambio de paradigma propuesto por Smart Student es <strong>operacional</strong>: pasar de 
+            administrar "lo que ya pasó" a gobernar "lo que es probable que ocurra". Esto implica integrar 
+            asistencia, rendimiento, convivencia y variables administrativas/financieras en un mismo sistema 
+            de señal temprana, con umbrales claros y protocolos accionables.
+        </p>
+
+        <p>
+            La evidencia práctica es directa: cuando una institución identifica patrones (atrasos recurrentes, 
+            ausencias intermitentes, quiebres en hábitos, morosidad, variación abrupta en desempeño) y actúa 
+            con consistencia, la asistencia mejora, la carga administrativa disminuye y la retención se fortalece. 
+            El ROI no es solo financiero: es pedagógico, social y reputacional.
+        </p>
+
+        <div class="callout callout-blue">
+            <div class="callout-title">Tres condiciones para una estrategia de datos madura en 2026</div>
+            <ol style="padding-left: 1.5rem; margin-top: 0.75rem;">
+                <li style="margin-bottom: 0.5rem;"><strong>Calidad y gobernanza de datos</strong> (privacy-first)</li>
+                <li style="margin-bottom: 0.5rem;"><strong>Analítica predictiva</strong> para priorizar riesgo real</li>
+                <li><strong>IA generativa</strong> para convertir hallazgos en comunicaciones, minutas e intervenciones listas para ejecutar</li>
+            </ol>
+        </div>
+
+        <h3>Hoja de Ruta Recomendada (90 días)</h3>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-phase">Días 0–30</div>
+                <div class="timeline-title">Auditoría + Limpieza de Datos</div>
+                <div class="timeline-desc">
+                    Definición de variables mínimas por estudiante y reglas de consistencia. 
+                    Centralización y diagnóstico del estado actual de la base de datos.
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-phase">Días 31–60</div>
+                <div class="timeline-title">Configuración de Umbrales y Tableros</div>
+                <div class="timeline-desc">
+                    Configuración de umbrales (alerta amarilla/roja) alineados al PEI. 
+                    Diseño de tableros y asignación de responsables por acción.
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-phase">Días 61–90</div>
+                <div class="timeline-title">Activación de Protocolos</div>
+                <div class="timeline-desc">
+                    Activación de protocolos automatizados. Pilotos por ciclo, seguimiento semanal 
+                    de casos y mejora continua.
+                </div>
+            </div>
+        </div>
+
+        <h3>KPIs Sugeridos</h3>
+        <div class="kpi-grid">
+            <span class="kpi-pill">Asistencia mensual</span>
+            <span class="kpi-pill">Tasa de inasistencia grave</span>
+            <span class="kpi-pill">Tiempos de respuesta ante alertas</span>
+            <span class="kpi-pill">Retención por cohorte</span>
+            <span class="kpi-pill">Horas admin. recuperadas</span>
+        </div>
+
+        <div class="callout callout-dark" style="margin-top: 2.5rem;">
+            <div class="callout-title" style="font-size: 1.15rem;">La idea simple que impulsa Smart Student</div>
+            <p style="font-size: 1.05rem;">
+                Un colegio inteligente no es el que acumula tecnología, sino el que protege a su comunidad 
+                con mejores decisiones. En 2026, los datos no son burocracia: <strong style="color:#4ADE80;">son prevención</strong>. 
+                Y la prevención es equidad.
+            </p>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         CTA BANNER
+         ═══════════════════════════════════════════ -->
+    <section style="padding: 0 2rem 5rem; max-width: 850px; margin: 0 auto;">
+        <div class="cta-banner">
+            <h3>¿Listo para transformar la gestión de tu colegio?</h3>
+            <p>
+                Solicita una demostración personalizada y descubre cómo Smart Student 
+                puede proteger las trayectorias educativas de tus estudiantes.
+            </p>
+            <a href="https://smartstudent.cl/" class="cta-btn">Solicitar Demo →</a>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         FOOTER
+         ═══════════════════════════════════════════ -->
+    <footer class="wp-footer-section">
+        <div class="footer-logo">
+            <img src="/img/logo3.1.ico" alt="Smart Student">
+            <span>Smart Student</span>
+        </div>
+        <p>El Sistema Operativo de la Educación</p>
+        <p><a href="https://smartstudent.cl">smartstudent.cl</a> · contacto@smartstudent.cl</p>
+        <p style="margin-top: 1.5rem; font-size: 0.8rem; color: rgba(255,255,255,0.3);">
+            © 2026 Smart Student Inc. Todos los derechos reservados. · White Paper Consolidado v1.0 — Febrero 2026
+        </p>
+    </footer>
+
+    <!-- ═══════════════════════════════════════════
+         CHARTS (Chart.js)
+         ═══════════════════════════════════════════ -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const blue600 = '#2563eb';
+        const blue500 = '#3B82F6';
+        const blue400 = '#60a5fa';
+        const blue100 = '#dbeafe';
+        const neon    = '#4ADE80';
+        const neonDk  = '#22c55e';
+        const dark    = '#0f172a';
+        const gray400 = '#94a3b8';
+
+        Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif";
+        Chart.defaults.color = '#64748b';
+
+        // ---- CHART 1: Inasistencia grave por nivel ----
+        new Chart(document.getElementById('chart-inasistencia'), {
+            type: 'bar',
+            data: {
+                labels: ['Ed. Parvularia', 'Básica 1°-4°', 'Básica 5°-8°', 'Media (1°-4°)'],
+                datasets: [{
+                    label: '% estudiantes con inasistencia grave',
+                    data: [46.4, 28.5, 25.2, 31.4],
+                    backgroundColor: [blue600, blue500, blue400, neon],
+                    borderRadius: 8,
+                    borderSkipped: false,
+                    maxBarThickness: 60,
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(ctx) { return ctx.parsed.y + '%'; }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 55,
+                        ticks: { callback: v => v + '%' },
+                        grid: { color: '#f1f5f9' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+
+        // ---- CHART 2: Deserción temprana vs tardía ----
+        new Chart(document.getElementById('chart-desercion'), {
+            type: 'line',
+            data: {
+                labels: ['Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+                datasets: [
+                    {
+                        label: 'Sin intervención (detección tardía)',
+                        data: [100, 96, 90, 82, 72, 60, 50, 42, 36, 30],
+                        borderColor: '#ef4444',
+                        backgroundColor: 'rgba(239,68,68,0.08)',
+                        tension: 0.4,
+                        fill: true,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#ef4444',
+                        borderWidth: 2.5,
+                    },
+                    {
+                        label: 'Con Smart Student (detección temprana)',
+                        data: [100, 97, 95, 93, 91, 90, 89, 89, 88, 88],
+                        borderColor: neon,
+                        backgroundColor: 'rgba(74,222,128,0.08)',
+                        tension: 0.4,
+                        fill: true,
+                        pointRadius: 4,
+                        pointBackgroundColor: neon,
+                        borderWidth: 2.5,
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'bottom', labels: { usePointStyle: true, padding: 20 } }
+                },
+                scales: {
+                    y: {
+                        min: 20,
+                        max: 105,
+                        ticks: { callback: v => v + '%' },
+                        title: { display: true, text: 'Retención de estudiantes en riesgo', font: { size: 12 } },
+                        grid: { color: '#f1f5f9' }
+                    },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // ---- CHART 3: Impacto en asistencia ----
+        new Chart(document.getElementById('chart-asistencia'), {
+            type: 'bar',
+            data: {
+                labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+                datasets: [
+                    {
+                        label: 'Escenario Base',
+                        data: [84, 85, 86, 85, 84, 83, 85, 86, 85, 84, 85, 85],
+                        backgroundColor: blue100,
+                        borderColor: blue400,
+                        borderWidth: 1,
+                        borderRadius: 4,
+                        maxBarThickness: 28,
+                    },
+                    {
+                        label: 'Con Smart Student',
+                        data: [84, 85, 86, 87, 87, 88, 88, 89, 89, 89, 90, 89],
+                        backgroundColor: 'rgba(74,222,128,0.3)',
+                        borderColor: neonDk,
+                        borderWidth: 1,
+                        borderRadius: 4,
+                        maxBarThickness: 28,
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'bottom', labels: { usePointStyle: true, padding: 20 } }
+                },
+                scales: {
+                    y: {
+                        min: 78,
+                        max: 95,
+                        ticks: { callback: v => v + '%' },
+                        grid: { color: '#f1f5f9' }
+                    },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // ---- CHART 4: Redistribución de tiempo ----
+        new Chart(document.getElementById('chart-tiempo'), {
+            type: 'doughnut',
+            data: {
+                labels: [
+                    'Registro manual de asistencia',
+                    'Llamadas telefónicas a apoderados',
+                    'Redacción de informes',
+                    'Atención presencial a estudiantes',
+                    'Análisis pedagógico y estratégico'
+                ],
+                datasets: [
+                    {
+                        label: 'Antes (Gestión Tradicional)',
+                        data: [35, 30, 20, 10, 5],
+                        backgroundColor: ['#1E40AF', blue600, blue500, blue400, blue100],
+                        borderWidth: 0,
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: { display: true, text: 'Antes — Gestión Tradicional', font: { size: 13, weight: '700' }, padding: { bottom: 10 } },
+                    legend: { position: 'bottom', labels: { usePointStyle: true, padding: 12, font: { size: 11 } } },
+                    tooltip: { callbacks: { label: ctx => ctx.label + ': ' + ctx.parsed + '%' } }
+                }
+            }
+        });
+
+        // ---- CHART 5: Áreas de ROI ----
+        new Chart(document.getElementById('chart-roi'), {
+            type: 'radar',
+            data: {
+                labels: ['Subvención recuperada', 'Retención de matrícula', 'Tiempo admin. liberado', 'Mejora pedagógica', 'Reputación institucional'],
+                datasets: [
+                    {
+                        label: 'Gestión Tradicional',
+                        data: [40, 50, 20, 35, 30],
+                        borderColor: gray400,
+                        backgroundColor: 'rgba(148,163,184,0.1)',
+                        pointBackgroundColor: gray400,
+                        borderWidth: 2,
+                    },
+                    {
+                        label: 'Con Smart Student',
+                        data: [85, 88, 80, 75, 82],
+                        borderColor: blue600,
+                        backgroundColor: 'rgba(37,99,235,0.1)',
+                        pointBackgroundColor: blue600,
+                        borderWidth: 2,
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'bottom', labels: { usePointStyle: true, padding: 20 } }
+                },
+                scales: {
+                    r: {
+                        min: 0,
+                        max: 100,
+                        ticks: { display: false },
+                        grid: { color: '#e2e8f0' },
+                        pointLabels: { font: { size: 11, weight: '600' } }
+                    }
+                }
+            }
+        });
+    });
+    </script>
+
+</body>
+</html>

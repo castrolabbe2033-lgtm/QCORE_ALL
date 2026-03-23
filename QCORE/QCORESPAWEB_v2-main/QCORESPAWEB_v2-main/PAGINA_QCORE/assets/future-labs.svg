@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B0F1A"/>
+      <stop offset="1" stop-color="#151030"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#4338CA"/>
+      <stop offset="1" stop-color="#818CF8"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="shadow"><feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#6366F1" flood-opacity=".3"/></filter>
+  </defs>
+  <rect width="640" height="420" rx="24" fill="url(#bg)"/>
+  <!-- Dot pattern -->
+  <pattern id="dots" x="0" y="0" width="32" height="32" patternUnits="userSpaceOnUse">
+    <circle cx="16" cy="16" r="1" fill="#818CF8" opacity=".1"/>
+  </pattern>
+  <rect width="640" height="420" rx="24" fill="url(#dots)"/>
+
+  <!-- Flask / Beaker -->
+  <g transform="translate(230, 40)" filter="url(#shadow)">
+    <!-- Flask neck -->
+    <rect x="66" y="0" width="48" height="70" rx="6" fill="#1E1B4B" stroke="#6366F1" stroke-width="2.5"/>
+    <!-- Measurement lines -->
+    <line x1="68" y1="20" x2="80" y2="20" stroke="#818CF8" stroke-width="1.5" opacity=".5"/>
+    <line x1="68" y1="35" x2="82" y2="35" stroke="#818CF8" stroke-width="1.5" opacity=".4"/>
+    <line x1="68" y1="50" x2="78" y2="50" stroke="#818CF8" stroke-width="1.5" opacity=".3"/>
+    <!-- Flask body -->
+    <path d="M66 70 L15 220 Q5 245 20 260 L20 270 Q20 285 35 285 L145 285 Q160 285 160 270 L160 260 Q175 245 165 220 L114 70Z" fill="#1E1B4B" stroke="#6366F1" stroke-width="2.5"/>
+    <!-- Liquid -->
+    <path d="M40 200 L25 240 Q20 255 30 265 L30 272 Q30 280 40 280 L140 280 Q150 280 150 272 L150 265 Q160 255 155 240 L140 200Z" fill="#4338CA" opacity=".35"/>
+    <path d="M50 210 L35 245 Q30 258 38 268 L38 274 Q38 278 45 278 L135 278 Q142 278 142 274 L142 268 Q150 258 145 245 L130 210Z" fill="#6366F1" opacity=".2"/>
+    <!-- Bubbles -->
+    <circle cx="70" cy="250" r="8" fill="#6366F1" opacity=".5" filter="url(#glow)"/>
+    <circle cx="100" cy="240" r="10" fill="#818CF8" opacity=".4" filter="url(#glow)"/>
+    <circle cx="120" cy="255" r="7" fill="#A5B4FC" opacity=".35"/>
+    <circle cx="85" cy="225" r="5" fill="#818CF8" opacity=".3"/>
+    <circle cx="110" cy="215" r="4" fill="#6366F1" opacity=".45"/>
+    <circle cx="65" cy="230" r="6" fill="#A5B4FC" opacity=".25"/>
+    <!-- Rising vapor -->
+    <path d="M75 0 Q70 -15 80 -25 Q90 -35 82 -50" fill="none" stroke="#818CF8" stroke-width="2" opacity=".2" stroke-linecap="round"/>
+    <path d="M100 0 Q108 -20 95 -35 Q85 -50 95 -60" fill="none" stroke="#A5B4FC" stroke-width="1.5" opacity=".15" stroke-linecap="round"/>
+  </g>
+
+  <!-- Atom symbol (left) -->
+  <g transform="translate(80, 140)" opacity=".6" filter="url(#glow)">
+    <ellipse cx="40" cy="40" rx="40" ry="16" fill="none" stroke="#818CF8" stroke-width="2" transform="rotate(-30 40 40)"/>
+    <ellipse cx="40" cy="40" rx="40" ry="16" fill="none" stroke="#818CF8" stroke-width="2" transform="rotate(30 40 40)"/>
+    <ellipse cx="40" cy="40" rx="40" ry="16" fill="none" stroke="#818CF8" stroke-width="2" transform="rotate(90 40 40)"/>
+    <circle cx="40" cy="40" r="7" fill="#6366F1"/>
+    <!-- Electrons -->
+    <circle cx="80" cy="40" r="3" fill="#A5B4FC"/>
+    <circle cx="20" cy="10" r="3" fill="#A5B4FC" opacity=".7"/>
+    <circle cx="60" cy="70" r="3" fill="#A5B4FC" opacity=".5"/>
+  </g>
+
+  <!-- DNA strand (right) -->
+  <g transform="translate(500, 60)" opacity=".5">
+    <path d="M0 0 Q25 35 0 70 Q-25 105 0 140 Q25 175 0 210 Q-25 245 0 280" fill="none" stroke="#6366F1" stroke-width="3" stroke-linecap="round"/>
+    <path d="M50 0 Q25 35 50 70 Q75 105 50 140 Q25 175 50 210 Q75 245 50 280" fill="none" stroke="#A5B4FC" stroke-width="3" stroke-linecap="round"/>
+    <!-- Rungs -->
+    <line x1="8" y1="35" x2="42" y2="35" stroke="#818CF8" stroke-width="1.5" opacity=".5"/>
+    <line x1="0" y1="70" x2="50" y2="70" stroke="#818CF8" stroke-width="1.5" opacity=".5"/>
+    <line x1="8" y1="105" x2="42" y2="105" stroke="#818CF8" stroke-width="1.5" opacity=".5"/>
+    <line x1="0" y1="140" x2="50" y2="140" stroke="#818CF8" stroke-width="1.5" opacity=".5"/>
+    <line x1="8" y1="175" x2="42" y2="175" stroke="#818CF8" stroke-width="1.5" opacity=".5"/>
+    <line x1="0" y1="210" x2="50" y2="210" stroke="#818CF8" stroke-width="1.5" opacity=".5"/>
+    <line x1="8" y1="245" x2="42" y2="245" stroke="#818CF8" stroke-width="1.5" opacity=".5"/>
+  </g>
+
+  <!-- Floating molecules -->
+  <g transform="translate(50, 320)" opacity=".35">
+    <circle r="8" fill="#6366F1"/>
+    <circle cx="25" cy="-15" r="6" fill="#818CF8"/>
+    <line x1="6" y1="-5" x2="20" y2="-11" stroke="#818CF8" stroke-width="2"/>
+    <circle cx="-20" cy="15" r="5" fill="#A5B4FC"/>
+    <line x1="-6" y1="5" x2="-15" y2="12" stroke="#A5B4FC" stroke-width="1.5"/>
+  </g>
+  <g transform="translate(560, 360)" opacity=".3">
+    <circle r="6" fill="#818CF8"/>
+    <circle cx="20" cy="10" r="5" fill="#A5B4FC"/>
+    <line x1="5" y1="3" x2="16" y2="8" stroke="#A5B4FC" stroke-width="1.5"/>
+  </g>
+
+  <!-- Sparkles -->
+  <g fill="#A5B4FC" opacity=".3">
+    <polygon points="180,50 183,56 190,56 184,60 186,68 180,63 174,68 176,60 170,56 177,56" transform="scale(.7)"/>
+    <polygon points="560,30 563,36 570,36 564,40 566,48 560,43 554,48 556,40 550,36 557,36" transform="scale(.5)"/>
+  </g>
+</svg>

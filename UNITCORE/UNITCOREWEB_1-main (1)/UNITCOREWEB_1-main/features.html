@@ -1,0 +1,1702 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNITCORE | Características</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: rgba(15, 23, 42, 0.78);
+            --bg-card: rgba(30, 41, 59, 0.88);
+            --bg-card-strong: rgba(15, 23, 42, 0.95);
+            --bg-card-hover: rgba(39, 53, 72, 0.92);
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --accent-blue: #3b82f6;
+            --accent-cyan: #06b6d4;
+            --accent-green: #22c55e;
+            --accent-yellow: #eab308;
+            --accent-red: #ef4444;
+            --accent-orange: #f97316;
+            --accent-rose: #fb7185;
+            --border: rgba(148, 163, 184, 0.18);
+            --shadow-lg: 0 28px 70px rgba(2, 8, 23, 0.38);
+            --shadow-md: 0 14px 34px rgba(2, 8, 23, 0.28);
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --container: 1240px;
+            --grid-gap: 24px;
+        }
+
+        body.light-theme {
+            --bg-primary: #edf4fb;
+            --bg-secondary: rgba(255, 255, 255, 0.88);
+            --bg-card: rgba(255, 255, 255, 0.92);
+            --bg-card-strong: rgba(255, 255, 255, 0.96);
+            --bg-card-hover: rgba(247, 250, 255, 0.96);
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --border: rgba(15, 23, 42, 0.1);
+            --shadow-lg: 0 22px 55px rgba(15, 23, 42, 0.12);
+            --shadow-md: 0 10px 24px rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            color: var(--text-primary);
+            background:
+                radial-gradient(circle at 12% 18%, rgba(59, 130, 246, 0.18), transparent 26%),
+                radial-gradient(circle at 84% 10%, rgba(6, 182, 212, 0.14), transparent 24%),
+                radial-gradient(circle at 76% 78%, rgba(249, 115, 22, 0.16), transparent 25%),
+                linear-gradient(145deg, #07101f 0%, var(--bg-primary) 44%, #111b2f 100%);
+            transition: background 0.25s ease, color 0.25s ease;
+            overflow-x: hidden;
+        }
+
+        body.light-theme {
+            background:
+                radial-gradient(circle at 10% 16%, rgba(59, 130, 246, 0.12), transparent 22%),
+                radial-gradient(circle at 88% 6%, rgba(6, 182, 212, 0.1), transparent 18%),
+                radial-gradient(circle at 82% 82%, rgba(249, 115, 22, 0.12), transparent 20%),
+                linear-gradient(180deg, #f7fbff 0%, var(--bg-primary) 100%);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img,
+        svg {
+            display: block;
+            max-width: 100%;
+        }
+
+        button {
+            font: inherit;
+            color: inherit;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 16px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            background: var(--bg-card-strong);
+            border: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .skip-link:focus {
+            top: 16px;
+        }
+
+        .page-shell {
+            position: relative;
+            isolation: isolate;
+        }
+
+        .page-shell::before,
+        .page-shell::after {
+            content: '';
+            position: fixed;
+            inset: auto;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.16;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .page-shell::before {
+            top: -180px;
+            left: -120px;
+            background: var(--accent-blue);
+        }
+
+        .page-shell::after {
+            right: -140px;
+            bottom: -160px;
+            background: var(--accent-orange);
+        }
+
+        .container {
+            width: min(calc(100% - 32px), var(--container));
+            margin: 0 auto;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 90;
+            backdrop-filter: blur(18px);
+            background: linear-gradient(180deg, rgba(7, 16, 31, 0.86), rgba(7, 16, 31, 0.58));
+            border-bottom: 1px solid var(--border);
+        }
+
+        body.light-theme .topbar {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.72));
+        }
+
+            .topbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 16px 0;
+        }
+
+        .topbar-nav {
+            display: none;
+            align-items: center;
+            gap: 16px;
+            flex: 1;
+            justify-content: center;
+            min-width: 0;
+        }
+
+        @media (min-width: 900px) {
+            .topbar-nav {
+                display: flex;
+            }
+        }
+
+        .nav-link {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover,
+        .nav-link:focus {
+            color: var(--text-primary);
+        }
+
+        .nav-link-active {
+            color: var(--text-primary) !important;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .nav-link-active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            border-radius: 2px;
+            background: var(--accent-blue);
+        }
+
+        a.brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-mark {
+            width: 48px;
+            height: 48px;
+            border-radius: 16px;
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+            position: relative;
+        }
+
+        .brand-mark img {
+            display: block;
+        }
+
+        .brand-copy h1 {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+        }
+
+        .brand-copy p {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+            white-space: nowrap;
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: nowrap;
+            justify-content: flex-end;
+            flex-shrink: 0;
+        }
+
+        .pill-group,
+        .icon-toggle {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .pill-group {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px;
+            gap: 4px;
+        }
+
+        .pill-group button,
+        .icon-toggle,
+        .btn {
+            transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .pill-group button {
+            min-width: 56px;
+            padding: 9px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .pill-group button.is-active {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.18), rgba(6, 182, 212, 0.18));
+            color: var(--text-primary);
+        }
+
+        .icon-toggle {
+            width: 44px;
+            height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 18px;
+            border-radius: 16px;
+            font-size: 14px;
+            font-weight: 700;
+            border: 1px solid transparent;
+        }
+
+        .btn:hover,
+        .pill-group button:hover,
+        .icon-toggle:hover,
+        .tab-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .feature-card,
+        .story-card,
+        .metric-card,
+        .timeline-card,
+        .gallery-card {
+            transition: transform 0.35s cubic-bezier(.22,.68,0,1.2), box-shadow 0.35s ease, border-color 0.35s ease, filter 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before,
+        .story-card::before,
+        .metric-card::before,
+        .timeline-card::before,
+        .gallery-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            opacity: 0;
+            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(59,130,246,0.15), transparent 60%);
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .feature-card:hover::before,
+        .story-card:hover::before,
+        .metric-card:hover::before,
+        .timeline-card:hover::before,
+        .gallery-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-card:hover,
+        .story-card:hover,
+        .metric-card:hover,
+        .timeline-card:hover,
+        .gallery-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow:
+                0 20px 50px rgba(59,130,246,0.22),
+                0 0 30px rgba(59,130,246,0.10),
+                0 4px 16px rgba(0,0,0,0.15);
+            border-color: rgba(59,130,246,0.5);
+            filter: brightness(1.1) saturate(1.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            color: white;
+            box-shadow: 0 18px 36px rgba(59, 130, 246, 0.28);
+        }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            border-color: var(--border);
+            color: var(--text-primary);
+        }
+
+        .hero {
+            padding: 60px 0 36px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+            gap: 32px;
+            align-items: stretch;
+        }
+
+        .hero-copy,
+        .hero-visual,
+        .tab-panel,
+        .feature-card,
+        .story-card,
+        .metric-card,
+        .timeline-card,
+        .gallery-card,
+        .cta-banner {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
+            backdrop-filter: blur(18px);
+        }
+
+        .hero-copy {
+            padding: 36px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-copy::before {
+            content: '';
+            position: absolute;
+            right: -80px;
+            top: -80px;
+            width: 220px;
+            height: 220px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.22), transparent 62%);
+            pointer-events: none;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: rgba(59, 130, 246, 0.12);
+            color: #bfdbfe;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        body.light-theme .eyebrow {
+            color: var(--accent-blue);
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 4vw, 4.7rem);
+            line-height: 0.95;
+            letter-spacing: -0.04em;
+            margin: 20px 0 18px;
+            max-width: 12ch;
+        }
+
+        .hero-title .accent {
+            color: var(--accent-cyan);
+        }
+
+        .hero-text {
+            max-width: 62ch;
+            font-size: 16px;
+            line-height: 1.75;
+            color: var(--text-secondary);
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 28px;
+        }
+
+        .metric-card {
+            padding: 18px;
+            min-height: 128px;
+        }
+
+        .metric-label {
+            color: var(--text-muted);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .metric-value {
+            font-size: clamp(1.8rem, 2vw, 2.3rem);
+            font-weight: 800;
+            margin-top: 12px;
+        }
+
+        .metric-note {
+            margin-top: 10px;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            font-size: 13px;
+        }
+
+        .hero-visual {
+            position: relative;
+            padding: 28px;
+            overflow: hidden;
+            min-height: 620px;
+        }
+
+        .hero-visual::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(160deg, rgba(59, 130, 246, 0.14), transparent 42%, rgba(249, 115, 22, 0.12));
+            pointer-events: none;
+        }
+
+        .dashboard-stage {
+            position: relative;
+            display: grid;
+            gap: 18px;
+            height: 100%;
+        }
+
+        .floating-chip {
+            position: absolute;
+            z-index: 10;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(15, 23, 42, 0.74);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: var(--shadow-md);
+            animation: floaty 7s ease-in-out infinite;
+        }
+
+        body.light-theme .floating-chip {
+            background: rgba(255, 255, 255, 0.86);
+            color: var(--text-primary);
+        }
+
+        .floating-chip.one {
+            top: 18px;
+            right: 18px;
+        }
+
+        .floating-chip.two {
+            bottom: 140px;
+            left: 8px;
+            animation-delay: 1.5s;
+        }
+
+        .visual-card {
+            position: relative;
+            background: var(--bg-card-strong);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 22px;
+        }
+
+        .visual-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .visual-header strong {
+            font-size: 15px;
+        }
+
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--accent-green);
+            box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.12);
+        }
+
+        .mini-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .mini-panel {
+            background: linear-gradient(180deg, rgba(59, 130, 246, 0.1), rgba(15, 23, 42, 0.1));
+            border: 1px solid rgba(59, 130, 246, 0.14);
+            border-radius: 20px;
+            padding: 14px;
+            min-height: 108px;
+        }
+
+        .mini-panel h3 {
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .mini-panel strong {
+            display: block;
+            margin-top: 10px;
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .bar-chart {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            align-items: end;
+            gap: 10px;
+            height: 220px;
+            margin-top: 18px;
+        }
+
+        .bar {
+            border-radius: 16px 16px 6px 6px;
+            background: linear-gradient(180deg, rgba(6, 182, 212, 0.94), rgba(59, 130, 246, 0.3));
+            border: 1px solid rgba(96, 165, 250, 0.22);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bar::after {
+            content: attr(data-label);
+            position: absolute;
+            left: 50%;
+            bottom: 8px;
+            transform: translateX(-50%);
+            font-size: 10px;
+            color: white;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+        }
+
+        .signal-line {
+            margin-top: 18px;
+            height: 128px;
+            border-radius: 20px;
+            border: 1px solid rgba(148, 163, 184, 0.12);
+            background:
+                linear-gradient(transparent 93%, rgba(148, 163, 184, 0.08) 93%),
+                linear-gradient(90deg, transparent 93%, rgba(148, 163, 184, 0.08) 93%),
+                linear-gradient(180deg, rgba(15, 23, 42, 0.2), rgba(15, 23, 42, 0.08));
+            background-size: 100% 26px, 42px 100%, auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .signal-line svg {
+            position: absolute;
+            inset: 12px;
+            width: calc(100% - 24px);
+            height: calc(100% - 24px);
+        }
+
+        .section {
+            padding: 34px 0;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+
+        .section-head h2 {
+            font-size: clamp(1.8rem, 2.2vw, 2.7rem);
+            letter-spacing: -0.03em;
+        }
+
+        .section-head p {
+            max-width: 65ch;
+            color: var(--text-secondary);
+            line-height: 1.72;
+        }
+
+        .tabs-shell {
+            padding: 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .tab-list {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .tab-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 16px;
+            border-radius: 16px;
+            background: rgba(148, 163, 184, 0.08);
+            border: 1px solid transparent;
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .tab-button.is-active {
+            color: var(--text-primary);
+            border-color: rgba(59, 130, 246, 0.24);
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.18), rgba(6, 182, 212, 0.08));
+        }
+
+        .tab-panel {
+            padding: 28px;
+        }
+
+        .tab-panel-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(320px, 0.88fr);
+            gap: 24px;
+            align-items: center;
+        }
+
+        .tab-copy .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent-cyan);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 800;
+        }
+
+        .tab-copy h3 {
+            font-size: clamp(1.8rem, 2.2vw, 2.9rem);
+            line-height: 1.02;
+            letter-spacing: -0.04em;
+            margin-top: 12px;
+            max-width: 13ch;
+        }
+
+        .tab-copy p {
+            margin-top: 16px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .tab-bullets {
+            display: grid;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .tab-bullet {
+            display: flex;
+            align-items: start;
+            gap: 12px;
+            padding: 14px 16px;
+            border-radius: 18px;
+            background: rgba(148, 163, 184, 0.08);
+            border: 1px solid rgba(148, 163, 184, 0.08);
+        }
+
+        .tab-bullet i {
+            width: 22px;
+            color: var(--accent-green);
+            margin-top: 2px;
+        }
+
+        .tab-bullet span {
+            color: var(--text-secondary);
+            line-height: 1.65;
+            font-size: 14px;
+        }
+
+        .tab-visual {
+            position: relative;
+            min-height: 420px;
+        }
+
+        .visual-frame {
+            position: absolute;
+            inset: 0;
+            border-radius: 28px;
+            padding: 20px;
+            background: linear-gradient(180deg, rgba(59, 130, 246, 0.12), rgba(15, 23, 42, 0.06));
+            border: 1px solid rgba(59, 130, 246, 0.18);
+            overflow: hidden;
+        }
+
+        .visual-frame::before {
+            content: '';
+            position: absolute;
+            inset: 16px;
+            border-radius: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            pointer-events: none;
+        }
+
+        .visual-caption {
+            position: absolute;
+            left: 20px;
+            bottom: 20px;
+            right: 20px;
+            padding: 16px 18px;
+            border-radius: 18px;
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+        }
+
+        body.light-theme .visual-caption {
+            background: rgba(255, 255, 255, 0.86);
+            border-color: rgba(15, 23, 42, 0.08);
+        }
+
+        .visual-caption strong {
+            display: block;
+            font-size: 14px;
+        }
+
+        .visual-caption span {
+            display: block;
+            margin-top: 6px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-size: 13px;
+        }
+
+        .features-grid,
+        .story-grid,
+        .gallery-grid,
+        .timeline-grid {
+            display: grid;
+            gap: var(--grid-gap);
+        }
+
+        .features-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .feature-card,
+        .story-card,
+        .timeline-card,
+        .gallery-card {
+            padding: 24px;
+        }
+
+        .feature-card-media {
+            position: relative;
+            margin: -8px -8px 18px;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.92));
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        }
+
+        .feature-card-media img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+        }
+
+        .page-hero-media {
+            position: relative;
+            margin-top: 28px;
+            overflow: hidden;
+            border-radius: 26px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+            background: var(--bg-card-strong);
+        }
+
+        .page-hero-media::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.08), transparent 45%, rgba(6, 182, 212, 0.08));
+            pointer-events: none;
+        }
+
+        .page-hero-media img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 6;
+            object-fit: cover;
+        }
+
+        .feature-card .icon,
+        .story-card .icon,
+        .timeline-card .icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 16px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.24), rgba(6, 182, 212, 0.18));
+            color: var(--text-primary);
+            font-size: 18px;
+            margin-bottom: 18px;
+        }
+
+        .feature-card h3,
+        .story-card h3,
+        .timeline-card h3,
+        .gallery-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p,
+        .story-card p,
+        .timeline-card p,
+        .gallery-card p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .story-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .story-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-card::after {
+            content: '';
+            position: absolute;
+            right: -40px;
+            top: -40px;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.18), transparent 70%);
+        }
+
+        .gallery-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .gallery-card figure {
+            border-radius: 22px;
+            overflow: hidden;
+            background: linear-gradient(180deg, rgba(59, 130, 246, 0.12), rgba(15, 23, 42, 0.12));
+            border: 1px solid rgba(59, 130, 246, 0.14);
+            margin-bottom: 18px;
+            min-height: 220px;
+        }
+
+        .gallery-card svg {
+            width: 100%;
+            height: 220px;
+        }
+
+        .timeline-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .timeline-label {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: rgba(34, 197, 94, 0.12);
+            color: #bbf7d0;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        body.light-theme .timeline-label {
+            color: #166534;
+        }
+
+        .cta-banner {
+            margin: 40px 0 56px;
+            padding: 28px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .cta-banner h2 {
+            font-size: clamp(1.8rem, 2.3vw, 2.8rem);
+            letter-spacing: -0.04em;
+        }
+
+        .cta-banner p {
+            color: var(--text-secondary);
+            margin-top: 12px;
+            line-height: 1.75;
+            max-width: 64ch;
+        }
+
+        .footer {
+            padding: 0 0 44px;
+        }
+
+        .footer-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            padding: 24px 0;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes floaty {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        @media (max-width: 1320px) and (min-width: 841px) {
+            .topbar-nav {
+                gap: 12px;
+            }
+
+            .nav-link {
+                font-size: 13px;
+            }
+
+            .topbar-actions {
+                gap: 8px;
+            }
+
+            .topbar-actions .btn {
+                padding: 12px 14px;
+                font-size: 13px;
+            }
+
+            .topbar-actions .pill-group button {
+                min-width: 48px;
+                padding: 8px 12px;
+            }
+
+            .brand-copy p {
+                font-size: 9px;
+            }
+        }
+
+        @media (max-width: 1080px) {
+            .hero-grid,
+            .tab-panel-grid,
+            .cta-banner,
+            .story-grid,
+            .gallery-grid,
+            .timeline-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .hero-visual {
+                min-height: 540px;
+            }
+
+            .cta-banner {
+                align-items: start;
+            }
+        }
+
+        @media (max-width: 840px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar-inner,
+            .section-head,
+            .footer-row {
+                flex-direction: column;
+                align-items: start;
+            }
+
+            .topbar-actions {
+                width: 100%;
+                justify-content: space-between;
+                flex-wrap: wrap;
+            }
+
+            .hero-copy,
+            .hero-visual,
+            .tab-panel,
+            .feature-card,
+            .story-card,
+            .timeline-card,
+            .gallery-card,
+            .cta-banner,
+            .tabs-shell {
+                padding: 22px;
+            }
+
+            .hero-stats,
+            .mini-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bar-chart {
+                height: 180px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .container {
+                width: min(calc(100% - 20px), var(--container));
+            }
+
+            .hero {
+                padding-top: 34px;
+            }
+
+            .hero-title {
+                max-width: 100%;
+            }
+
+            .pill-group button {
+                min-width: 48px;
+                padding-inline: 12px;
+            }
+
+            .hero-actions,
+            .topbar-actions,
+            .footer-links {
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .tab-button {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .visual-caption {
+                position: static;
+                margin-top: 16px;
+            }
+
+            .tab-visual {
+                min-height: auto;
+            }
+
+            .visual-frame {
+                position: relative;
+                min-height: 320px;
+            }
+        }
+    </style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+<div class="page-shell">
+  <header class="topbar">
+            <div class="container topbar-inner">
+                <a href="landing.html" class="brand" style="text-decoration:none;">
+                    <div class="brand-mark" aria-hidden="true">
+                        <img src="unitcore-logo-modern.svg" alt="UNITCORE" style="width:100%;height:100%;object-fit:contain;border-radius:inherit;">
+                    </div>
+                    <div class="brand-copy">
+                        <h1>UNITCORE</h1>
+                        <p data-i18n="brandTagline">Clinical Research Intelligence Platform</p>
+                    </div>
+                </a>
+
+                <nav class="topbar-nav" aria-label="Main Navigation">
+                    <a href="landing.html" class="nav-link" data-i18n="navHome">Inicio</a>
+                    <a href="features.html" class="nav-link nav-link-active" data-i18n="navFeatures">Características</a>
+                    <a href="use-cases.html" class="nav-link" data-i18n="navUseCases">Roles</a>
+                    <a href="about.html" class="nav-link" data-i18n="navMission">Nosotros</a>
+                    <a href="contact.html" class="nav-link" data-i18n="navContact">Contacto</a>
+                </nav>
+
+                <div class="topbar-actions">
+                    <div class="pill-group" aria-label="Language switcher">
+                        <button type="button" class="lang-button is-active" id="languageToggle" aria-label="Cambiar idioma">ES</button>
+                    </div>
+                    <button type="button" class="icon-toggle" id="themeToggle" aria-label="Cambiar tema">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <a class="btn btn-secondary" href="login.html">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span data-i18n="openDashboard">Abrir dashboard</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+  <main id="main-content">
+
+    <!-- Hero -->
+    <section class="section" style="padding-top: 80px;">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+                        <span class="eyebrow"><i class="fa-solid fa-layer-group"></i> <span data-i18n="featuresPageEyebrow">Capacidades de la plataforma</span></span>
+                        <h2 data-i18n-html="featuresPageHeroTitle" style="margin-top: 14px; font-size: clamp(28px, 4vw, 46px); line-height: 1.2;">Características diseñadas<br>para el entorno clínico</h2>
+          </div>
+                    <p data-i18n="featuresPageHeroText" style="max-width:560px;">Cada módulo resuelve una necesidad concreta: desde la integración de fuentes heterogéneas hasta la trazabilidad de eventos adversos y la exportación de reportes ejecutivos.</p>
+        </div>
+                <div class="page-hero-media reveal">
+                    <img loading="lazy" alt="Módulos clínicos y financieros de la plataforma" src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=1200&h=460&q=80&auto=format&fit=crop" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox='0 0 1200 460'><defs><linearGradient id='bg' x1='0' x2='1' y1='0' y2='1'><stop offset='0' stop-color='%2309172d'/><stop offset='1' stop-color='%2311507d'/></linearGradient></defs><rect width='1200' height='460' fill='url(%23bg)'/><circle cx='162' cy='88' r='82' fill='rgba(59,130,246,0.16)'/><rect x='74' y='72' width='1052' height='316' rx='34' fill='rgba(15,23,42,0.66)' stroke='rgba(148,163,184,0.18)'/><rect x='116' y='114' width='234' height='106' rx='22' fill='rgba(59,130,246,0.16)' stroke='rgba(96,165,250,0.24)'/><rect x='382' y='114' width='234' height='106' rx='22' fill='rgba(34,197,94,0.12)' stroke='rgba(74,222,128,0.2)'/><rect x='648' y='114' width='234' height='106' rx='22' fill='rgba(249,115,22,0.12)' stroke='rgba(251,146,60,0.2)'/><rect x='914' y='114' width='170' height='106' rx='22' fill='rgba(168,85,247,0.12)' stroke='rgba(216,180,254,0.18)'/><rect x='116' y='252' width='968' height='94' rx='24' fill='rgba(15,23,42,0.56)' stroke='rgba(148,163,184,0.14)'/><path d='M174 168h110M174 194h80' stroke='rgba(191,219,254,0.76)' stroke-width='12' stroke-linecap='round'/><path d='M446 190c24-28 46-38 66-34 20 4 36 18 56 18 20 0 36-12 58-34' stroke='rgba(74,222,128,0.88)' stroke-width='12' fill='none' stroke-linecap='round'/><circle cx='744' cy='166' r='30' fill='rgba(249,115,22,0.22)' stroke='rgba(253,186,116,0.34)' stroke-width='4'/><path d='M744 150v20l14 10' stroke='rgba(255,237,213,0.88)' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/><circle cx='1000' cy='168' r='28' fill='rgba(168,85,247,0.18)' stroke='rgba(216,180,254,0.28)' stroke-width='4'/><path d='M986 168h28M1000 154v28' stroke='rgba(233,213,255,0.88)' stroke-width='8' stroke-linecap='round'/></svg>">
+                </div>
+      </div>
+    </section>
+
+    <!-- Core modules grid -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="features-grid">
+          <article class="feature-card reveal">
+                        <div class="feature-card-media">
+                            <img loading="lazy" alt="Heterogeneous integration visual" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'><defs><linearGradient id='g' x1='0' x2='1' y1='0' y2='1'><stop offset='0' stop-color='%23081424'/><stop offset='1' stop-color='%231a4c8d'/></linearGradient></defs><rect width='800' height='450' fill='url(%23g)'/><rect x='54' y='54' width='692' height='342' rx='28' fill='rgba(15,23,42,0.7)' stroke='rgba(191,219,254,0.2)'/><rect x='92' y='96' width='188' height='98' rx='18' fill='rgba(59,130,246,0.18)' stroke='rgba(96,165,250,0.28)'/><rect x='306' y='96' width='188' height='98' rx='18' fill='rgba(255,255,255,0.04)' stroke='rgba(148,163,184,0.18)'/><rect x='520' y='96' width='188' height='98' rx='18' fill='rgba(255,255,255,0.04)' stroke='rgba(148,163,184,0.18)'/><rect x='92' y='226' width='616' height='116' rx='22' fill='rgba(15,23,42,0.56)' stroke='rgba(148,163,184,0.15)'/><circle cx='144' cy='145' r='26' fill='rgba(96,165,250,0.28)'/><rect x='112' y='244' width='162' height='14' rx='7' fill='rgba(96,165,250,0.74)'/><rect x='112' y='271' width='112' height='10' rx='5' fill='rgba(191,219,254,0.34)'/><path d='M362 144h76M338 172h124' stroke='rgba(191,219,254,0.72)' stroke-width='10' stroke-linecap='round'/><rect x='569' y='116' width='92' height='58' rx='16' fill='rgba(59,130,246,0.16)'/><path d='M532 280c22-28 42-38 62-34s34 18 50 12 28-22 44-34' stroke='rgba(96,165,250,0.86)' stroke-width='10' fill='none' stroke-linecap='round'/></svg>">
+                        </div>
+            <div class="icon"><i class="fa-solid fa-database"></i></div>
+                        <h3 data-i18n="featuresCard1Title">Integración heterogénea</h3>
+                        <p data-i18n="featuresCard1Text">Consolida datos de SICI, SAP, SAE, Facturación, Pacientes y Regulatorio en un pipeline normalizado con reglas de emparejamiento específicas del dominio clínico.</p>
+                        <ul data-i18n-html="featuresCard1List" style="margin-top:16px; list-style:none; display:flex; flex-direction:column; gap:8px;">
+              <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Reconciliación automática por protocolo y paciente</li>
+              <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Detección de registros duplicados o inconsistentes</li>
+              <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Soporte multi-formato: XLSX, CSV, exports ERP</li>
+            </ul>
+          </article>
+          <article class="feature-card reveal">
+                        <div class="feature-card-media">
+                            <img loading="lazy" alt="Executive dashboard visual" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'><defs><linearGradient id='g' x1='0' x2='1' y1='0' y2='1'><stop offset='0' stop-color='%230d1321'/><stop offset='1' stop-color='%23174e7a'/></linearGradient></defs><rect width='800' height='450' fill='url(%23g)'/><rect x='58' y='54' width='684' height='342' rx='28' fill='rgba(14,23,37,0.72)' stroke='rgba(148,163,184,0.18)'/><rect x='94' y='90' width='286' height='220' rx='24' fill='rgba(15,23,42,0.64)' stroke='rgba(96,165,250,0.18)'/><rect x='412' y='90' width='294' height='110' rx='24' fill='rgba(59,130,246,0.16)' stroke='rgba(125,211,252,0.24)'/><rect x='412' y='220' width='294' height='90' rx='24' fill='rgba(15,23,42,0.54)' stroke='rgba(148,163,184,0.14)'/><rect x='126' y='244' width='64' height='36' rx='12' fill='rgba(96,165,250,0.76)'/><rect x='206' y='226' width='64' height='54' rx='12' fill='rgba(34,197,94,0.78)'/><rect x='286' y='200' width='64' height='80' rx='12' fill='rgba(251,146,60,0.78)'/><path d='M124 170c42-36 76-44 102-26s44 24 68 12 44-46 70-66' stroke='rgba(125,211,252,0.9)' stroke-width='10' fill='none' stroke-linecap='round'/><circle cx='126' cy='170' r='10' fill='rgba(191,219,254,0.9)'/><circle cx='364' cy='90' r='10' fill='rgba(191,219,254,0.9)'/><rect x='444' y='124' width='84' height='18' rx='9' fill='rgba(191,219,254,0.8)'/><rect x='444' y='154' width='134' height='12' rx='6' fill='rgba(191,219,254,0.34)'/><rect x='444' y='250' width='104' height='14' rx='7' fill='rgba(96,165,250,0.76)'/><rect x='444' y='278' width='146' height='10' rx='5' fill='rgba(191,219,254,0.26)'/></svg>">
+                        </div>
+            <div class="icon"><i class="fa-solid fa-chart-pie"></i></div>
+                        <h3 data-i18n="featuresCard2Title">Dashboard financiero ejecutivo</h3>
+                        <p data-i18n="featuresCard2Text">Vista consolidada de montos cobrados, pendientes y castigables por protocolo, sponsor y período. Indicadores accionables para la gestión del ciclo de facturación clínica.</p>
+                        <ul data-i18n-html="featuresCard2List" style="margin-top:16px; list-style:none; display:flex; flex-direction:column; gap:8px;">
+              <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>KPIs de cobro, write-off y recuperación</li>
+              <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Drill-down por estudio, paciente o prestación</li>
+              <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Gráficos de tendencia mensual y acumulado</li>
+            </ul>
+          </article>
+          <article class="feature-card reveal">
+                        <div class="feature-card-media">
+                            <img loading="lazy" alt="Document traceability visual" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'><defs><linearGradient id='g' x1='0' x2='1' y1='0' y2='1'><stop offset='0' stop-color='%230c1322'/><stop offset='1' stop-color='%23184874'/></linearGradient></defs><rect width='800' height='450' fill='url(%23g)'/><rect x='56' y='56' width='688' height='338' rx='28' fill='rgba(15,23,42,0.72)' stroke='rgba(148,163,184,0.18)'/><rect x='94' y='96' width='214' height='258' rx='22' fill='rgba(255,255,255,0.04)' stroke='rgba(148,163,184,0.18)'/><rect x='334' y='96' width='374' height='116' rx='22' fill='rgba(59,130,246,0.16)' stroke='rgba(96,165,250,0.2)'/><rect x='334' y='236' width='374' height='118' rx='22' fill='rgba(15,23,42,0.54)' stroke='rgba(148,163,184,0.14)'/><rect x='128' y='128' width='108' height='12' rx='6' fill='rgba(191,219,254,0.72)'/><rect x='128' y='156' width='142' height='10' rx='5' fill='rgba(191,219,254,0.26)'/><rect x='128' y='194' width='144' height='112' rx='16' fill='rgba(59,130,246,0.14)' stroke='rgba(96,165,250,0.24)'/><path d='M382 153h194M382 181h148' stroke='rgba(191,219,254,0.82)' stroke-width='10' stroke-linecap='round'/><path d='M383 286h98M383 314h142' stroke='rgba(96,165,250,0.78)' stroke-width='10' stroke-linecap='round'/><circle cx='640' cy='286' r='30' fill='rgba(96,165,250,0.18)' stroke='rgba(191,219,254,0.3)' stroke-width='4'/><circle cx='640' cy='286' r='16' fill='rgba(15,23,42,0.78)'/></svg>">
+                        </div>
+            <div class="icon"><i class="fa-solid fa-folder-tree"></i></div>
+                        <h3 data-i18n="featuresCard3Title">Trazabilidad documental</h3>
+                        <p data-i18n="featuresCard3Text">Organiza contratos, cartas de aprobación, autorizaciones y respaldo SAE/AE por estudio. Reduces tiempos de búsqueda y garantiza evidencia auditable en cualquier momento.</p>
+                        <ul data-i18n-html="featuresCard3List" style="margin-top:16px; list-style:none; display:flex; flex-direction:column; gap:8px;">
+              <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Indexación de documentos por protocolo</li>
+              <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Control de versiones de contratos y enmiendas</li>
+              <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Acceso rápido para auditorías internas o de sponsor</li>
+            </ul>
+          </article>
+          <article class="feature-card reveal">
+                        <div class="feature-card-media">
+                            <img loading="lazy" alt="SAE AE tracking visual" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'><defs><linearGradient id='g' x1='0' x2='1' y1='0' y2='1'><stop offset='0' stop-color='%23181012'/><stop offset='1' stop-color='%23634716'/></linearGradient></defs><rect width='800' height='450' fill='url(%23g)'/><rect x='56' y='54' width='688' height='342' rx='28' fill='rgba(20,18,14,0.72)' stroke='rgba(251,191,36,0.16)'/><rect x='94' y='92' width='612' height='118' rx='24' fill='rgba(15,23,42,0.58)' stroke='rgba(148,163,184,0.16)'/><rect x='94' y='236' width='612' height='116' rx='24' fill='rgba(15,23,42,0.52)' stroke='rgba(148,163,184,0.14)'/><circle cx='166' cy='150' r='40' fill='rgba(250,204,21,0.2)' stroke='rgba(253,224,71,0.26)' stroke-width='4'/><path d='M166 128v32' stroke='rgba(254,240,138,0.94)' stroke-width='10' stroke-linecap='round'/><circle cx='166' cy='176' r='6' fill='rgba(254,240,138,0.94)'/><rect x='240' y='126' width='164' height='14' rx='7' fill='rgba(254,240,138,0.7)'/><rect x='240' y='154' width='122' height='10' rx='5' fill='rgba(254,240,138,0.28)'/><rect x='240' y='270' width='172' height='14' rx='7' fill='rgba(251,191,36,0.72)'/><rect x='240' y='296' width='132' height='10' rx='5' fill='rgba(253,224,71,0.24)'/><path d='M562 286c0-38 31-69 69-69s69 31 69 69-31 69-69 69-69-31-69-69Z' fill='rgba(251,191,36,0.14)' stroke='rgba(253,224,71,0.22)' stroke-width='4'/><path d='M631 248v40l28 18' stroke='rgba(254,240,138,0.88)' stroke-width='10' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>">
+                        </div>
+            <div class="icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <h3 data-i18n="featuresCard4Title">Seguimiento SAE / AE</h3>
+                        <p data-i18n="featuresCard4Text">Centraliza la información de eventos adversos graves y no graves, relacionando cada caso con su protocolo, paciente y documentación de soporte para garantizar declaraciones a tiempo.</p>
+                        <ul data-i18n-html="featuresCard4List" style="margin-top:16px; list-style:none; display:flex; flex-direction:column; gap:8px;">
+              <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Registro de SAE con fechas de notificación y cierre</li>
+              <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Clasificación por gravedad, causalidad y expectabilidad</li>
+              <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Vinculación automática con documentos de respaldo</li>
+            </ul>
+          </article>
+          <article class="feature-card reveal">
+                        <div class="feature-card-media">
+                            <img loading="lazy" alt="Reporting exports visual" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'><defs><linearGradient id='g' x1='0' x2='1' y1='0' y2='1'><stop offset='0' stop-color='%230a1626'/><stop offset='1' stop-color='%23166189'/></linearGradient></defs><rect width='800' height='450' fill='url(%23g)'/><rect x='56' y='56' width='688' height='338' rx='28' fill='rgba(15,23,42,0.72)' stroke='rgba(148,163,184,0.18)'/><rect x='96' y='94' width='224' height='264' rx='22' fill='rgba(255,255,255,0.04)' stroke='rgba(148,163,184,0.18)'/><rect x='352' y='94' width='354' height='150' rx='22' fill='rgba(6,182,212,0.14)' stroke='rgba(103,232,249,0.18)'/><rect x='352' y='270' width='354' height='88' rx='22' fill='rgba(15,23,42,0.56)' stroke='rgba(148,163,184,0.14)'/><path d='M138 132h104M138 160h72M138 188h126M138 216h96' stroke='rgba(191,219,254,0.72)' stroke-width='10' stroke-linecap='round'/><rect x='138' y='250' width='140' height='70' rx='16' fill='rgba(6,182,212,0.16)' stroke='rgba(103,232,249,0.24)'/><path d='M430 154h96M430 186h142' stroke='rgba(103,232,249,0.82)' stroke-width='10' stroke-linecap='round'/><path d='M640 120v88M596 164h88' stroke='rgba(103,232,249,0.9)' stroke-width='10' stroke-linecap='round'/><rect x='388' y='298' width='118' height='14' rx='7' fill='rgba(103,232,249,0.74)'/><rect x='388' y='324' width='168' height='10' rx='5' fill='rgba(191,219,254,0.24)'/></svg>">
+                        </div>
+            <div class="icon"><i class="fa-solid fa-file-export"></i></div>
+                        <h3 data-i18n="featuresCard5Title">Exportación y reportes</h3>
+                        <p data-i18n="featuresCard5Text">Genera reportes ejecutivos y operativos listos para presentar a sponsors, dirección institucional o comités. Formatos Excel y estructurados para procesamiento posterior.</p>
+                        <ul data-i18n-html="featuresCard5List" style="margin-top:16px; list-style:none; display:flex; flex-direction:column; gap:8px;">
+              <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Reportes consolidados multi-protocolo</li>
+              <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Exportación XLSX con formato ejecutivo</li>
+              <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Filtros por período, sponsor y estado financiero</li>
+            </ul>
+          </article>
+          <article class="feature-card reveal">
+                        <div class="feature-card-media">
+                            <img loading="lazy" alt="Institutional experience visual" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'><defs><linearGradient id='g' x1='0' x2='1' y1='0' y2='1'><stop offset='0' stop-color='%230c1220'/><stop offset='1' stop-color='%2313537f'/></linearGradient></defs><rect width='800' height='450' fill='url(%23g)'/><rect x='56' y='56' width='688' height='338' rx='28' fill='rgba(15,23,42,0.72)' stroke='rgba(148,163,184,0.18)'/><rect x='94' y='96' width='288' height='258' rx='24' fill='rgba(15,23,42,0.56)' stroke='rgba(148,163,184,0.14)'/><rect x='418' y='96' width='288' height='118' rx='24' fill='rgba(59,130,246,0.14)' stroke='rgba(96,165,250,0.18)'/><rect x='418' y='236' width='288' height='118' rx='24' fill='rgba(6,182,212,0.12)' stroke='rgba(103,232,249,0.18)'/><circle cx='238' cy='170' r='58' fill='rgba(59,130,246,0.16)' stroke='rgba(191,219,254,0.24)' stroke-width='4'/><path d='M238 132c-30 0-54 24-54 54 0 26 19 47 44 53v-38h-22v-30h22v-24c0-21 12-33 31-33 9 0 19 2 19 2v22h-11c-11 0-15 7-15 15v18h24l-4 30h-20v38c25-6 44-27 44-53 0-30-24-54-54-54Z' fill='rgba(191,219,254,0.82)'/><rect x='454' y='126' width='104' height='14' rx='7' fill='rgba(191,219,254,0.74)'/><rect x='454' y='154' width='154' height='10' rx='5' fill='rgba(191,219,254,0.24)'/><rect x='454' y='268' width='120' height='14' rx='7' fill='rgba(103,232,249,0.74)'/><rect x='454' y='296' width='170' height='10' rx='5' fill='rgba(191,219,254,0.24)'/><rect x='608' y='122' width='56' height='56' rx='16' fill='rgba(59,130,246,0.18)'/><rect x='608' y='264' width='56' height='56' rx='16' fill='rgba(6,182,212,0.16)'/></svg>">
+                        </div>
+            <div class="icon"><i class="fa-solid fa-swatchbook"></i></div>
+                        <h3 data-i18n="featuresCard6Title">Experiencia institucional</h3>
+                        <p data-i18n="featuresCard6Text">Interfaz limpia y profesional con modo claro/oscuro, contenido bilingüe (ES/EN) y visuales consistentes pensados para presentaciones ejecutivas y uso interno diario.</p>
+                        <ul data-i18n-html="featuresCard6List" style="margin-top:16px; list-style:none; display:flex; flex-direction:column; gap:8px;">
+              <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Tema oscuro y claro adaptable</li>
+              <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Interfaz completamente bilingüe</li>
+              <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Diseño apto para reuniones y auditorías visuales</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture visual -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+                <div class="section-head reveal"><div><h2 data-i18n="featuresArchitectureHeading">Arquitectura de integración</h2></div><p data-i18n="featuresArchitectureIntro">La plataforma actúa como capa de orquestación entre las fuentes de datos institucionales y el equipo de gestión, sin reemplazar ni interrumpir los sistemas existentes.</p></div>
+        <div class="story-grid">
+          <article class="story-card reveal">
+            <div class="icon"><i class="fa-solid fa-arrow-right-to-bracket"></i></div>
+                        <h3 data-i18n="featuresArchitecture1Title">Ingesta de datos</h3>
+                        <p data-i18n="featuresArchitecture1Text">Carga estructurada desde XLSX, CSV y exports de ERP. Normalización automática con reglas configurables por tipo de fuente clínica.</p>
+          </article>
+          <article class="story-card reveal">
+            <div class="icon"><i class="fa-solid fa-gears"></i></div>
+                        <h3 data-i18n="featuresArchitecture2Title">Procesamiento y matching</h3>
+                        <p data-i18n="featuresArchitecture2Text">Motor de reconciliación que cruza información de SICI, SAP y facturación usando claves clínicas: protocolo, paciente, prestación y período.</p>
+          </article>
+          <article class="story-card reveal">
+            <div class="icon"><i class="fa-solid fa-chart-bar"></i></div>
+                        <h3 data-i18n="featuresArchitecture3Title">Visualización y acción</h3>
+                        <p data-i18n="featuresArchitecture3Text">Dashboard ejecutivo, filtros interactivos, exportación de reportes y acceso documental integrado en una única interfaz operativa.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="container reveal" style="margin-bottom: 80px;">
+      <div class="cta-banner">
+        <div>
+                    <h2 data-i18n="featuresCtaHeading">¿Cómo se usa en la práctica?</h2>
+                    <p data-i18n="featuresCtaText">Descubre los escenarios reales donde UNITCORE genera impacto operativo inmediato.</p>
+        </div>
+        <a class="btn btn-primary" href="use-cases.html">
+          <i class="fa-solid fa-arrow-right"></i>
+                    <span data-i18n="featuresCtaButton">Ver escenarios</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+    <footer style="background:var(--bg-primary); border-top:1px solid rgba(148, 163, 184, 0.18); padding:32px 0; text-align:center; margin-top:0;">
+          <a href="https://www.qcorespa.com/" target="_blank" rel="noopener" style="display:inline-flex; justify-content:center; align-items:center; gap:14px; text-decoration:none;">
+              <span aria-hidden="true" style="width:34px; height:34px; border-radius:11px; background:linear-gradient(135deg, #6d5efc, #5146d8); color:#ffffff; display:grid; place-items:center; font-size:18px; font-weight:800; box-shadow:0 10px 24px rgba(109, 94, 252, 0.35);">Q</span>
+              <span style="font-size:14px; color:var(--text-secondary);">Producto de <strong style="color:var(--text-primary);">QCORE SPA</strong> &copy; 2026</span>
+      </a>
+  </footer>
+</div>
+<script>
+
+const STORAGE_KEYS = { theme: 'sch-site-theme', language: 'sch-site-language' };
+const translations = {
+            es: {
+                pageTitle: 'UNITCORE | Plataforma Institucional',
+                skipLink: 'Saltar al contenido principal',
+                    navHome: 'Inicio',
+                navMission: 'Nosotros',
+                navFeatures: 'Características',
+                    navUseCases: 'Roles',
+                // navPricing: 'Planes',
+                navContact: 'Contacto',
+                featuresPageEyebrow: 'Capacidades de la plataforma',
+                featuresPageHeroTitle: 'Características diseñadas<br>para el entorno clínico',
+                featuresPageHeroText: 'Cada módulo resuelve una necesidad concreta: desde la integración de fuentes heterogéneas hasta la trazabilidad de eventos adversos y la exportación de reportes ejecutivos.',
+                featuresCard1Title: 'Integración heterogénea',
+                featuresCard1Text: 'Consolida datos de SICI, SAP, SAE, Facturación, Pacientes y Regulatorio en un pipeline normalizado con reglas de emparejamiento específicas del dominio clínico.',
+                featuresCard1List: '<li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Reconciliación automática por protocolo y paciente</li><li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Detección de registros duplicados o inconsistentes</li><li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Soporte multi-formato: XLSX, CSV, exports ERP</li>',
+                featuresCard2Title: 'Dashboard financiero ejecutivo',
+                featuresCard2Text: 'Vista consolidada de montos cobrados, pendientes y castigables por protocolo, sponsor y período. Indicadores accionables para la gestión del ciclo de facturación clínica.',
+                featuresCard2List: '<li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>KPIs de cobro, write-off y recuperación</li><li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Drill-down por estudio, paciente o prestación</li><li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Gráficos de tendencia mensual y acumulado</li>',
+                featuresCard3Title: 'Trazabilidad documental',
+                featuresCard3Text: 'Organiza contratos, cartas de aprobación, autorizaciones y respaldo SAE/AE por estudio. Reduce tiempos de búsqueda y garantiza evidencia auditable en cualquier momento.',
+                featuresCard3List: '<li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Indexación de documentos por protocolo</li><li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Control de versiones de contratos y enmiendas</li><li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Acceso rápido para auditorías internas o de sponsor</li>',
+                featuresCard4Title: 'Seguimiento SAE / AE',
+                featuresCard4Text: 'Centraliza la información de eventos adversos graves y no graves, relacionando cada caso con su protocolo, paciente y documentación de soporte para garantizar declaraciones a tiempo.',
+                featuresCard4List: '<li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Registro de SAE con fechas de notificación y cierre</li><li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Clasificación por gravedad, causalidad y expectabilidad</li><li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Vinculación automática con documentos de respaldo</li>',
+                featuresCard5Title: 'Exportación y reportes',
+                featuresCard5Text: 'Genera reportes ejecutivos y operativos listos para presentar a sponsors, dirección institucional o comités. Formatos Excel y estructurados para procesamiento posterior.',
+                featuresCard5List: '<li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Reportes consolidados multi-protocolo</li><li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Exportación XLSX con formato ejecutivo</li><li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Filtros por período, sponsor y estado financiero</li>',
+                featuresCard6Title: 'Experiencia institucional',
+                featuresCard6Text: 'Interfaz limpia y profesional con modo claro/oscuro, contenido bilingüe (ES/EN) y visuales consistentes pensados para presentaciones ejecutivas y uso interno diario.',
+                featuresCard6List: '<li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Tema oscuro y claro adaptable</li><li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Interfaz completamente bilingüe</li><li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Diseño apto para reuniones y auditorías visuales</li>',
+                featuresArchitectureHeading: 'Arquitectura de integración',
+                featuresArchitectureIntro: 'La plataforma actúa como capa de orquestación entre las fuentes de datos institucionales y el equipo de gestión, sin reemplazar ni interrumpir los sistemas existentes.',
+                featuresArchitecture1Title: 'Ingesta de datos',
+                featuresArchitecture1Text: 'Carga estructurada desde XLSX, CSV y exports de ERP. Normalización automática con reglas configurables por tipo de fuente clínica.',
+                featuresArchitecture2Title: 'Procesamiento y matching',
+                featuresArchitecture2Text: 'Motor de reconciliación que cruza información de SICI, SAP y facturación usando claves clínicas: protocolo, paciente, prestación y período.',
+                featuresArchitecture3Title: 'Visualización y acción',
+                featuresArchitecture3Text: 'Dashboard ejecutivo, filtros interactivos, exportación de reportes y acceso documental integrado en una única interfaz operativa.',
+                featuresCtaHeading: '¿Cómo se usa en la práctica?',
+                featuresCtaText: 'Descubre los roles reales donde UNITCORE genera impacto operativo inmediato.',
+                featuresCtaButton: 'Ver roles',
+                brandTagline: 'Plataforma de inteligencia para investigaciones clinicas',
+                openDashboard: 'Abrir dashboard',
+                eyebrow: 'Inteligencia financiera para investigacion clinica',
+                heroTitle: 'Control financiero y operativo para estudios clinicos con visibilidad ejecutiva.',
+                heroText: 'UNITCORE centraliza informacion clinica, financiera y regulatoria para convertir archivos dispersos en una vista accionable, profesional y auditable del estado real de cada protocolo.',
+                heroPrimaryCta: 'Explorar plataforma',
+                heroSecondaryCta: 'Ver experiencia visual',
+                stat1Label: 'Fuentes criticas',
+                stat1Text: 'SICI, SAP, SAE, Facturacion, Pacientes y Regulatorio integrados en una sola narrativa operativa.',
+                stat2Label: 'Modo de operacion',
+                stat2Value: 'Local',
+                stat2Text: 'Arquitectura liviana, segura y rapida para uso institucional controlado.',
+                stat3Label: 'Resultado',
+                stat3Value: '360°',
+                stat3Text: 'Seguimiento del ciclo completo: prestacion, paciente, pedido, documento y estado de cobro.',
+                chip1: 'Metricas listas para decidir',
+                chip2: 'Experiencia ES / EN',
+                visualTitle: 'Centro de comando operativo',
+                visualMetric1Label: 'Cobrado',
+                visualMetric2Label: 'Pendiente',
+                visualMetric3Label: 'Castigar',
+                signalTitle: 'Senal clinico-financiera',
+                signalCaption: 'Presentacion con lenguaje realtime',
+                tabsHeading: 'Una plataforma, varias capas de valor',
+                tabsIntro: 'Esta pagina resume el posicionamiento del proyecto desde una mirada institucional: mision, vision, arquitectura, propuesta de valor, impacto y hoja de evolucion.',
+                tabMission: 'Mision',
+                tabVision: 'Vision',
+                tabPlatform: 'Plataforma',
+                tabImpact: 'Impacto',
+                tabGovernance: 'Gobernanza',
+                tabRoadmap: 'Roadmap',
+                featuresHeading: 'Capacidades clave',
+                featuresIntro: 'El producto combina visualizacion ejecutiva, control de datos, interoperabilidad documental y trazabilidad clinico-financiera con una experiencia simple para usuarios no tecnicos.',
+                feature1Title: 'Integracion heterogenea',
+                feature1Text: 'Consolida informacion de multiples planillas y fuentes con reglas de normalizacion, emparejamiento y validacion alineadas al dominio clinico.',
+                feature2Title: 'Analisis accionable',
+                feature2Text: 'Convierte datos sin estructura uniforme en indicadores claros para seguimiento de facturacion, excepciones y recuperacion financiera.',
+                feature3Title: 'Trazabilidad documental',
+                feature3Text: 'Organiza contratos, autorizaciones y soporte SAE/AE por estudio, reduciendo tiempos de busqueda y mejorando gobernanza operativa.',
+                feature4Title: 'Experiencia institucional',
+                feature4Text: 'Interfaz limpia, modo claro/oscuro, contenido bilingue y visuales consistentes para comunicacion interna o presentacion ejecutiva.',
+                storyHeading: 'Narrativa de valor',
+                storyIntro: 'La propuesta no es solo tecnica. Tambien ordena conversaciones entre coordinacion clinica, finanzas, regulatorio y direccion del sitio.',
+                story1Title: 'Operacion clinica',
+                story1Text: 'Los equipos identifican rapidamente que pacientes, protocolos o prestaciones requieren seguimiento, regularizacion o revision documental.',
+                story2Title: 'Gestion financiera',
+                story2Text: 'Las areas administrativas obtienen un mapa claro del dinero cobrado, pendiente y castigable con criterios replicables y auditables.',
+                story3Title: 'Gobierno transversal',
+                story3Text: 'Permite que multiples roles trabajen sobre una misma version operativa, reduciendo discrepancias y mejorando capacidad de respuesta.',
+                galleryHeading: 'Visuales del proyecto',
+                galleryIntro: 'Se integraron ilustraciones vectoriales propias para mantener una presentacion profesional sin depender de material externo ni romper la estetica del producto.',
+                gallery1Title: 'Vista ejecutiva',
+                gallery1Text: 'Panel conceptual con indicadores, curvas de comportamiento y estados operativos para comunicacion de alto nivel.',
+                gallery2Title: 'Ciclo documental',
+                gallery2Text: 'Representacion de contratos, autorizaciones y evidencia SAE/AE para reforzar la idea de control integral por estudio.',
+                gallery3Title: 'Red clinico-financiera',
+                gallery3Text: 'Mapa visual de la relacion entre pacientes, prestaciones, sponsors y seguimiento financiero.',
+                timelineHeading: 'Camino de evolucion',
+                timelineIntro: 'La base actual ya resuelve un problema real. La siguiente etapa natural es endurecer arquitectura, seguridad, reporting y automatizacion sin perder velocidad de operacion.',
+                timeline1Label: 'Ahora',
+                timeline1Title: 'Operacion centralizada',
+                timeline1Text: 'Consolidacion de fuentes, dashboard principal, exportacion Excel y orden documental local para uso interno.',
+                timeline2Label: 'Siguiente',
+                timeline2Title: 'Hardening productivo',
+                timeline2Text: 'Sanitizacion UI, autenticacion, mejor manejo de uploads, pruebas automatizadas y observabilidad operativa.',
+                timeline3Label: 'Futuro',
+                timeline3Title: 'Inteligencia ampliada',
+                timeline3Text: 'Alertas, scoring de riesgo por protocolo, automatizacion de validaciones y reporting ejecutivo periodico.',
+                ctaHeading: 'UNITCORE esta listo para presentarse como producto institucional.',
+                ctaText: 'Esta pagina funciona como una capa de presentacion profesional sobre el proyecto actual y puede convivir con el dashboard operativo sin alterar el flujo de trabajo existente.',
+                ctaButton: 'Entrar al ecosistema',
+                footerText: ' | Inteligencia financiera para ensayos clinicos, presentada con una capa visual de nivel productivo.',
+                footerLink1: 'Secciones',
+                footerLink2: 'Visuales',
+                footerLink3: 'Dashboard',
+                themeLabelDark: 'Cambiar a tema oscuro',
+                themeLabelLight: 'Cambiar a tema claro'
+            },
+            en: {
+                pageTitle: 'UNITCORE | Institutional Platform',
+                skipLink: 'Skip to main content',
+                navMission: 'Us',
+                navHome: 'Home',
+                navFeatures: 'Capabilities',
+                navUseCases: 'Roles',
+                // navPricing: Pricing
+                navContact: 'Contact',
+                featuresPageEyebrow: 'Platform capabilities',
+                featuresPageHeroTitle: 'Capabilities designed<br>for the clinical environment',
+                featuresPageHeroText: 'Each module solves a concrete need, from integrating heterogeneous sources to tracing adverse events and exporting executive reports.',
+                featuresCard1Title: 'Heterogeneous integration',
+                featuresCard1Text: 'Consolidates SICI, SAP, SAE, Billing, Patient and Regulatory data into a normalized pipeline with matching rules tailored to the clinical domain.',
+                featuresCard1List: '<li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Automatic reconciliation by protocol and patient</li><li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Detection of duplicate or inconsistent records</li><li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Multi-format support: XLSX, CSV, ERP exports</li>',
+                featuresCard2Title: 'Executive financial dashboard',
+                featuresCard2Text: 'Consolidated view of collected, pending and write-off amounts by protocol, sponsor and period. Actionable indicators for managing the clinical billing cycle.',
+                featuresCard2List: '<li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Collection, write-off and recovery KPIs</li><li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Drill-down by study, patient or service</li><li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Monthly and cumulative trend charts</li>',
+                featuresCard3Title: 'Document traceability',
+                featuresCard3Text: 'Organizes contracts, approval letters, authorizations and SAE/AE backup by study. It reduces search time and guarantees auditable evidence at any moment.',
+                featuresCard3List: '<li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Document indexing by protocol</li><li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Contract and amendment version control</li><li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Fast access for internal or sponsor audits</li>',
+                featuresCard4Title: 'SAE / AE tracking',
+                featuresCard4Text: 'Centralizes serious and non-serious adverse event data, linking each case to its protocol, patient and supporting documentation to ensure timely reporting.',
+                featuresCard4List: '<li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>SAE log with notification and closure dates</li><li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Classification by severity, causality and expectedness</li><li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Automatic linkage to supporting documents</li>',
+                featuresCard5Title: 'Exports and reporting',
+                featuresCard5Text: 'Generates executive and operational reports ready to present to sponsors, institutional leadership or committees. Excel-ready and structured formats for further processing.',
+                featuresCard5List: '<li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Multi-protocol consolidated reports</li><li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>XLSX export with executive formatting</li><li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Filters by period, sponsor and financial status</li>',
+                featuresCard6Title: 'Institutional experience',
+                featuresCard6Text: 'Clean professional interface with dark/light mode, bilingual content (ES/EN) and consistent visuals designed for executive presentations and daily internal use.',
+                featuresCard6List: '<li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Adaptive dark and light theme</li><li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Fully bilingual interface</li><li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:#22c55e;margin-top:3px;flex-shrink:0;"></i>Design suited for meetings and visual audits</li>',
+                featuresArchitectureHeading: 'Integration architecture',
+                featuresArchitectureIntro: 'The platform acts as an orchestration layer between institutional data sources and the management team, without replacing or interrupting existing systems.',
+                featuresArchitecture1Title: 'Data intake',
+                featuresArchitecture1Text: 'Structured ingestion from XLSX, CSV and ERP exports. Automatic normalization with configurable rules by clinical source type.',
+                featuresArchitecture2Title: 'Processing and matching',
+                featuresArchitecture2Text: 'A reconciliation engine that crosses SICI, SAP and billing information using clinical keys: protocol, patient, service and period.',
+                featuresArchitecture3Title: 'Visualization and action',
+                featuresArchitecture3Text: 'Executive dashboard, interactive filters, report export and integrated document access in a single operational interface.',
+                featuresCtaHeading: 'How is it used in practice?',
+                featuresCtaText: 'See the real roles where UNITCORE creates immediate operational impact.',
+                featuresCtaButton: 'View roles',
+                brandTagline: 'Clinical research intelligence platform',
+                openDashboard: 'Open dashboard',
+                eyebrow: 'Financial intelligence for clinical research',
+                heroTitle: 'Financial and operational control for clinical studies with executive-grade visibility.',
+                heroText: 'UNITCORE centralizes clinical, financial and regulatory information to transform scattered files into an actionable, professional and auditable view of the real status of every protocol.',
+                heroPrimaryCta: 'Explore platform',
+                heroSecondaryCta: 'View visual experience',
+                stat1Label: 'Critical sources',
+                stat1Text: 'SICI, SAP, SAE, Billing, Patients and Regulatory data integrated into one operational narrative.',
+                stat2Label: 'Operating mode',
+                stat2Value: 'Local',
+                stat2Text: 'Lean, secure and fast architecture for controlled institutional use.',
+                stat3Label: 'Outcome',
+                stat3Value: '360°',
+                stat3Text: 'Full-cycle follow-up across services, patients, orders, documents and billing status.',
+                chip1: 'Decision-ready metrics',
+                chip2: 'ES / EN experience',
+                visualTitle: 'Operational command center',
+                visualMetric1Label: 'Collected',
+                visualMetric2Label: 'Pending',
+                visualMetric3Label: 'Write-off',
+                signalTitle: 'Clinical-financial signal',
+                signalCaption: 'Realtime-style presentation',
+                tabsHeading: 'One platform, multiple layers of value',
+                tabsIntro: 'This page reframes the project from an institutional perspective: mission, vision, architecture, value proposition, impact and evolution roadmap.',
+                tabMission: 'Mission',
+                tabVision: 'Vision',
+                tabPlatform: 'Platform',
+                tabImpact: 'Impact',
+                tabGovernance: 'Governance',
+                tabRoadmap: 'Roadmap',
+                featuresHeading: 'Core capabilities',
+                featuresIntro: 'The product blends executive visualization, data control, document interoperability and clinical-financial traceability into a simple experience for non-technical users.',
+                feature1Title: 'Heterogeneous integration',
+                feature1Text: 'It consolidates multiple spreadsheets and sources through normalization, matching and validation rules designed for the clinical domain.',
+                feature2Title: 'Actionable analysis',
+                feature2Text: 'It turns irregular source data into clear indicators for billing follow-up, exceptions and financial recovery.',
+                feature3Title: 'Document traceability',
+                feature3Text: 'It organizes contracts, authorizations and SAE/AE support by study, reducing search times and improving operational governance.',
+                feature4Title: 'Institutional experience',
+                feature4Text: 'Clean interface, light and dark mode, bilingual content and cohesive visuals for internal communication or executive presentations.',
+                storyHeading: 'Value narrative',
+                storyIntro: 'The proposal is not just technical. It also aligns conversations between clinical coordination, finance, regulatory teams and site leadership.',
+                story1Title: 'Clinical operations',
+                story1Text: 'Teams can quickly identify which patients, protocols or services need follow-up, regularization or document review.',
+                story2Title: 'Financial management',
+                story2Text: 'Administrative areas gain a clear map of collected, pending and write-off exposure with replicable and auditable criteria.',
+                story3Title: 'Cross-functional governance',
+                story3Text: 'It enables multiple roles to work from the same operational source of truth, reducing discrepancies and improving response capacity.',
+                galleryHeading: 'Project visuals',
+                galleryIntro: 'Custom vector illustrations were included to keep the presentation professional without relying on external image assets or breaking the product aesthetic.',
+                gallery1Title: 'Executive view',
+                gallery1Text: 'Conceptual board with indicators, trend curves and operational states for high-level communication.',
+                gallery2Title: 'Document cycle',
+                gallery2Text: 'Representation of contracts, authorizations and SAE/AE evidence to reinforce the idea of end-to-end study control.',
+                gallery3Title: 'Clinical-financial network',
+                gallery3Text: 'Visual map of the relationship between patients, services, sponsors and financial follow-up.',
+                timelineHeading: 'Evolution path',
+                timelineIntro: 'The current base already solves a real problem. The next natural stage is to harden architecture, security, reporting and automation without losing operating speed.',
+                timeline1Label: 'Now',
+                timeline1Title: 'Centralized operations',
+                timeline1Text: 'Source consolidation, main dashboard, Excel exports and local document organization for internal use.',
+                timeline2Label: 'Next',
+                timeline2Title: 'Production hardening',
+                timeline2Text: 'UI sanitization, authentication, improved upload handling, automated testing and operational observability.',
+                timeline3Label: 'Future',
+                timeline3Title: 'Extended intelligence',
+                timeline3Text: 'Alerts, protocol risk scoring, automated validations and recurring executive reporting.',
+                ctaHeading: 'UNITCORE is ready to be presented as an institutional product.',
+                ctaText: 'This page works as a professional presentation layer on top of the current project and can coexist with the operational dashboard without changing the existing workflow.',
+                ctaButton: 'Enter the ecosystem',
+                footerText: ' | Financial intelligence for clinical trials, presented with a production-grade visual layer.',
+                footerLink1: 'Sections',
+                footerLink2: 'Visuals',
+                footerLink3: 'Dashboard',
+                themeLabelDark: 'Switch to dark theme',
+                themeLabelLight: 'Switch to light theme'
+            }
+        };
+
+        
+const body = document.body;
+const themeToggle = document.getElementById('themeToggle');
+const languageToggle = document.getElementById('languageToggle');
+const translatableNodes = document.querySelectorAll('[data-i18n]');
+const translatableHtmlNodes = document.querySelectorAll('[data-i18n-html]');
+let currentLanguage = localStorage.getItem(STORAGE_KEYS.language) || 'es';
+let currentTheme = localStorage.getItem(STORAGE_KEYS.theme) || 'dark';
+
+function updateThemeButtonLabel() {
+  const dict = translations[currentLanguage];
+  themeToggle.setAttribute('aria-label', body.classList.contains('light-theme') ? dict.themeLabelDark : dict.themeLabelLight);
+}
+function applyTheme(theme) {
+  currentTheme = theme;
+  body.classList.toggle('light-theme', theme === 'light');
+  themeToggle.innerHTML = theme === 'light' ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+  localStorage.setItem(STORAGE_KEYS.theme, theme);
+  updateThemeButtonLabel();
+}
+function applyLanguage(language) {
+  currentLanguage = language;
+  const dict = translations[language];
+  document.documentElement.lang = language;
+  if(dict.pageTitle) document.title = dict.pageTitle;
+  translatableNodes.forEach((node) => {
+    const key = node.dataset.i18n;
+    if (dict[key]) node.textContent = dict[key];
+  });
+    translatableHtmlNodes.forEach((node) => {
+        const key = node.dataset.i18nHtml;
+        if (dict[key]) node.innerHTML = dict[key];
+    });
+  if (languageToggle) {
+    languageToggle.textContent = language.toUpperCase();
+    languageToggle.setAttribute('aria-label', language === 'es' ? 'Cambiar a ingles' : 'Switch to Spanish');
+  }
+  localStorage.setItem(STORAGE_KEYS.language, language);
+  updateThemeButtonLabel();
+}
+function setupReveal() {
+  const items = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+    });
+  }, { threshold: 0.12 });
+  items.forEach((item, i) => { item.style.transitionDelay = Math.min(i * 35, 180) + 'ms'; observer.observe(item); });
+}
+if (languageToggle) {
+  languageToggle.addEventListener('click', () => applyLanguage(currentLanguage === 'es' ? 'en' : 'es'));
+}
+themeToggle.addEventListener('click', () => applyTheme(body.classList.contains('light-theme') ? 'dark' : 'light'));
+applyTheme(currentTheme);
+applyLanguage(currentLanguage);
+setupReveal();
+
+/* Card glow follow mouse */
+document.querySelectorAll('.feature-card, .story-card, .metric-card, .timeline-card, .gallery-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mouse-x', ((e.clientX - r.left) / r.width * 100) + '%');
+    card.style.setProperty('--mouse-y', ((e.clientY - r.top) / r.height * 100) + '%');
+  });
+});
+
+</script>
+</body>
+</html>
+
+
+
+

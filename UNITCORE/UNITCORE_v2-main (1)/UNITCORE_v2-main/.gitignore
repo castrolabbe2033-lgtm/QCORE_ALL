@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+.venv-*/
+.venv*/
+
+# VS Code
+.vscode/
+
+# Local env files
+.env
+.env.*
+
+# Potentially sensitive / local data
+# (Keep data sources out of git; store sanitized samples separately if needed)
+data/
+
+# Spreadsheets & archives
+*.xlsx
+*.xls
+*.xlsm
+*.xlsb
+*.csv
+*.tsv
+*.zip
+
+# Generated outputs / scratch artifacts
+*_result*.txt
+*_out*.txt
+*_output*.txt
+_last_report.txt
+_analysis_test_output.txt
+_sici_*.txt
+_find_excluded_result.txt
+_debug_*.txt
+
+# OS
+.DS_Store
+Thumbs.db

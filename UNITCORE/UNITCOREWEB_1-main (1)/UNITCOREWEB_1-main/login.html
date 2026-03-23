@@ -1,0 +1,384 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNITCORE | Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-dark: #0f172a;
+            --text-dark-muted: #64748b;
+            --accent-blue: #3b82f6;
+            --accent-cyan: #06b6d4;
+            --accent-orange: #f97316;
+            --border-color: #e2e8f0;
+            --border-focus: #3b82f6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background-color: var(--bg-primary);
+        }
+
+        /* Contenedor divisor (Split layout) */
+        .split-layout {
+            display: flex;
+            width: 100%;
+            min-height: calc(100vh - 97px);
+        }
+
+        /* Panel Izquierdo (Oscuro) */
+        .left-panel {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 3rem 4rem;
+            max-width: 50%;
+            position: relative;
+            overflow: hidden;
+            background-image: 
+                radial-gradient(circle at 12% 18%, rgba(59, 130, 246, 0.18), transparent 26%),
+                radial-gradient(circle at 84% 80%, rgba(6, 182, 212, 0.14), transparent 24%);
+        }
+
+        .brand-section {
+            margin-bottom: 2rem;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 1.5rem;
+        }
+
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+            position: relative;
+        }
+        
+        .brand-mark img {
+            display: block;
+        }
+
+        .brand-title {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        .brand-description {
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.6;
+            max-width: 320px;
+        }
+
+        .brand-visual {
+            margin-top: 2rem;
+            overflow: hidden;
+            border-radius: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(15, 23, 42, 0.55);
+            box-shadow: 0 20px 44px rgba(2, 8, 23, 0.28);
+        }
+
+        .brand-visual img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+        }
+
+        /* Lista de beneficios */
+        .features-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: auto;
+            margin-top: 4rem;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .features-list i {
+            color: var(--accent-blue);
+            font-size: 18px;
+        }
+
+        /* Footer izquierdo */
+        .left-footer {
+            font-size: 12px;
+            color: var(--text-secondary);
+            opacity: 0.6;
+        }
+
+        /* Panel Derecho (Formulario) */
+        .right-panel {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background-color: #ffffff;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .login-header h2 {
+            color: var(--text-dark);
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .login-header p {
+            color: var(--text-dark-muted);
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            font-family: inherit;
+            font-size: 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            outline: none;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+
+        .form-control:focus {
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--accent-blue);
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+            margin-top: 8px;
+        }
+
+        .btn-submit:hover {
+            background-color: #2563eb;
+        }
+
+        .btn-submit:active {
+            transform: translateY(1px);
+        }
+
+        .login-footer {
+            margin-top: 1.5rem;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-dark-muted);
+        }
+
+        .login-footer a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: 500;
+            margin-left: 4px;
+        }
+
+        .login-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .login-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .site-footer {
+            background: var(--bg-primary);
+            border-top: 1px solid rgba(148, 163, 184, 0.18);
+            padding: 32px 0;
+            text-align: center;
+        }
+
+        .site-footer a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .site-footer img {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+        }
+
+        .site-footer span {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .site-footer strong {
+            color: var(--text-primary);
+        }
+
+        /* Responsividad */
+        @media (max-width: 900px) {
+            .split-layout {
+                flex-direction: column;
+            }
+            .left-panel {
+                max-width: 100%;
+                padding: 2rem;
+                min-height: auto;
+                flex: none;
+            }
+            .features-list {
+                display: none; /* Ocultar lista en móvil para ahorrar espacio */
+            }
+            .right-panel {
+                padding: 3rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="split-layout">
+        <!-- Panel Izquierdo Oscuro -->
+        <div class="left-panel">
+            <div class="brand-section">
+                <a href="landing.html" class="brand-logo" style="text-decoration:none;color:inherit;">
+                    <div class="brand-mark">
+                        <img src="unitcore-logo-modern.svg" alt="UNITCORE" style="width:100%;height:100%;object-fit:contain;border-radius:inherit;">
+                    </div>
+                    <div class="brand-title">UNITCORE</div>
+                </a>
+                <p class="brand-description">
+                    La plataforma de inteligencia operativa y financiera para ensayos clínicos e instituciones de salud.
+                </p>
+                <div class="brand-visual">
+                    <img loading="lazy" alt="Panel clínico y financiero institucional" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=900&h=500&q=80&auto=format&fit=crop" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox='0 0 900 500'><defs><linearGradient id='bg' x1='0' x2='1' y1='0' y2='1'><stop offset='0' stop-color='%230b1732'/><stop offset='1' stop-color='%2314568a'/></linearGradient></defs><rect width='900' height='500' fill='url(%23bg)'/><circle cx='710' cy='80' r='90' fill='rgba(59,130,246,0.18)'/><rect x='64' y='62' width='772' height='376' rx='34' fill='rgba(15,23,42,0.68)' stroke='rgba(148,163,184,0.18)'/><rect x='106' y='104' width='304' height='172' rx='24' fill='rgba(59,130,246,0.14)' stroke='rgba(96,165,250,0.26)'/><rect x='442' y='104' width='350' height='92' rx='22' fill='rgba(255,255,255,0.05)' stroke='rgba(148,163,184,0.15)'/><rect x='442' y='226' width='350' height='148' rx='22' fill='rgba(6,182,212,0.1)' stroke='rgba(103,232,249,0.18)'/><circle cx='176' cy='162' r='30' fill='rgba(147,197,253,0.3)'/><rect x='218' y='146' width='128' height='14' rx='7' fill='rgba(191,219,254,0.76)'/><rect x='218' y='174' width='94' height='10' rx='5' fill='rgba(191,219,254,0.28)'/><rect x='146' y='216' width='190' height='18' rx='9' fill='rgba(96,165,250,0.72)'/><path d='M486 140h128M486 168h94' stroke='rgba(191,219,254,0.76)' stroke-width='12' stroke-linecap='round'/><path d='M500 302c36-36 66-50 92-44 26 6 46 28 76 28 30 0 52-18 88-42' stroke='rgba(103,232,249,0.88)' stroke-width='12' fill='none' stroke-linecap='round'/><rect x='492' y='330' width='118' height='16' rx='8' fill='rgba(103,232,249,0.8)'/><rect x='492' y='358' width='164' height='10' rx='5' fill='rgba(191,219,254,0.24)'/></svg>">
+                </div>
+            </div>
+
+            <ul class="features-list">
+                <li>
+                    <i class="fa-regular fa-circle-check"></i>
+                    Control clínico y financiero en una sola vista
+                </li>
+                <li>
+                    <i class="fa-regular fa-circle-check"></i>
+                    Automatización e integración de distintos sistemas y métricas operativas
+                </li>
+                <li>
+                    <i class="fa-regular fa-circle-check"></i>
+                    Trazabilidad de documentación, SAE/AE y contratos
+                </li>
+                <li>
+                    <i class="fa-regular fa-circle-check"></i>
+                    Reportes directos orientados a toma de decisiones
+                </li>
+            </ul>
+
+        </div>
+
+        <!-- Panel Derecho Formulario -->
+        <div class="right-panel">
+            <div class="login-container">
+                <div class="login-header">
+                    <h2>Bienvenido de nuevo</h2>
+                    <p>Gestión inteligente para tu ecosistema clínico</p>
+                </div>
+
+                <form action="landing.html" method="GET">
+                    <div class="form-group">
+                        <label for="username">Usuario corporativo</label>
+                        <input type="text" id="username" class="form-control" placeholder="ej. correo@institucion.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Contraseña</label>
+                        <input type="password" id="password" class="form-control" placeholder="Ingresa tu contraseña" required>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Iniciar sesión</button>
+                </form>
+
+                <div class="login-footer">
+                    <div class="login-links">
+                        <div>¿No tienes cuenta institucional? <a href="#">Solicitar acceso</a></div>
+                        <div><a href="#">¿Olvidaste tu contraseña?</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <a href="https://www.qcorespa.com/" target="_blank" rel="noopener">
+            <span aria-hidden="true" style="width:34px; height:34px; border-radius:11px; background:linear-gradient(135deg, #6d5efc, #5146d8); color:#ffffff; display:grid; place-items:center; font-size:18px; font-weight:800; box-shadow:0 10px 24px rgba(109, 94, 252, 0.35);">Q</span>
+            <span>Producto de <strong>QCORE SPA</strong> &copy; 2026</span>
+        </a>
+    </footer>
+
+</body>
+</html>

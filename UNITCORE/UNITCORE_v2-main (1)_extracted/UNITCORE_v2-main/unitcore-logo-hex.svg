@@ -1,0 +1,127 @@
+<svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 6 gradients for each petal - light to dark blue spectrum -->
+    <linearGradient id="p1g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5ba3e6"/>
+      <stop offset="100%" stop-color="#1a4b8c"/>
+    </linearGradient>
+    <linearGradient id="p2g" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a9ae0"/>
+      <stop offset="100%" stop-color="#15407a"/>
+    </linearGradient>
+    <linearGradient id="p3g" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#6db3f0"/>
+      <stop offset="100%" stop-color="#1d5599"/>
+    </linearGradient>
+    <linearGradient id="p4g" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3b8ad4"/>
+      <stop offset="100%" stop-color="#0f3566"/>
+    </linearGradient>
+    <linearGradient id="p5g" x1="0.5" y1="1" x2="0.5" y2="0">
+      <stop offset="0%" stop-color="#2e7bc4"/>
+      <stop offset="100%" stop-color="#122d55"/>
+    </linearGradient>
+    <linearGradient id="p6g" x1="1" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#78bef5"/>
+      <stop offset="100%" stop-color="#1e5ea6"/>
+    </linearGradient>
+
+    <!-- Subtle shadow filter -->
+    <filter id="ds" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!--
+    Hexagonal twisted ribbon logo - 6 overlapping petals.
+    Each petal is a curved quadrilateral going from the outer hex edge
+    toward the inner hex hole, overlapping the next petal.
+    Outer hex radius ~230, inner hex radius ~95, center at 256,256.
+  -->
+
+  <g filter="url(#ds)">
+    <!-- Petal 1: Top (12 o'clock to 2 o'clock) -->
+    <path d="
+      M256 26
+      L410 115
+      L340 180
+      C320 165 290 155 270 158
+      L220 100
+      C230 60 245 35 256 26Z
+    " fill="url(#p1g)" opacity="0.95"/>
+
+    <!-- Petal 2: Top-right (2 o'clock to 4 o'clock) -->
+    <path d="
+      M410 115
+      L486 280
+      L390 290
+      C380 265 365 240 345 225
+      L340 180
+      C365 155 395 130 410 115Z
+    " fill="url(#p2g)" opacity="0.92"/>
+
+    <!-- Petal 3: Bottom-right (4 o'clock to 6 o'clock) -->
+    <path d="
+      M486 280
+      L410 430
+      L330 370
+      C345 350 355 325 355 305
+      L390 290
+      C430 285 470 282 486 280Z
+    " fill="url(#p3g)" opacity="0.88"/>
+
+    <!-- Petal 4: Bottom (6 o'clock to 8 o'clock) -->
+    <path d="
+      M410 430
+      L256 486
+      L220 400
+      C245 405 270 395 285 380
+      L330 370
+      C360 395 390 420 410 430Z
+    " fill="url(#p4g)" opacity="0.95"/>
+
+    <!-- Petal 5: Bottom-left (8 o'clock to 10 o'clock) -->
+    <path d="
+      M256 486
+      L80 395
+      L135 310
+      C155 335 180 355 200 360
+      L220 400
+      C210 435 240 470 256 486Z
+    " fill="url(#p5g)" opacity="0.9"/>
+
+    <!-- Petal 6: Top-left (10 o'clock to 12 o'clock) -->
+    <path d="
+      M80 395
+      L26 230
+      L140 215
+      C140 240 145 270 160 290
+      L135 310
+      C105 340 85 375 80 395Z
+    " fill="url(#p6g)" opacity="0.93"/>
+
+    <!-- Re-draw top petal overlap strip to create the weave illusion -->
+    <path d="
+      M26 230
+      L256 26
+      L220 100
+      C205 110 185 135 170 160
+      L140 215
+      C95 220 45 228 26 230Z
+    " fill="url(#p1g)" opacity="0.97"/>
+  </g>
+
+  <!-- Inner shadow/depth ring to enhance the center hole -->
+  <path d="
+    M220 100 C240 130 260 155 270 158
+    C290 155 320 165 340 180
+    C355 200 365 230 355 305
+    C355 325 345 350 330 370
+    C310 390 285 380 270 400
+    C245 405 200 360 190 345
+    C175 315 155 280 160 290
+    C145 270 140 240 140 215
+    C140 180 160 160 170 160
+    C185 135 205 110 220 100Z
+  " fill="none" stroke="rgba(0,20,60,0.15)" stroke-width="3"/>
+</svg>

@@ -1,0 +1,15 @@
+{
+  "name": "luxium",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:mobile": "npm run start --workspace mobile",
+    "dev:web": "npm run web --workspace mobile",
+    "dev:api": "npm run start:dev --workspace api",
+    "dev:proxy": "node proxy.js",
+    "build:api": "npm run build --workspace api"
+  }
+}

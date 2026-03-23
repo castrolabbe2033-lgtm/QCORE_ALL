@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | QCORE SPA</title>
+    <meta name="description" content="QCORE SPA — Products and platforms including Smart Student.">
+    <meta name="keywords" content="QCORE SPA, products, Smart Student, platforms">
+    <meta name="author" content="QCORE SPA">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Products | QCORE SPA">
+    <meta property="og:description" content="QCORE SPA — Products and platforms including Smart Student.">
+    <meta property="og:url" content="https://qcore.cl/products">
+    <meta property="og:site_name" content="QCORE SPA">
+
+    <meta name="theme-color" content="#0f172a">
+
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js" defer></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        qcore: {
+                            50:  '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            300: '#a5b4fc',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81',
+                            950: '#1e1b4b',
+                        },
+                        neon: '#00dc82',
+                        surface: {
+                            dark: '#0a0e1a',
+                            card: '#111827',
+                            border: '#1e293b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        [x-cloak] { display: none !important; }
+    </style>
+
+    <link rel="stylesheet" href="css/qcore.css">
+</head>
+
+<body class="bg-surface-dark text-slate-300 font-sans antialiased selection:bg-qcore-600 selection:text-white">
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="fixed w-full z-50 transition-all duration-500"
+         x-data="{ scrolled: false, mobileMenu: false }"
+         :class="scrolled ? 'nav-glass py-3' : 'bg-transparent py-5'"
+         @scroll.window="scrolled = (window.pageYOffset > 50)">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center relative">
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-qcore-500 to-qcore-700 flex items-center justify-center shadow-lg shadow-qcore-600/25 group-hover:shadow-qcore-600/40 transition-all duration-300 group-hover:scale-105">
+                        <span class="text-white font-bold text-lg">Q</span>
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-white">QCORE<span class="text-qcore-400 font-light ml-0.5">SPA</span></span>
+                </a>
+
+                <!-- Desktop Nav Links (centered) -->
+                <div class="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
+                    <a href="index.html" class="nav-link text-sm font-medium text-slate-400 hover:text-white transition" data-nav="home" data-i18n="nav.home">Home</a>
+                    <a href="about.html" class="nav-link text-sm font-medium text-slate-400 hover:text-white transition" data-nav="about" data-i18n="nav.about">About</a>
+                    <a href="services.html" class="nav-link text-sm font-medium text-slate-400 hover:text-white transition" data-nav="services" data-i18n="nav.services">Services</a>
+                    <a href="products.html" class="nav-link text-sm font-medium text-slate-400 hover:text-white transition" data-nav="products" data-i18n="nav.products">Products</a>
+                    <a href="roadmap.html" class="nav-link text-sm font-medium text-slate-400 hover:text-white transition" data-nav="roadmap" data-i18n="nav.roadmap">Roadmap</a>
+                    <a href="contact.html" class="nav-link text-sm font-medium text-slate-400 hover:text-white transition" data-nav="contact" data-i18n="nav.contact">Contact</a>
+                </div>
+
+                <!-- Actions (right) -->
+                <div class="hidden md:flex items-center gap-4">
+                    <button type="button" class="lang-btn" data-lang-toggle>EN</button>
+                    <a href="contact.html" class="px-6 py-2.5 bg-qcore-600 rounded-full text-white text-sm font-semibold hover:bg-qcore-500 hover:shadow-lg hover:shadow-qcore-600/25 transition-all duration-300" data-i18n="nav.talk">Let’s Talk</a>
+                </div>
+
+                <button @click="mobileMenu = !mobileMenu" class="md:hidden text-white p-2">
+                    <i class="fa-solid text-xl" :class="mobileMenu ? 'fa-xmark' : 'fa-bars'"></i>
+                </button>
+            </div>
+        </div>
+
+        <div x-show="mobileMenu"
+             x-transition:enter="transition ease-out duration-200"
+             x-transition:enter-start="opacity-0 -translate-y-4"
+             x-transition:enter-end="opacity-100 translate-y-0"
+             x-transition:leave="transition ease-in duration-150"
+             x-transition:leave-start="opacity-100"
+             x-transition:leave-end="opacity-0 -translate-y-4"
+             class="absolute top-full left-0 w-full nav-glass border-b border-white/5 shadow-2xl md:hidden">
+            <div class="flex flex-col p-6 space-y-4 text-center">
+                <a href="index.html" @click="mobileMenu = false" class="text-white font-medium py-2 hover:text-qcore-400 transition" data-nav="home" data-i18n="nav.home">Home</a>
+                <a href="about.html" @click="mobileMenu = false" class="text-white font-medium py-2 hover:text-qcore-400 transition" data-nav="about" data-i18n="nav.about">About</a>
+                <a href="services.html" @click="mobileMenu = false" class="text-white font-medium py-2 hover:text-qcore-400 transition" data-nav="services" data-i18n="nav.services">Services</a>
+                <a href="products.html" @click="mobileMenu = false" class="text-white font-medium py-2 hover:text-qcore-400 transition" data-nav="products" data-i18n="nav.products">Products</a>
+                <a href="roadmap.html" @click="mobileMenu = false" class="text-white font-medium py-2 hover:text-qcore-400 transition" data-nav="roadmap" data-i18n="nav.roadmap">Roadmap</a>
+                <a href="contact.html" @click="mobileMenu = false" class="text-white font-medium py-2 hover:text-qcore-400 transition" data-nav="contact" data-i18n="nav.contact">Contact</a>
+                <button type="button" class="lang-btn" data-lang-toggle>EN</button>
+                <a href="contact.html" @click="mobileMenu = false" class="bg-qcore-600 text-white py-3 rounded-xl font-bold shadow-lg" data-i18n="nav.talk">Let’s Talk</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== PAGE HEADER ========== -->
+    <header class="relative pt-36 pb-16 overflow-hidden">
+        <div class="hero-grid absolute inset-0"></div>
+        <div class="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-qcore-600/15 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-[320px] h-[320px] bg-indigo-500/10 rounded-full blur-[90px]"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <span class="text-qcore-400 font-mono text-sm tracking-widest uppercase" data-i18n="products.kicker">// Product ecosystem</span>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white mt-4 mb-4" data-i18n="page.products.title">Products & Platforms</h1>
+            <p class="text-lg text-slate-400 max-w-2xl" data-i18n="page.products.desc">Flagship solutions engineered for measurable impact.</p>
+        </div>
+    </header>
+
+    <!-- ========== PRODUCTS ========== -->
+    <section id="products" class="py-20 relative overflow-hidden" x-data="{ activeProduct: 'smartstudent' }">
+        <div class="absolute inset-0 bg-gradient-to-b from-surface-dark via-qcore-950/30 to-surface-dark"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="min-h-[760px] lg:min-h-[620px] reveal">
+                <template x-if="activeProduct === 'smartstudent'">
+                <div class="product-featured relative rounded-[2rem] border border-qcore-500/20 bg-gradient-to-br from-qcore-950/60 via-surface-dark to-indigo-950/40 p-8 lg:p-16 overflow-hidden">
+                    <div class="absolute -top-20 -right-20 w-80 h-80 bg-qcore-600/15 rounded-full blur-[100px]"></div>
+                    <div class="absolute -bottom-20 -left-20 w-60 h-60 bg-indigo-500/10 rounded-full blur-[80px]"></div>
+                    <div class="grid lg:grid-cols-2 gap-12 items-center relative z-10">
+                        <div>
+                            <div class="flex items-center gap-3 mb-6">
+                                <img src="assets/smartstudent-logo.png" alt="Smart Student" class="w-12 h-12 rounded-xl shadow-lg shadow-blue-600/30">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-white">Smart Student</h3>
+                                    <span class="text-xs text-qcore-400 font-mono" data-i18n="products.flagship">v3.0 · Flagship Product</span>
+                                </div>
+                            </div>
+                            <p class="text-xl lg:text-2xl font-bold text-white mb-4 leading-tight whitespace-nowrap" data-i18n="products.quote">"The Operating System for Education"</p>
+                            <p class="text-slate-400 leading-relaxed mb-8" data-i18n="products.summary">SaaS platform that unifies finance, academics, and school communications with AI. Predictive analytics and automated management.</p>
+                            <div class="grid sm:grid-cols-2 gap-3 mb-8">
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-neon text-sm"></i><span class="text-sm text-slate-300" data-i18n="products.features.ai">AI assessments</span></div>
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-neon text-sm"></i><span class="text-sm text-slate-300" data-i18n="products.features.roles">Dynamic role management</span></div>
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-neon text-sm"></i><span class="text-sm text-slate-300" data-i18n="products.features.notifications">Smart notifications</span></div>
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-neon text-sm"></i><span class="text-sm text-slate-300" data-i18n="products.features.analytics">Predictive analytics</span></div>
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-neon text-sm"></i><span class="text-sm text-slate-300" data-i18n="products.features.finance">Integrated Smart Finance</span></div>
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-neon text-sm"></i><span class="text-sm text-slate-300" data-i18n="products.features.mobile">Native mobile app</span></div>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <a href="https://smartstudent.cl" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 rounded-xl text-white font-semibold hover:bg-blue-500 transition-all shadow-lg shadow-blue-600/25">
+                                    <span data-i18n="products.cta.visit">Smart Student</span> <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                </a>
+                                <a href="contact.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-white font-semibold border border-white/10 hover:border-white/25 hover:bg-white/5 transition-all" data-i18n="products.cta.demo">Book a Demo</a>
+                            </div>
+                        </div>
+                        <div class="relative group">
+                            <div class="absolute -inset-2 bg-gradient-to-r from-qcore-600/20 to-blue-600/20 rounded-[2rem] blur opacity-40 group-hover:opacity-60 transition duration-700"></div>
+                            <div class="relative rounded-[1.5rem] bg-slate-900 border border-slate-700/50 shadow-2xl overflow-hidden">
+                                <div class="h-10 bg-slate-800 flex items-center px-4 border-b border-white/5">
+                                    <div class="flex gap-2"><div class="w-3 h-3 rounded-full bg-red-500/80"></div><div class="w-3 h-3 rounded-full bg-yellow-500/80"></div><div class="w-3 h-3 rounded-full bg-green-500/80"></div></div>
+                                    <div class="ml-4 flex-1 h-6 bg-slate-700/50 rounded-md flex items-center px-3"><span class="text-xs text-slate-500 font-mono">smartstudent.cl</span></div>
+                                </div>
+                                <div class="aspect-[4/3] bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center p-8">
+                                    <div class="text-center">
+                                        <img src="assets/smartstudent-logo.png" alt="Smart Student" class="w-20 h-20 rounded-2xl mx-auto mb-6 shadow-lg shadow-blue-600/30">
+                                        <h4 class="text-white text-2xl font-bold mb-2">Smart Student</h4>
+                                        <p class="text-slate-400 text-sm mb-6" data-i18n="products.mockup.subtitle">Smart school management v3.0</p>
+                                        <div class="flex flex-wrap gap-2 justify-center">
+                                            <span class="px-3 py-1 bg-blue-600/20 text-blue-300 rounded-full text-xs font-semibold">React</span>
+                                            <span class="px-3 py-1 bg-amber-600/20 text-amber-300 rounded-full text-xs font-semibold">Firebase</span>
+                                            <span class="px-3 py-1 bg-purple-600/20 text-purple-300 rounded-full text-xs font-semibold">IA</span>
+                                            <span class="px-3 py-1 bg-emerald-600/20 text-emerald-300 rounded-full text-xs font-semibold">Vercel</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-12 pt-8 border-t border-white/5">
+                        <div class="flex flex-wrap items-center justify-center gap-8 text-slate-500">
+                            <span class="text-xs uppercase tracking-wider" data-i18n="products.stack">Stack:</span>
+                            <span class="flex items-center gap-2 text-sm"><i class="fa-brands fa-react text-sky-400"></i> React</span>
+                            <span class="flex items-center gap-2 text-sm"><i class="fa-brands fa-js text-yellow-400"></i> TypeScript</span>
+                            <span class="flex items-center gap-2 text-sm"><i class="fa-solid fa-fire text-amber-400"></i> Firebase</span>
+                            <span class="flex items-center gap-2 text-sm"><i class="fa-brands fa-python text-blue-400"></i> Python</span>
+                            <span class="flex items-center gap-2 text-sm"><i class="fa-solid fa-bolt text-purple-400"></i> Vite</span>
+                            <span class="flex items-center gap-2 text-sm"><i class="fa-solid fa-triangle-exclamation text-white"></i> Vercel</span>
+                        </div>
+                    </div>
+                </div>
+                </template>
+
+                <template x-if="activeProduct === 'unitcore'">
+                <div class="product-featured relative rounded-[2rem] border border-cyan-500/20 bg-gradient-to-br from-[#0c1929] via-surface-dark to-[#0f1a2e] p-8 lg:p-16 overflow-hidden">
+                    <div class="absolute -top-20 -right-20 w-80 h-80 bg-cyan-500/10 rounded-full blur-[100px]"></div>
+                    <div class="absolute -bottom-20 -left-20 w-60 h-60 bg-blue-500/10 rounded-full blur-[80px]"></div>
+                    <div class="grid lg:grid-cols-2 gap-12 items-center relative z-10">
+                        <div>
+                            <div class="flex items-center gap-3 mb-6">
+                                <img src="assets/unitcore-logo.svg" alt="UNITCORE" class="w-12 h-12 rounded-xl">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-white">UNITCORE</h3>
+                                    <span class="text-xs text-cyan-400 font-mono" data-i18n="products.unitcore.subtitle">Clinical Research Intelligence Platform</span>
+                                </div>
+                            </div>
+                            <p class="text-xl lg:text-2xl font-bold text-white mb-4 leading-tight" data-i18n="products.unitcore.quote">"Clinical finance, operations and insight in one command center"</p>
+                            <p class="text-slate-400 leading-relaxed mb-8" data-i18n="products.unitcore.desc">Expert business intelligence and financial management system for Oncological Clinical Studies. Crosses SAP, Information System and Budget data with an interactive dashboard.</p>
+                            <div class="grid sm:grid-cols-2 gap-3 mb-8">
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-300 text-sm"></i><span class="text-sm text-slate-300" data-i18n="products.unitcore.feature1">SAP, SIS and budget consolidation</span></div>
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-300 text-sm"></i><span class="text-sm text-slate-300" data-i18n="products.unitcore.feature2">Interactive KPI dashboards</span></div>
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-300 text-sm"></i><span class="text-sm text-slate-300" data-i18n="products.unitcore.feature3">Research finance traceability</span></div>
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-300 text-sm"></i><span class="text-sm text-slate-300" data-i18n="products.unitcore.feature4">Decision support for clinical teams</span></div>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <a href="contact.html" class="inline-flex items-center gap-2 px-6 py-3 bg-cyan-600 rounded-xl text-white font-semibold hover:bg-cyan-500 transition-all shadow-lg shadow-cyan-600/25" data-i18n="products.cta.info">Request Information</a>
+                            </div>
+                        </div>
+                        <div class="relative group">
+                            <div class="absolute -inset-2 bg-gradient-to-r from-cyan-600/20 to-blue-600/20 rounded-[2rem] blur opacity-40 group-hover:opacity-60 transition duration-700"></div>
+                            <div class="relative rounded-[1.5rem] bg-slate-900 border border-cyan-500/20 shadow-2xl overflow-hidden">
+                                <div class="h-10 bg-slate-800 flex items-center px-4 border-b border-white/5">
+                                    <div class="flex gap-2"><div class="w-3 h-3 rounded-full bg-red-500/80"></div><div class="w-3 h-3 rounded-full bg-yellow-500/80"></div><div class="w-3 h-3 rounded-full bg-green-500/80"></div></div>
+                                    <div class="ml-4 flex-1 h-6 bg-slate-700/50 rounded-md flex items-center px-3"><span class="text-xs text-slate-500 font-mono">unitcore.app</span></div>
+                                </div>
+                                <div class="aspect-[4/3] bg-gradient-to-br from-[#11243a] to-slate-900 flex items-center justify-center p-8">
+                                    <div class="text-center max-w-sm">
+                                        <img src="assets/unitcore-logo.svg" alt="UNITCORE" class="w-20 h-20 mx-auto mb-6">
+                                        <h4 class="text-white text-2xl font-bold mb-2">UNITCORE</h4>
+                                        <p class="text-slate-400 text-sm mb-6" data-i18n="products.unitcore.mockup">Research operations and finance intelligence</p>
+                                        <div class="flex flex-wrap gap-2 justify-center">
+                                            <span class="px-3 py-1 bg-blue-600/20 text-blue-300 rounded-full text-xs font-semibold">Python</span>
+                                            <span class="px-3 py-1 bg-cyan-600/20 text-cyan-300 rounded-full text-xs font-semibold">Dashboards</span>
+                                            <span class="px-3 py-1 bg-orange-600/20 text-orange-300 rounded-full text-xs font-semibold">SAP</span>
+                                            <span class="px-3 py-1 bg-violet-600/20 text-violet-300 rounded-full text-xs font-semibold">BI</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-12 pt-8 border-t border-white/5">
+                        <div class="flex flex-wrap items-center justify-center gap-8 text-slate-500">
+                            <span class="text-xs uppercase tracking-wider" data-i18n="products.stack">Stack:</span>
+                            <span class="flex items-center gap-2 text-sm"><i class="fa-brands fa-python text-blue-400"></i> Python</span>
+                            <span class="flex items-center gap-2 text-sm"><i class="fa-solid fa-chart-line text-cyan-400"></i> Dashboard HTML</span>
+                            <span class="flex items-center gap-2 text-sm"><i class="fa-solid fa-database text-orange-400"></i> Excel / SAP</span>
+                            <span class="flex items-center gap-2 text-sm"><i class="fa-solid fa-hospital text-white"></i> Clinical BI</span>
+                        </div>
+                    </div>
+                </div>
+                </template>
+
+                <template x-if="activeProduct === 'roadix'">
+                <div class="product-featured relative rounded-[2rem] border border-sky-500/20 bg-gradient-to-br from-[#0a1e30] via-surface-dark to-[#0e2a47] p-8 lg:p-16 overflow-hidden">
+                    <div class="absolute -top-20 -right-20 w-80 h-80 bg-sky-500/10 rounded-full blur-[100px]"></div>
+                    <div class="absolute -bottom-20 -left-20 w-60 h-60 bg-blue-500/10 rounded-full blur-[80px]"></div>
+                    <div class="grid lg:grid-cols-2 gap-12 items-center relative z-10">
+                        <div>
+                            <div class="flex items-center gap-3 mb-6">
+                                <img src="assets/roadix-logo.svg" alt="ROADIX" class="w-12 h-12 rounded-xl">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-white">ROADIX</h3>
+                                    <span class="text-xs text-sky-300 font-mono" data-i18n="products.roadix.subtitle">SaaS · Mechanical Workshop Management</span>
+                                </div>
+                            </div>
+                            <p class="text-xl lg:text-2xl font-bold text-white mb-4 leading-tight" data-i18n="products.roadix.quote">"One control tower for workshop operations, sales and after-service"</p>
+                            <p class="text-slate-400 leading-relaxed mb-8" data-i18n="products.roadix.desc">B2B SaaS platform for operational and financial management of automotive workshops. Kanban, electronic invoicing, CRM, inventory and real-time customer portal.</p>
+                            <div class="grid sm:grid-cols-2 gap-3 mb-8">
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-sky-300 text-sm"></i><span class="text-sm text-slate-300" data-i18n="products.roadix.feature1">Live repair workflow board</span></div>
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-sky-300 text-sm"></i><span class="text-sm text-slate-300" data-i18n="products.roadix.feature2">CRM and quote traceability</span></div>
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-sky-300 text-sm"></i><span class="text-sm text-slate-300" data-i18n="products.roadix.feature3">Inventory and invoicing automation</span></div>
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-sky-300 text-sm"></i><span class="text-sm text-slate-300" data-i18n="products.roadix.feature4">Customer status portal in real time</span></div>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <a href="contact.html" class="inline-flex items-center gap-2 px-6 py-3 bg-sky-600 rounded-xl text-white font-semibold hover:bg-sky-500 transition-all shadow-lg shadow-sky-600/25" data-i18n="products.cta.info">Request Information</a>
+                            </div>
+                        </div>
+                        <div class="relative group">
+                            <div class="absolute -inset-2 bg-gradient-to-r from-sky-600/20 to-indigo-600/20 rounded-[2rem] blur opacity-40 group-hover:opacity-60 transition duration-700"></div>
+                            <div class="relative rounded-[1.5rem] bg-slate-900 border border-sky-500/20 shadow-2xl overflow-hidden">
+                                <div class="h-10 bg-slate-800 flex items-center px-4 border-b border-white/5">
+                                    <div class="flex gap-2"><div class="w-3 h-3 rounded-full bg-red-500/80"></div><div class="w-3 h-3 rounded-full bg-yellow-500/80"></div><div class="w-3 h-3 rounded-full bg-green-500/80"></div></div>
+                                    <div class="ml-4 flex-1 h-6 bg-slate-700/50 rounded-md flex items-center px-3"><span class="text-xs text-slate-500 font-mono">roadix.app</span></div>
+                                </div>
+                                <div class="aspect-[4/3] bg-gradient-to-br from-[#10283d] to-slate-900 flex items-center justify-center p-8">
+                                    <div class="text-center max-w-sm">
+                                        <img src="assets/roadix-logo.svg" alt="ROADIX" class="w-20 h-20 mx-auto mb-6">
+                                        <h4 class="text-white text-2xl font-bold mb-2">ROADIX</h4>
+                                        <p class="text-slate-400 text-sm mb-6" data-i18n="products.roadix.mockup">Automotive workshop operations on a single dashboard</p>
+                                        <div class="flex flex-wrap gap-2 justify-center">
+                                            <span class="px-3 py-1 bg-sky-600/20 text-sky-300 rounded-full text-xs font-semibold">NestJS</span>
+                                            <span class="px-3 py-1 bg-blue-600/20 text-blue-300 rounded-full text-xs font-semibold">React</span>
+                                            <span class="px-3 py-1 bg-indigo-600/20 text-indigo-300 rounded-full text-xs font-semibold">PostgreSQL</span>
+                                            <span class="px-3 py-1 bg-red-600/20 text-red-300 rounded-full text-xs font-semibold">Redis</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-12 pt-8 border-t border-white/5">
+                        <div class="flex flex-wrap items-center justify-center gap-8 text-slate-500">
+                            <span class="text-xs uppercase tracking-wider" data-i18n="products.stack">Stack:</span>
+                            <span class="flex items-center gap-2 text-sm"><i class="fa-solid fa-server text-sky-400"></i> NestJS</span>
+                            <span class="flex items-center gap-2 text-sm"><i class="fa-brands fa-react text-blue-400"></i> React</span>
+                            <span class="flex items-center gap-2 text-sm"><i class="fa-solid fa-database text-indigo-400"></i> PostgreSQL</span>
+                            <span class="flex items-center gap-2 text-sm"><i class="fa-solid fa-gauge-high text-red-400"></i> Redis</span>
+                        </div>
+                    </div>
+                </div>
+                </template>
+
+                <template x-if="activeProduct === 'luxium'">
+                <div class="product-featured relative rounded-[2rem] border border-amber-500/20 bg-gradient-to-br from-[#1a1408] via-surface-dark to-[#1e1610] p-8 lg:p-16 overflow-hidden">
+                    <div class="absolute -top-20 -right-20 w-80 h-80 bg-amber-500/10 rounded-full blur-[100px]"></div>
+                    <div class="absolute -bottom-20 -left-20 w-60 h-60 bg-yellow-500/10 rounded-full blur-[80px]"></div>
+                    <div class="grid lg:grid-cols-2 gap-12 items-center relative z-10">
+                        <div>
+                            <div class="flex items-center gap-3 mb-6">
+                                <div class="w-12 h-12 rounded-xl bg-[#1a1408] flex items-center justify-center"><img src="assets/luxium-logo.svg" alt="LUXIUM" class="w-10 h-10 object-contain"></div>
+                                <div>
+                                    <h3 class="text-2xl font-bold text-white">LUXIUM</h3>
+                                    <span class="text-xs text-amber-400 font-mono" data-i18n="products.luxium.subtitle">Marketplace · Beauty & Barbershop On-Demand</span>
+                                </div>
+                            </div>
+                            <p class="text-xl lg:text-2xl font-bold text-white mb-4 leading-tight" data-i18n="products.luxium.quote">"Beauty appointments, mobility and logistics in the same marketplace"</p>
+                            <p class="text-slate-400 leading-relaxed mb-8" data-i18n="products.luxium.desc">On-demand SaaS marketplace for beauty salons and barbershops in Santiago. In-Salon booking and home service (Delivery) with real-time GPS tracking.</p>
+                            <div class="grid sm:grid-cols-2 gap-3 mb-8">
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-300 text-sm"></i><span class="text-sm text-slate-300" data-i18n="products.luxium.feature1">In-salon and home appointments</span></div>
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-300 text-sm"></i><span class="text-sm text-slate-300" data-i18n="products.luxium.feature2">Real-time GPS service tracking</span></div>
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-300 text-sm"></i><span class="text-sm text-slate-300" data-i18n="products.luxium.feature3">Marketplace for salons and barbers</span></div>
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-300 text-sm"></i><span class="text-sm text-slate-300" data-i18n="products.luxium.feature4">Coverage and routing optimization</span></div>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <a href="contact.html" class="inline-flex items-center gap-2 px-6 py-3 bg-amber-600 rounded-xl text-white font-semibold hover:bg-amber-500 transition-all shadow-lg shadow-amber-600/25" data-i18n="products.cta.info">Request Information</a>
+                            </div>
+                        </div>
+                        <div class="relative group">
+                            <div class="absolute -inset-2 bg-gradient-to-r from-amber-600/20 to-yellow-600/20 rounded-[2rem] blur opacity-40 group-hover:opacity-60 transition duration-700"></div>
+                            <div class="relative rounded-[1.5rem] bg-slate-900 border border-amber-500/20 shadow-2xl overflow-hidden">
+                                <div class="h-10 bg-slate-800 flex items-center px-4 border-b border-white/5">
+                                    <div class="flex gap-2"><div class="w-3 h-3 rounded-full bg-red-500/80"></div><div class="w-3 h-3 rounded-full bg-yellow-500/80"></div><div class="w-3 h-3 rounded-full bg-green-500/80"></div></div>
+                                    <div class="ml-4 flex-1 h-6 bg-slate-700/50 rounded-md flex items-center px-3"><span class="text-xs text-slate-500 font-mono">luxium.app</span></div>
+                                </div>
+                                <div class="aspect-[4/3] bg-gradient-to-br from-[#22180d] to-slate-900 flex items-center justify-center p-8">
+                                    <div class="text-center max-w-sm">
+                                        <img src="assets/luxium-logo.svg" alt="LUXIUM" class="w-20 h-20 mx-auto mb-6 object-contain">
+                                        <h4 class="text-white text-2xl font-bold mb-2">LUXIUM</h4>
+                                        <p class="text-slate-400 text-sm mb-6" data-i18n="products.luxium.mockup">On-demand beauty booking with smart logistics</p>
+                                        <div class="flex flex-wrap gap-2 justify-center">
+                                            <span class="px-3 py-1 bg-amber-600/20 text-amber-300 rounded-full text-xs font-semibold">Expo</span>
+                                            <span class="px-3 py-1 bg-blue-600/20 text-blue-300 rounded-full text-xs font-semibold">NestJS</span>
+                                            <span class="px-3 py-1 bg-indigo-600/20 text-indigo-300 rounded-full text-xs font-semibold">PostgreSQL</span>
+                                            <span class="px-3 py-1 bg-emerald-600/20 text-emerald-300 rounded-full text-xs font-semibold">PostGIS</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-12 pt-8 border-t border-white/5">
+                        <div class="flex flex-wrap items-center justify-center gap-8 text-slate-500">
+                            <span class="text-xs uppercase tracking-wider" data-i18n="products.stack">Stack:</span>
+                            <span class="flex items-center gap-2 text-sm"><i class="fa-solid fa-mobile-screen text-amber-400"></i> Expo</span>
+                            <span class="flex items-center gap-2 text-sm"><i class="fa-solid fa-server text-blue-400"></i> NestJS</span>
+                            <span class="flex items-center gap-2 text-sm"><i class="fa-solid fa-database text-indigo-400"></i> PostgreSQL</span>
+                            <span class="flex items-center gap-2 text-sm"><i class="fa-solid fa-location-dot text-emerald-400"></i> PostGIS</span>
+                        </div>
+                    </div>
+                </div>
+                </template>
+            </div>
+
+            <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-6 mt-8">
+                <button x-show="activeProduct !== 'smartstudent'" x-cloak type="button" @click="activeProduct = 'smartstudent'" class="text-left rounded-2xl p-6 border border-blue-500/20 bg-gradient-to-br from-[#151a2e] via-surface-dark to-[#161b31] hover:border-blue-500/45 hover:bg-blue-500/5 hover:shadow-lg hover:shadow-blue-600/10 hover:-translate-y-1 transition-all duration-300 group reveal">
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="assets/smartstudent-logo.png" alt="Smart Student" class="w-12 h-12 rounded-xl shadow-lg shadow-blue-600/30">
+                        <div>
+                            <h4 class="text-lg font-bold text-white">Smart Student</h4>
+                            <span class="text-xs text-blue-300 font-mono" data-i18n="products.flagship">v3.0 · Flagship Product</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed" data-i18n="products.summary">SaaS platform that unifies finance, academics, and school communications with AI. Predictive analytics and automated management.</p>
+                </button>
+
+                <button x-show="activeProduct !== 'unitcore'" x-cloak type="button" @click="activeProduct = 'unitcore'" class="text-left rounded-2xl p-6 border border-cyan-500/20 bg-gradient-to-br from-[#0c1929] via-surface-dark to-[#0f1a2e] hover:border-cyan-500/45 hover:bg-cyan-500/5 hover:shadow-lg hover:shadow-cyan-600/10 hover:-translate-y-1 transition-all duration-300 group reveal">
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="assets/unitcore-logo.svg" alt="UNITCORE" class="w-12 h-12">
+                        <div>
+                            <h4 class="text-lg font-bold text-white">UNITCORE</h4>
+                            <span class="text-xs text-cyan-300 font-mono" data-i18n="products.unitcore.subtitle">Clinical Research Intelligence Platform</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed" data-i18n="products.unitcore.desc">Expert business intelligence and financial management system for Oncological Clinical Studies. Crosses SAP, Information System and Budget data with an interactive dashboard.</p>
+                </button>
+
+                <button x-show="activeProduct !== 'roadix'" x-cloak type="button" @click="activeProduct = 'roadix'" class="text-left rounded-2xl p-6 border border-sky-500/20 bg-gradient-to-br from-[#0a1e30] via-surface-dark to-[#0e2a47] hover:border-sky-500/45 hover:bg-sky-500/5 hover:shadow-lg hover:shadow-sky-600/10 hover:-translate-y-1 transition-all duration-300 group reveal">
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="assets/roadix-logo.svg" alt="ROADIX" class="w-12 h-12">
+                        <div>
+                            <h4 class="text-lg font-bold text-white">ROADIX</h4>
+                            <span class="text-xs text-sky-300 font-mono" data-i18n="products.roadix.subtitle">SaaS · Mechanical Workshop Management</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed" data-i18n="products.roadix.desc">B2B SaaS platform for operational and financial management of automotive workshops. Kanban, electronic invoicing, CRM, inventory and real-time customer portal.</p>
+                </button>
+
+                <button x-show="activeProduct !== 'luxium'" x-cloak type="button" @click="activeProduct = 'luxium'" class="text-left rounded-2xl p-6 border border-amber-500/20 bg-gradient-to-br from-[#1a1408] via-surface-dark to-[#1e1610] hover:border-amber-500/45 hover:bg-amber-500/5 hover:shadow-lg hover:shadow-amber-600/10 hover:-translate-y-1 transition-all duration-300 group reveal">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-[#1a1408] flex items-center justify-center"><img src="assets/luxium-logo.svg" alt="LUXIUM" class="w-10 h-10 object-contain"></div>
+                        <div>
+                            <h4 class="text-lg font-bold text-white">LUXIUM</h4>
+                            <span class="text-xs text-amber-300 font-mono" data-i18n="products.luxium.subtitle">Marketplace · Beauty & Barbershop On-Demand</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed" data-i18n="products.luxium.desc">On-demand SaaS marketplace for beauty salons and barbershops in Santiago. In-Salon booking and home service (Delivery) with real-time GPS tracking.</p>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="py-16 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-12 mb-12">
+                <div>
+                    <a href="index.html" class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-qcore-500 to-qcore-700 flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">Q</span>
+                        </div>
+                        <span class="font-bold text-xl text-white">QCORE<span class="text-qcore-400 font-light ml-0.5">SPA</span></span>
+                    </a>
+                    <p class="text-slate-500 max-w-sm leading-relaxed" data-i18n="footer.desc">Technology holding. Software, AI, and digital transformation.</p>
+                </div>
+
+                <div class="flex flex-col items-center md:justify-self-center">
+                    <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4 text-center" data-i18n="footer.company">Company</h4>
+                    <ul class="flex flex-nowrap justify-center gap-x-6 text-sm text-slate-500 w-full">
+                        <li><a href="about.html" class="hover:text-white transition" data-i18n="nav.about">About</a></li>
+                        <li><a href="services.html" class="hover:text-white transition" data-i18n="nav.services">Services</a></li>
+                        <li><a href="roadmap.html" class="hover:text-white transition" data-i18n="nav.roadmap">Roadmap</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition" data-i18n="nav.contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:justify-self-end">
+                    <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4 text-center" data-i18n="footer.products">Products</h4>
+                    <div class="flex items-center justify-center gap-5">
+                        <a href="products.html" class="opacity-60 hover:opacity-100 transition-opacity" title="Smart Student">
+                            <img src="assets/smartstudent-logo.png" alt="Smart Student" class="h-8 w-8 rounded-lg">
+                        </a>
+                        <a href="products.html" class="opacity-60 hover:opacity-100 transition-opacity" title="UNITCORE">
+                            <img src="assets/unitcore-logo.svg" alt="UNITCORE" class="h-8 w-8">
+                        </a>
+                        <a href="products.html" class="opacity-60 hover:opacity-100 transition-opacity" title="ROADIX">
+                            <img src="assets/roadix-logo.svg" alt="ROADIX" class="h-8 w-8">
+                        </a>
+                        <a href="products.html" class="opacity-60 hover:opacity-100 transition-opacity" title="LUXIUM">
+                            <img src="assets/luxium-logo.svg" alt="LUXIUM" class="h-8 w-8">
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-white/5 flex flex-col items-center justify-center gap-4 text-center">
+                <p class="text-sm text-slate-600 text-center">
+                    <span data-i18n="footer.copy">© 2026 QCORE SPA · All rights reserved.</span>
+                </p>
+
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/qcore.js"></script>
+</body>
+</html>

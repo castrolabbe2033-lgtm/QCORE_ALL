@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Características | Smart Student · Generador de Pruebas con IA y Planificación Curricular Automática</title>
+    <meta name="description" content="Gestión curricular inteligente, cobranza automatizada, generador de pruebas con IA y app móvil nativa. Automatización de tareas docentes para colegios en Chile.">
+    <meta name="keywords" content="generador de pruebas con inteligencia artificial, planificación curricular automática, automatización de tareas docentes, app de apoderados y notas, software gestión académica Chile, libro de clases digital, facturación electrónica colegios, reportes SEP automáticos">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://smartstudent.cl/features">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Características | Smart Student · Generador de Pruebas con IA">
+    <meta property="og:description" content="Gestión curricular inteligente, cobranza automatizada y generador de pruebas con IA para colegios en Chile.">
+    <meta property="og:url" content="https://smartstudent.cl/features">
+    <meta name="theme-color" content="#2563eb">
+    
+    <link rel="icon" type="image/x-icon" href="/img/logo3.1.ico?v=3">
+    <link rel="shortcut icon" href="/img/logo3.1.ico?v=3">
+    <link rel="apple-touch-icon" href="/img/logo3.1.ico?v=3">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js" defer></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                    colors: { brand: { 50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6', 600: '#2563eb', 900: '#0f172a', neon: '#00dc82' } }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Navbar base color matching slate-900 */
+        .glass { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255, 255, 255, 0.5); }
+        .dark .glass { background: rgba(15, 23, 42, 0.8); border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+        
+        /* Navigation active indicator */
+        #nav-container .nav-link {
+            position: relative;
+        }
+        #nav-container .nav-link.active::after,
+        #nav-container a.nav-link[aria-current="page"]::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%) scaleX(1) !important;
+            width: 24px;
+            height: 3px;
+            background: #2563eb;
+            border-radius: 999px;
+        }
+
+        /* Hover Effects for Image Cards */
+        .img-card-hover img {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .img-card-hover:hover img {
+            transform: scale(1.03) rotate(0deg);
+            box-shadow: 0 20px 40px -5px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+    <script>
+      // Apply dark mode early to avoid flash
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.addEventListener('DOMContentLoaded', () => {
+          const icon = document.getElementById('theme-icon');
+          if (icon) { icon.classList.replace('fa-moon','fa-sun'); icon.style.color = '#fcd34d'; }
+        });
+      }
+    </script>
+</head>
+<body class="font-sans text-slate-600 bg-white antialiased dark:bg-slate-900 dark:text-slate-300 transition-colors duration-300" data-page="features">
+    <!-- Skip to content link for accessibility -->
+    <a href="#main-content" class="skip-link sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-white p-4 z-50">Saltar al contenido principal</a>
+
+    <!-- Navbar Reutilizada -->
+    <nav class="fixed w-full z-50 glass py-3 nav-animate">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="flex items-center gap-2 group">
+                    <div class="w-10 h-10 bg-brand-600 text-white rounded-xl flex items-center justify-center text-lg shadow-lg shadow-brand-600/30 group-hover:scale-105 transition duration-300"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <span class="font-bold text-xl tracking-tight text-slate-900 dark:text-white">Smart<span class="text-brand-600">Student</span></span>
+                </a>
+                <div class="hidden md:flex items-center">
+                    <!-- Nav Items Container with Indicator -->
+                    <div class="relative flex items-center space-x-8 mr-8" id="nav-container">
+                        <a href="index.html" class="nav-link text-sm font-medium text-slate-600 hover:text-brand-600 transition pt-2 pb-3 dark:text-slate-300 dark:hover:text-white" data-i18n="nav.home">Inicio</a>
+                        <a href="/features" class="nav-link active text-sm font-medium text-slate-600 hover:text-brand-600 transition pt-2 pb-3 dark:text-slate-300 dark:hover:text-white" data-i18n="nav.features" aria-current="page">Características</a>
+                        <a href="/roles" class="nav-link text-sm font-medium text-slate-600 hover:text-brand-600 transition pt-2 pb-3 dark:text-slate-300 dark:hover:text-white" data-i18n="nav.roles">Roles</a>
+                        <a href="/plans" class="nav-link text-sm font-medium text-slate-600 hover:text-brand-600 transition pt-2 pb-3 dark:text-slate-300 dark:hover:text-white" data-i18n="nav.pricing">Planes</a>
+                    </div>
+                    <div class="h-6 w-px bg-slate-200 dark:bg-slate-700 mr-8"></div>
+                    <a href="index.html#demo" class="px-6 py-2.5 bg-brand-600 rounded-full text-white text-sm font-semibold hover:bg-brand-500 hover:shadow-lg transition" data-i18n="nav.demo">Agendar Demo</a>
+
+                    <!-- Theme & Language Controls -->
+                    <div class="flex items-center gap-3 ml-4">
+                        <button id="theme-toggle" class="inline-flex items-center p-2 rounded-full bg-white/80 hover:bg-slate-100 border border-slate-200 dark:bg-slate-800 dark:border-slate-700 dark:hover:bg-slate-700 transition" aria-label="Toggle theme" data-i18n-title="tooltip.theme">
+                            <i id="theme-icon" class="fa-solid fa-moon text-sm text-slate-700 dark:text-yellow-300"></i>
+                        </button>
+                        <button id="lang-toggle" class="inline-flex items-center px-3 py-1 rounded-full bg-white border border-slate-200 text-sm font-semibold hover:bg-slate-100 dark:bg-slate-800 dark:border-slate-700 dark:text-white transition" aria-label="Toggle language" data-i18n-title="tooltip.lang">ES</button>
+                    </div>
+                </div>
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-slate-700 hover:text-brand-600 p-2 dark:text-white">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Features -->
+    <!-- Changed bg-slate-800 to bg-slate-900 for uniform dark mode -->
+    <header id="main-content" class="pt-32 pb-20 bg-white dark:bg-slate-900 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 dark:text-white mb-6" data-i18n="features.title">Un cerebro digital para su colegio</h1>
+            <p class="text-xl text-slate-500 dark:text-slate-400 max-w-2xl mx-auto" data-i18n="features.subtitle">Generador de pruebas con IA, planificación curricular automática y automatización de tareas docentes en una sola plataforma.</p>
+        </div>
+    </header>
+
+    <!-- Dark mode separator -->
+    <div class="section-separator h-px w-full"></div>
+
+    <!-- Grid de Módulos -->
+    <section class="py-16 bg-white dark:bg-slate-900 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Académico -->
+            <div class="flex flex-col md:flex-row gap-12 items-center mb-24">
+                <div class="flex-1">
+                    <span class="text-brand-600 font-bold tracking-wider uppercase text-sm mb-2 block" data-i18n="features.module.academic.title">Módulo Académico</span>
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-4" data-i18n="features.module.academic.head">Gestión Curricular Inteligente</h2>
+                    <p class="text-lg text-slate-600 dark:text-slate-400 mb-6" data-i18n="features.module.academic.desc">Desde la planificación anual hasta la boleta de calificaciones. Generación automática de promedios, rankings y certificados.</p>
+                    <ul class="space-y-3 text-slate-700 dark:text-slate-300">
+                        <li class="flex items-center gap-3" data-i18n="features.module.academic.b1"><i class="fa-solid fa-check text-green-500"></i> Generador de horarios sin choques</li>
+                        <li class="flex items-center gap-3" data-i18n="features.module.academic.b2"><i class="fa-solid fa-check text-green-500"></i> Registro de calificaciones en línea</li>
+                        <li class="flex items-center gap-3" data-i18n="features.module.academic.b3"><i class="fa-solid fa-check text-green-500"></i> Reportes SEP automáticos</li>
+                    </ul>
+                </div>
+                <div class="flex-1 img-card-hover">
+                    <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="rounded-2xl shadow-2xl rotate-2 border-2 border-slate-300 dark:border-slate-700" alt="Academic">
+                </div>
+            </div>
+
+            <!-- Financiero -->
+            <div class="flex flex-col md:flex-row-reverse gap-12 items-center mb-24">
+                <div class="flex-1">
+                    <span class="text-brand-600 font-bold tracking-wider uppercase text-sm mb-2 block" data-i18n="features.module.finance.title">Smart Finance</span>
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-4" data-i18n="features.module.finance.head">Cobranza Automatizada</h2>
+                    <p class="text-lg text-slate-600 dark:text-slate-400 mb-6" data-i18n="features.module.finance.desc">Reduzca la morosidad en un 40%. Recordatorios automáticos por WhatsApp y pasarela de pagos integrada.</p>
+                    <ul class="space-y-3 text-slate-700 dark:text-slate-300">
+                        <li class="flex items-center gap-3" data-i18n="features.module.finance.b1"><i class="fa-solid fa-check text-green-500"></i> Facturación electrónica ilimitada</li>
+                        <li class="flex items-center gap-3" data-i18n="features.module.finance.b2"><i class="fa-solid fa-check text-green-500"></i> Conciliación bancaria en tiempo real</li>
+                    </ul>
+                </div>
+                <div class="flex-1 img-card-hover">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="rounded-2xl shadow-2xl -rotate-2 border-2 border-slate-300 dark:border-slate-700" alt="Finance Dashboard">
+                </div>
+            </div>
+
+             <!-- Monitoreo Estadístico -->
+            <div class="flex flex-col md:flex-row gap-12 items-center mb-24">
+                <div class="flex-1">
+                    <span class="text-brand-600 font-bold tracking-wider uppercase text-sm mb-2 block" data-i18n="features.module.stats.title">Módulo Estadístico</span>
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-4" data-i18n="features.module.stats.head">Monitoreo Académico Constante</h2>
+                    <p class="text-lg text-slate-600 dark:text-slate-400 mb-6" data-i18n="features.module.stats.desc">Visualice el rendimiento académico en tiempo real. Detecte desviaciones, identifique patrones y tome decisiones basadas en datos.</p>
+                    <ul class="space-y-3 text-slate-700 dark:text-slate-300">
+                        <li class="flex items-center gap-3" data-i18n="features.module.stats.b1"><i class="fa-solid fa-check text-green-500"></i> Análisis de desviación por curso y asignatura</li>
+                        <li class="flex items-center gap-3" data-i18n="features.module.stats.b2"><i class="fa-solid fa-check text-green-500"></i> Comparativas históricas de rendimiento</li>
+                        <li class="flex items-center gap-3" data-i18n="features.module.stats.b3"><i class="fa-solid fa-check text-green-500"></i> Dashboards personalizados para directivos</li>
+                    </ul>
+                </div>
+                <div class="flex-1 img-card-hover">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="rounded-2xl shadow-2xl rotate-2 border-2 border-slate-300 dark:border-slate-700" alt="Statistics Dashboard">
+                </div>
+            </div>
+
+            <!-- Comunicaciones / App Móvil -->
+            <div class="flex flex-col md:flex-row-reverse gap-12 items-center">
+                <div class="flex-1">
+                    <span class="text-brand-600 font-bold tracking-wider uppercase text-sm mb-2 block" data-i18n="features.module.community.title">Comunidad</span>
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-4" data-i18n="features.module.community.head">App Móvil Nativa</h2>
+                    <p class="text-lg text-slate-600 dark:text-slate-400 mb-6" data-i18n="features.module.community.desc">Diseñamos una app nativa a medida de tu comunidad educativa, con notificaciones push para tareas, eventos y alertas críticas.</p>
+                </div>
+                <div class="flex-1 flex justify-center img-card-hover">
+                    <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="rounded-3xl shadow-2xl w-64 border-8 border-slate-300 dark:border-slate-900" alt="Mobile App">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Light mode separator -->
+    <div class="section-separator h-px w-full bg-gradient-to-r from-transparent via-slate-300 to-transparent dark:via-transparent"></div>
+
+    <!-- CTA Section -->
+    <section class="bg-white dark:bg-slate-900 text-slate-900 dark:text-white py-16 transition-colors duration-300">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <!-- Separator line above title -->
+            <div class="mb-10 mx-auto h-px w-full" style="background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.4), rgba(59, 130, 246, 0.3), rgba(37, 99, 235, 0.4), transparent);"></div>
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-brand-600 rounded-full mb-6" aria-hidden="true">
+                <i class="fa-solid fa-chart-line text-3xl text-white"></i>
+            </div>
+            <h2 class="text-2xl md:text-3xl font-bold mb-4" data-i18n="cta.title">Acelere la transformación digital de su colegio.</h2>
+            <p class="text-slate-600 dark:text-slate-400 mb-8" data-i18n="cta.subtitle">Conozca en una sesión cómo nuestras herramientas analíticas mejoran el rendimiento académico.</p>
+            <a href="index.html#demo" class="inline-block bg-brand-600 text-white px-8 py-3 rounded-full font-bold hover:bg-brand-700 transition shadow-lg" data-i18n="nav.demo">Agendar Demo</a>
+        </div>
+    </section>
+
+    <!-- Dark mode separator -->
+    <div class="section-separator h-px w-full"></div>
+
+    <!-- Footer -->
+    <footer class="bg-white pt-16 pb-8 border-t border-slate-100 dark:bg-slate-900 dark:border-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="inline-grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-12 mb-12 mx-auto justify-items-center">
+                <div class="col-span-2 md:col-span-2 lg:col-span-1 text-center">
+                    <a href="index.html" class="flex items-center gap-2 mb-4 justify-center">
+                        <div class="w-10 h-10 bg-brand-600 rounded-xl flex items-center justify-center text-white text-lg shadow-lg">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <span class="font-bold text-xl text-slate-900 dark:text-white">SmartStudent</span>
+                    </a>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed mb-6 max-w-xs mx-auto footer-desc" data-i18n="footer.desc">Transformamos la educación digital, impulsando su prosperidad con automatización inteligente.</p>
+                    <div class="flex gap-4 justify-center">
+                        <a href="#" class="text-slate-400 hover:text-brand-600 transition"><i class="fa-brands fa-twitter text-xl"></i></a>
+                        <a href="#" class="text-slate-400 hover:text-brand-600 transition"><i class="fa-brands fa-linkedin text-xl"></i></a>
+                        <a href="#" class="text-slate-400 hover:text-brand-600 transition"><i class="fa-brands fa-instagram text-xl"></i></a>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <h4 class="font-bold text-slate-900 mb-4 dark:text-white" data-i18n="nav.features">Características</h4>
+                    <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400 mx-auto">
+                        <li><a href="/features" class="hover:text-brand-600" data-i18n="features.module.academic.title">Académico</a></li>
+                        <li><a href="/features" class="hover:text-brand-600" data-i18n="features.module.finance.title">Finanzas</a></li>
+                        <li><a href="/features" class="hover:text-brand-600" data-i18n="features.module.stats.title">Estadísticas</a></li>
+                        <li><a href="/features" class="hover:text-brand-600" data-i18n="features.module.community.title">Comunidad</a></li>
+                    </ul>
+                </div>
+                
+                <div class="text-center">
+                    <h4 class="font-bold text-slate-900 mb-4 dark:text-white" data-i18n="nav.roles">Roles</h4>
+                    <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400 mx-auto">
+                        <li><a href="/roles" class="hover:text-brand-600" data-i18n="roles.tab0.title">Administración</a></li>
+                        <li><a href="/roles" class="hover:text-brand-600" data-i18n="roles.tab1.title">Profesores</a></li>
+                        <li><a href="/roles" class="hover:text-brand-600" data-i18n="roles.tab2.title">Estudiantes</a></li>
+                        <li><a href="/roles" class="hover:text-brand-600" data-i18n="roles.tab3.title">Padres</a></li>
+                    </ul>
+                </div>
+                
+                <div class="text-center">
+                    <h4 class="font-bold text-slate-900 mb-4 dark:text-white" data-i18n="nav.pricing">Planes</h4>
+                    <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400 mx-auto">
+                        <li><a href="/plans" class="hover:text-brand-600" data-i18n="pricing.plan.start.title">Básico</a></li>
+                        <li><a href="/plans" class="hover:text-brand-600" data-i18n="pricing.plan.growth.title">Growth</a></li>
+                        <li><a href="/plans" class="hover:text-brand-600" data-i18n="pricing.plan.enterprise.title">Networks</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-100 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-slate-400 dark:border-transparent">
+                <p>&copy; 2026 Smart Student Inc.</p>
+                <span data-i18n="footer.copy">Hecho con <i class="fa-solid fa-heart text-red-400"></i> para la educación</span>
+            </div>
+
+            <!-- QCORE SPA Badge -->
+            <div class="border-t border-slate-100 dark:border-slate-800 mt-6 pt-6 flex justify-center items-center">
+                <a href="https://www.qcorespa.com/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 group transition-opacity hover:opacity-80">
+                    <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="36" height="36" rx="8" fill="#3B2F80"/>
+                        <text x="18" y="24" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="20" fill="white">Q</text>
+                    </svg>
+                    <span class="text-xs text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300 transition-colors">Producto de <strong class="text-slate-500 dark:text-slate-300">QCORE SPA</strong></span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- Active Link Logic ---
+        const container = document.getElementById('nav-container');
+        const page = document.body.dataset.page;
+        if (container && page) {
+            container.querySelectorAll('a.nav-link').forEach(a => {
+                a.classList.remove('active');
+                a.removeAttribute('aria-current');
+            });
+            const link = container.querySelector('a.nav-link[href="' + page + '.html"]');
+            if (link) {
+                link.classList.add('active');
+                link.setAttribute('aria-current', 'page');
+            }
+        }
+    });
+    </script>
+    <script src="js/main.js"></script>
+</body>
+</html>
